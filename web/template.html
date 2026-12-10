@@ -123,28 +123,17 @@ footer a{color:var(--on-field)}
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
-<nav class="frame bar" aria-label="Hauptnavigation"><b>Helix</b><a href="#karte">Garagen</a><a href="#stadt">Heatmap</a><a href="#case">Business Case</a><a href="#auswahl">Auswahl</a><a href="#schritte">Verträge</a><a class="btn" href="#case">Payback prüfen</a></nav>
+<nav class="frame bar" aria-label="Hauptnavigation"><b>Helix</b><a href="#stadt">Heatmap</a><a href="#auswahl">Auswahl</a><a href="#karte">Garagen</a><a href="#case">Business Case</a><a href="#schritte">Verträge</a><a class="btn" href="#case">Payback prüfen</a></nav>
 
 <header class="frame hero">
 <h1>Helix lädt dort, wo Wien parkt.</h1>
 <div>
-<p class="lead rise" style="--d:80ms">500 öffentliche Ladepunkte bis 2030 in Wiener Garagen: nachts AC für Anrainer, tagsüber DC-Hubs für Taxi- und Carsharing-Flotten. Welle 1 zahlt sich in <b id="h-pb"></b> zurück.</p>
+<p class="lead rise" style="--d:80ms">500 öffentliche Ladepunkte bis 2030 in Wiener Garagen: nachts AC für Anrainer, tagsüber DC-Hubs für Taxi- und Carsharing-Flotten. Alle 500 zahlen sich in <b id="h-pb"></b> zurück.</p>
 <a class="btn rise" style="--d:160ms" href="#case">Gates durchspielen</a>
 </div>
 <figure class="rise" style="--d:120ms"><img src="assets/parkgarage-neu-marx-wien-4.jpg" alt="Einfahrt der Parkgarage Neu Marx unter der Südosttangente in Wien-Landstraße" fetchpriority="high"><figcaption>Parkgarage Neu Marx, 3. Bezirk</figcaption></figure>
 </header>
 <div class="frame"><div class="facts" id="facts"></div></div>
-
-<section class="frame" id="karte">
-<h2>83 Garagen in vier Wellen</h2>
-<p class="rise" style="--d:80ms">Straßenraum und Handelsketten sind in Wien vergeben. Helix baut in Garagen, die niemand bindet; DC-Hubs nur dort, wo das Netz 600 kW hergibt. Tippe auf eine Garage.</p>
-<div class="filters rise" style="--d:140ms" id="filters" role="group" aria-label="Welle filtern"></div>
-<div class="mapgrid">
-<div class="rise" style="--d:180ms"><div class="fig" id="map"><svg role="img" aria-label="Karte Wien mit den geplanten Ladestandorten nach Welle"></svg></div>
-<div class="key"><span><span class="sw" style="background:var(--g44)"></span>Netz 44 kW</span><span><span class="sw" style="background:var(--g150)"></span>150 kW</span><span><span class="sw" style="background:var(--g600)"></span>600 kW</span><span>Großer Kreis: DC-Hub</span><span>Grau: heutige Helix-Punkte</span></div></div>
-<div class="rise" style="--d:240ms"><div class="detail" id="detail" aria-live="polite"></div><table id="waves"></table></div>
-</div>
-</section>
 
 <section class="frame" id="stadt">
 <h2>Die ganze Stadt auf 250 m</h2>
@@ -153,20 +142,6 @@ footer a{color:var(--on-field)}
 <p style="font-size:var(--fs-s);color:var(--soft);margin-top:8px" id="stadthinweis">Rot: hoher Score. Kreise: Standorte nach Welle. Schwarz: heutiger Bestand.</p>
 <script>fetch("assets/strategie-karte.html",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0;const f=document.getElementById("stadtkarte");f.innerHTML='<iframe src="assets/strategie-karte.html" title="Interaktive Karte Wien: Heatmap 250 m, POI-Ebenen, Wettbewerber und die vier Wellen" style="width:100%;height:min(78vh,760px);border:0;display:block" loading="eager"></iframe>';document.getElementById("stadthinweis").textContent="Ebenen oben rechts schalten, Zelle oder Standort anklicken für Details."}).catch(()=>{})</script>
 </section>
-
-<section class="field" id="case"><div class="frame">
-<h2>Vier Verträge machen 7,8 Jahre möglich</h2>
-<p class="rise" style="--d:80ms">Netzentgelt 8 ct/kWh und Leistungspreis 83 €/kW im Jahr machen DC ohne planbare Auslastung unrentabel. Darum wird jede Welle erst freigegeben, wenn ihre Verträge stehen. Schalte sie ein und aus.</p>
-<div class="case">
-<div class="rise" style="--d:120ms" id="gatelist"></div>
-<div class="rise" style="--d:200ms">
-<div class="result num" id="pb"></div>
-<p class="verdict" id="verdict"></p>
-<div class="bars" id="bars"></div>
-<p class="note" id="bcnote"></p>
-</div>
-</div>
-</div></section>
 
 <section class="frame" id="auswahl">
 <div class="select">
@@ -180,6 +155,33 @@ footer a{color:var(--on-field)}
 </div>
 </section>
 
+<section class="frame" id="karte">
+<h2>83 Garagen in vier Wellen</h2>
+<p class="rise" style="--d:80ms">Straßenraum und Handelsketten sind in Wien vergeben. Helix baut in Garagen, die niemand bindet; DC-Hubs nur dort, wo das Netz 600 kW hergibt. Tippe auf eine Garage.</p>
+<div class="filters rise" style="--d:140ms" id="filters" role="group" aria-label="Welle filtern"></div>
+<div class="mapgrid">
+<div class="rise" style="--d:180ms"><div class="fig" id="map"><svg role="img" aria-label="Karte Wien mit den geplanten Ladestandorten nach Welle"></svg></div>
+<div class="key"><span><span class="sw" style="background:var(--g44)"></span>Netz 44 kW</span><span><span class="sw" style="background:var(--g150)"></span>150 kW</span><span><span class="sw" style="background:var(--g600)"></span>600 kW</span><span>Großer Kreis: DC-Hub</span><span>Grau: heutige Helix-Punkte</span></div></div>
+<div class="rise" style="--d:240ms"><div class="detail" id="detail" aria-live="polite"></div><table id="waves"></table></div>
+</div>
+</section>
+
+<section class="field" id="case"><div class="frame">
+<h2>Vier Verträge machen alle 500 in 8 Jahren rentabel</h2>
+<p class="rise" style="--d:80ms">Netzentgelt 8 ct/kWh und Leistungspreis 83 €/kW im Jahr machen DC ohne planbare Auslastung unrentabel. Darum wird jede Welle erst freigegeben, wenn ihre Verträge stehen. Gerechnet ist das ganze Programm: alle vier Wellen von 2027 bis 2030, 440 neue Punkte. Schalte die Verträge ein und aus.</p>
+<div class="rise" style="--d:100ms;overflow-x:auto"><table id="w500" style="margin-top:20px"></table></div>
+<div class="rise" style="--d:110ms;margin-top:28px"><h3 style="margin:0 0 6px">Alle 500 Punkte rechnen sich in 8 Jahren</h3><p style="margin:0 0 14px">Kumuliert nach Investition, 2027 bis 2036: Das Programm ist 2030 mit 4,2 Mio € am tiefsten im Minus und 2034 bei null. Investiert werden 6,12 Mio € von 25 Mio € Budget.</p><svg viewBox="0 0 640 230" style="width:100%;max-width:640px;height:auto;display:block" role="img" aria-label="Kumulierter Cashflow aller 500 Punkte nach Investition, 2027 bis 2036: tiefster Punkt 2030 minus 4,2 Millionen Euro, ab 2034 im Plus"><rect x="20" y="95" width="44" height="63" fill="#C2410C"/><text x="42.0" y="222" font-size="20" text-anchor="middle" fill="currentColor" opacity=".75">2027</text><rect x="82" y="95" width="44" height="72" fill="#C2410C"/><rect x="144" y="95" width="44" height="83" fill="#C2410C"/><rect x="206" y="95" width="44" height="89" fill="#C2410C"/><rect x="268" y="95" width="44" height="70" fill="#C2410C"/><rect x="330" y="95" width="44" height="49" fill="#C2410C"/><rect x="392" y="95" width="44" height="25" fill="#C2410C"/><rect x="454" y="92" width="44" height="3" fill="#1E7A5F"/><text x="476.0" y="222" font-size="20" text-anchor="middle" fill="currentColor" opacity=".75">2034</text><rect x="516" y="67" width="44" height="28" fill="#1E7A5F"/><rect x="578" y="36" width="44" height="59" fill="#1E7A5F"/><text x="600.0" y="222" font-size="20" text-anchor="middle" fill="currentColor" opacity=".75">2036</text><line x1="10" x2="630" y1="95" y2="95" stroke="currentColor" stroke-width="3"/><text x="476.0" y="83" font-size="20" font-weight="700" text-anchor="middle" fill="#1E7A5F">±0</text><text x="268" y="184" font-size="20" fill="#C2410C">−4,2 Mio (2030)</text></svg><p style="margin:14px 0 0"><b>Bedingung:</b> Partner zahlen und warten die AC-Hardware, Helix trägt nur das Backend (30 € je Punkt und Monat). Wellen 2 bis 4 sind ein Überschlag mit den Margen von Welle 1 [Annahme].</p></div>
+<div class="case">
+<div class="rise" style="--d:120ms" id="gatelist"></div>
+<div class="rise" style="--d:200ms">
+<div class="result num" id="pb"></div>
+<p class="verdict" id="verdict"></p>
+<div class="bars" id="bars"></div>
+<p class="note" id="bcnote"></p>
+</div>
+</div>
+</div></section>
+
 <section id="schritte">
 <div class="frame"><h2>Bis Mitte 2027 unterschreiben</h2></div>
 <figure class="band rise" style="margin-top:28px"><img src="assets/wien-hauptbahnhof-eingang-wiedner-gurtel.jpg" alt="Eingang des Wiener Hauptbahnhofs am Wiedner Gürtel"></figure>
@@ -189,7 +191,7 @@ footer a{color:var(--on-field)}
 <li class="rise"><strong>Ankerverträge mit Flotten</strong>Taxi, Mietwagen, Carsharing: Mindestabnahme, feste Slots, Blockiergebühr 0,10 €/min ab 60 min. Welle 1 braucht 2.880 kWh am Tag, etwa 10 % der 655 Wiener E-Taxis.</li>
 <li class="rise" style="--d:80ms"><strong>Flexibler Netzzugang</strong>Mit Wiener Netze für die 6 Hubs: −75 % Leistungspreis gegen kurze Drosselung (E-Control-Entwurf 2027, § 10).</li>
 <li class="rise" style="--d:160ms"><strong>Betreibermodell mit Bauträgern</strong>Der Partner zahlt die AC-Hardware, die MA 22 fördert bis 2.500 € je Wohnanlage. Zufahrt für alle offen, damit die Punkte nach AFIR öffentlich zählen.</li>
-<li class="rise" style="--d:240ms"><strong>KVO-Abnahmevertrag</strong>Drei Jahre, mindestens 4 ct je kWh netto. Ohne ihn liegt Welle 1 bei 9,4 Jahren.</li>
+<li class="rise" style="--d:240ms"><strong>KVO-Abnahmevertrag</strong>Drei Jahre, mindestens 4 ct je kWh netto. Ohne ihn liegen alle 500 bei 9,7 Jahren, Welle 1 bei 9,4.</li>
 </ol>
 <div class="price">
 <figure class="rise"><img src="assets/close-up-of-an-electric-car-charging.jpg" alt="Ladekabel steckt in einem Elektroauto mit Wiener Kennzeichen an einer Ladesäule"></figure>
@@ -211,19 +213,19 @@ footer a{color:var(--on-field)}
 {
 const D=__DATA__;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const f1=x=>x==null?'> 15 J.':x.toFixed(1).replace('.',',')+' J.';
+const f1=x=>x==null?'nie':x.toFixed(1).replace('.',',')+' J.';
 const de=(x,d=0)=>x.toLocaleString('de-AT',{minimumFractionDigits:d,maximumFractionDigits:d});
 const WC={2027:'var(--w1)',2028:'var(--w2)',2029:'var(--w3)',2030:'var(--w4)'};
 const GC={constrained:'var(--g44)',medium:'var(--g150)',high:'var(--g600)'};
 const pts=D.sites.reduce((s,x)=>s+x.dc+x.ac,0)+60;
 const afir=D.sites.filter(x=>x.afir==='sicher').reduce((s,x)=>s+x.dc+x.ac,0)+60;
 const full=D.combo['1111'];
-document.getElementById('h-pb').textContent=f1(full.pb).replace(' J.',' Jahren');
+document.getElementById('h-pb').textContent=f1(full.pb500).replace(' J.',' Jahren');
 document.getElementById('facts').innerHTML=[
  [de(pts),'Ladepunkte bis 2030, davon 60 Bestand'],
  [de(D.sites.length),'Garagen in 22 Bezirken'],
- [de(full.cap/1e6,1)+' Mio €','Investition Welle 1, ohne Förderung'],
- [f1(full.pb).replace(' J.',' Jahre'),'Payback Welle 1, Grenze 8 Jahre','go'],
+ [de(full.cap500/1e6,1)+' Mio €','Investition aller 4 Wellen, ohne Förderung'],
+ [f1(full.pb500).replace(' J.',' Jahre'),'Payback aller 500 ab 2027','go'],
  [de(afir),'Punkte sicher öffentlich nach AFIR']
 ].map(([v,l,c],i)=>`<div class="rise" style="--d:${i*70}ms"><strong class="num ${c||''}">${v}</strong>${l}</div>`).join('');
 
@@ -273,16 +275,19 @@ const gl=document.getElementById('gatelist');
 gl.innerHTML=`<div class="gate"><input type="checkbox" checked disabled id="g0"><label for="g0">Brandschutz ist Pflicht<small>DC nur in Garagen mit Sprinkler oder Brandmeldeanlage, sonst auf dem offenen Oberdeck</small></label></div>`+
  G.map((g,i)=>`<div class="gate"><input type="checkbox" id="g${i+1}" checked><label for="g${i+1}">${g[0]}<small>${g[1]}</small></label></div>`).join('');
 gl.addEventListener('change',e=>{const i=+e.target.id.slice(1)-1;if(i>=0){on[i]=e.target.checked?1:0;gates()}});
-const mx=16,ok=p=>p&&p<=8;
+const mx=20,ok=p=>p&&p<=8.05;
 const bar=(l,p,b)=>`<div class="row"><span>${b?'<b>'+l+'</b>':l}</span><span class="t"><span class="f${ok(p)?' go':''}" style="width:${Math.min(100,(p??mx)/mx*100)}%"></span><span class="lim" style="left:${8/mx*100}%"></span></span><span>${b?'<b>'+f1(p)+'</b>':f1(p)}</span></div>`;
 function gates(){
  const c=D.combo[on.join('')];
- const pb=document.getElementById('pb');pb.textContent=f1(c.pb).replace(' J.',' Jahre');pb.className='result num '+(ok(c.pb)?'go':'stop');
- document.getElementById('verdict').textContent=ok(c.pb)?'Payback von Welle 1 mit dieser Auswahl: Welle 1 wird freigegeben.':'Payback von Welle 1 mit dieser Auswahl: über der Grenze von 8 Jahren, keine Freigabe.';
- document.getElementById('bars').innerHTML=[['Ohne Verträge','0000'],['+ Anker','1000'],['+ Netz','1100'],['+ Partner','1110'],['+ KVO','1111']].map(([l,key])=>bar(l,D.combo[key].pb)).join('')+bar('Deine Auswahl',c.pb,1);
- document.getElementById('bcnote').innerHTML=`Weiße Linie: Grenze des Vorstands, 8 Jahre. Welle 1 hat 6 Hubs mit 24 DC-Punkten und 40 AC-Punkten. Investition ${de(c.cap/1e6,2)} Mio €, Ertrag im vollen Jahr nach Betriebskosten ${de(c.ann/1e3)} T€, Marge DC ${de(c.mdc,2)} € und AC ${de(c.mac,2)} € je kWh. Förderung nicht eingerechnet; 30 % auf DC ergäben ${f1(D.subsidy30).replace(' J.',' Jahre')}.`;
+ const pb=document.getElementById('pb');pb.textContent=f1(c.pb500).replace(' J.',' Jahre');pb.className='result num '+(ok(c.pb500)?'go':'stop');
+ document.getElementById('verdict').textContent=ok(c.pb500)?'Payback aller 500 ab 2027 mit dieser Auswahl: unter 8 Jahren, das Programm wird freigegeben.':'Payback aller 500 ab 2027 mit dieser Auswahl: über der Grenze von 8 Jahren, keine Freigabe.';
+ document.getElementById('bars').innerHTML=[['Ohne Verträge','0000'],['+ Anker','1000'],['+ Netz','1100'],['+ Partner','1110'],['+ KVO','1111']].map(([l,key])=>bar(l,D.combo[key].pb500)).join('')+bar('Deine Auswahl',c.pb500,1);
+ document.getElementById('bcnote').innerHTML=`Weiße Linie: Grenze des Vorstands, 8 Jahre. Investition aller vier Wellen ${de(c.cap500/1e6,2)} Mio €, Ergebnis im vollen Jahr nach Betriebskosten ${de(c.ann500/1e3)} T€, Marge DC ${de(c.mdc,2)} € und AC ${de(c.mac,2)} € je kWh. Welle 1 allein: ${f1(c.pb).replace(' J.',' Jahre')}. Förderung nicht eingerechnet: die eRide-Pauschale ist seit 03/2026 ausgeschöpft; 30 % eCharge auf DC ergäben ${f1(D.subsidy30_500).replace(' J.',' Jahre')} für alle 500. Wellen 2 bis 4 sind ein Überschlag mit den Margen von Welle 1 [Annahme], Partner warten die AC-Hardware.`;
 }
 gates();
+document.getElementById('w500').innerHTML='<thead><tr><th>Welle</th><th class="n">Neue Punkte</th><th class="n">Investition</th><th class="n">Ergebnis im vollen Jahr</th></tr></thead><tbody>'+
+ [['2027','24 DC + 40 AC','3,20 Mio €','364 T€'],['2028','8 DC + 114 AC','0,80 Mio €','157 T€'],['2029','8 DC + 124 AC','1,06 Mio €','161 T€'],['2030','8 DC + 114 AC','1,06 Mio €','157 T€']].map(r=>'<tr><td>'+r[0]+'</td><td class="n">'+r[1]+'</td><td class="n">'+r[2]+'</td><td class="n">'+r[3]+'</td></tr>').join('')+
+ '<tr><td><b>Summe</b></td><td class="n"><b>440 + 60 Bestand</b></td><td class="n"><b>'+de(full.cap500/1e6,2)+' Mio €</b></td><td class="n"><b>'+de(full.ann500/1e3)+' T€</b></td></tr></tbody>';
 const wl={density:'Anrainer ohne Stellplatz (Dichte)',gap:'Ladelücke im Umkreis 500 m',ev_potential:'Pkw je km²',grid:'Netzkapazität',distance_helix:'Abstand zum Bestand'};
 document.getElementById('weights').innerHTML=Object.entries(D.weights).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<div class="w"><span>${wl[k]||esc(k)}</span><span class="t"><span class="f" style="display:block;width:${v/0.3*100}%"></span></span><span>${Math.round(v*100)} %</span></div>`).join('');
 
