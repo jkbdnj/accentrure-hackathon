@@ -115,7 +115,7 @@ Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr auf
 | 0 Brandschutz | Hub nur in Garagen mit Sprinkler/BMA und Alarm an die Feuerwehr, sonst offenes Oberdeck (MA 37, Pkt. 2.3) | Voraussetzung |
 | – | keines erfüllt | > 15 J. |
 | 1 Ankervertrag | Take-or-Pay mit Flottenbetreibern mit eigenen Fahrzeugen (Taxi-/Mietwagenunternehmen, Carsharing): Mindest-kWh, Slots im Zeitfenster, Blockiergebühr. Funkzentralen und Bolt sind Vertriebskanal. Blockiergebühr DC 0,10 €/min ab 60 min (Markt: Wien Energie 0,05 ab 3 h, SMATRICS 0,20 ab 61 min) hält die Slots frei. → 200 kWh/Punkt/Tag, Spitze 200 kW | 11,9 J. |
-| 2 Flexibler Netzzugang | Leistungspreis −75 % in der flexiblen Zone gegen 2 × 2 h Drosselung am Tag (E-Control, Begutachtungsentwurf SNE-T-V 2027, § 10: Wien NE6 119 statt 476 ct/kW/Monat; Entwurf, frühestens 2027/28) | 10,0 J. |
+| 2 Flexibler Netzzugang | Leistungspreis −75 % in der flexiblen Zone gegen 2 × 2 h Drosselung am Tag (E-Control, Begutachtungsentwurf SNE-T-V 2027, § 10: Wien NE6 119 statt 476 ct/kW/Monat; Entwurf, frühestens 2027/28) | 9,9 J. |
 | 3 Betreibermodell | Bauträger/Garage zahlt die AC-Hardware, Helix betreibt. MA 22 fördert den Bauträger mit bis zu 2.500 € je Wohnanlage + 500 € Wien-Bonus | 9,4 J. |
 | 4 KVO-Abnahmevertrag | Erlös aus der THG-Quote (Kraftstoffverordnung) ≥ 4 ct/kWh netto für 3 Jahre; gerechnet 5 ct [Annahme; ladestellenbonus.at 2026: ca. 9 ct netto für Unternehmen] | **7,8 J.** |
 
