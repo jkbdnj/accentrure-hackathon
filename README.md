@@ -24,6 +24,7 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 | `src/score.py` | Erste Bezirksbewertung (Vorstufe) |
 | `app.py` | Streamlit-Demo |
 | `data/public/` | Öffentliche Daten mit Quellen und Lizenzen in `SOURCES.md` |
+| `entscheidungs_framework.md` | Wie das Entscheidungs-Framework aufgebaut ist und geprüft wird |
 | `research/` | Recherche zu Konkurrenz, Preisen, Kooperationen, Kosten, Regulierung; drei Strategieoptionen und Empfehlung |
 | `output/` | Ergebnisse: `plan_500.csv`, `sites_ranked.csv`, `district_ranking.csv` |
 | `helix_stations.csv`, `grid_capacity.csv` | Kundendaten der Helix Energie AG (fiktiv) |
