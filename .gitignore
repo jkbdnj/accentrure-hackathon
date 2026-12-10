@@ -10,3 +10,4 @@ __pycache__/
 .venv/
 .env
 gemini_deep_research_prompt.md
+gemini_prompt_partnerschaften.md

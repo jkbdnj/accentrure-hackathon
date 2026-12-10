@@ -12,10 +12,10 @@ Jeder Schritt muss sich auf den vorherigen berufen können. Dann kann der CEO je
 
 ## 1. Strategie: wofür wir stehen
 
-*„Zuhause im Viertel und überall, wo du dein Leben lebst: ein Tarif, eine Rechnung.“*
+*„Helix lädt dort, wo Wien parkt: nachts in der Garage, tagsüber am Flotten-Hub, abgerechnet auf der Stromrechnung.“*
 
-- **Segment:** Wienerinnen und Wiener ohne eigenen Stellplatz (Laternenparker).
-- **Versprechen:** Helix-Kunden laden über Nacht im Viertel und tagsüber dort, wo sie ohnehin sind (Einkauf, Sport, Garage), zum Kombipreis.
+- **Segment:** Wienerinnen und Wiener ohne eigenen Stellplatz (Laternenparker) und E-Flotten (Taxi, Bolt, Carsharing).
+- **Versprechen:** Helix-Kunden laden über Nacht in der Garage ihres Wohnhauses oder einer öffentlichen Garage; Flotten laden tagsüber mit reserviertem Slot.
 - **Folge fürs Framework:** Wir suchen Orte, an denen unsere Zielgruppe **lange genug parkt**, und wählen die Ladeleistung nach der **Parkdauer**.
 
 ## 2. Ziel: eine Zielgröße, eine Nebenbedingung
@@ -28,7 +28,7 @@ Jeder Schritt muss sich auf den vorherigen berufen können. Dann kann der CEO je
 
 Wichtig: Gewinn und Abdeckung sind zwei verschiedene Ziele. Wir trennen sie bewusst:
 - **DC = Gewinn.** DC-Standorte werden nur nach Nachfrage und Netz gewählt.
-- **AC = Kundenbindung und Abdeckung.** Ein AC-Punkt rechnet sich an keinem Standort allein (ca. 590 € Ertrag pro Jahr bei 8.000 € Investition [Annahme]), er bindet Kombitarif-Kunden.
+- **AC = Kundenbindung und Abdeckung.** Ein AC-Punkt rechnet sich an keinem Standort allein (ca. 590 € Ertrag pro Jahr bei 8.000 € Investition [Annahme]), er bindet Kunden. Darum zahlt im Betreibermodell der Garageneigentümer die Hardware (Gate 3).
 
 ## 3. Harte Ausschlüsse zuerst (ja/nein, kein Score)
 
@@ -37,7 +37,8 @@ Was nicht geht, wird nicht bewertet, sondern aussortiert:
 | Ausschluss | Warum | Daten |
 |---|---|---|
 | Straßenraum | Per Vertrag der Stadt faktisch bei Wien Energie | research/R11 |
-| Keine Partnerfläche | Helix baut nur auf Partnerflächen | OSM: Supermärkte, Garagen, Märkte, Sport |
+| Keine Partnerfläche | Helix baut nur auf Partnerflächen | OSM: öffentliche und Wohnhausgaragen |
+| Partner schon gebunden | Handelsketten, Best in Parking, PAYUCA, Sozialbau haben schon einen Ladebetreiber | research/P3, `BLOCKED` in src/model.py |
 | Private Garagen, WIPARK | Nicht öffentlich bzw. Wiener Stadtwerke | OSM `access`, `operator` |
 | Netzgrenze | Leistung je Standort nicht überschreiten (44/150/600 kW) | grid_capacity.csv (Helix) |
 | Zu nah an anderem neuen Standort | Unter 400 m nur Doppelversorgung | Berechnet |
@@ -102,7 +103,21 @@ Ein Standort kommt nur in eine Welle, wenn er die Mindest-Ladung schaffen kann:
 | DC 150 kW | 70 T€ + ¼ Netzanschluss = 100 T€ | 0,22 € (dynamisch) | **≈ 156 kWh/Tag** (ca. 4 Ladungen) |
 | AC 11/22 kW | 8 T€ | 0,13 € | **≈ 20 kWh/Tag** |
 
-Werte aus `config/assumptions.csv` [Annahme], ohne Betriebskosten. Bei 8 % Auslastung schaffen die heutigen Helix-Punkte nur 17 kWh. Deshalb ist AC Kundenbindung und muss über den Kombitarif mitbezahlt werden.
+Werte aus `config/assumptions.csv` [Annahme], ohne Betriebskosten. Bei 8 % Auslastung schaffen die heutigen Helix-Punkte nur 17 kWh. Deshalb ist AC Kundenbindung, und die Hardware trägt der Garagenpartner.
+
+## 8a. Stage-Gates: Investitionsregel statt Hoffnung
+
+Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr) erreicht Welle 1 ohne Bedingungen keinen Payback in 15 Jahren. Deshalb baut eine Welle erst, wenn ihre Gates erfüllt sind:
+
+| Gate | Wirkung (kumuliert, Payback Welle 1) |
+|---|---|
+| keines | > 15 J. |
+| 1 Ankervertrag je Hub (Mindestabnahme, Slot-Reservierung → 200 kWh, Spitze 200 kW) | 11,9 J. |
+| 2 Flexibler Netzzugang Wiener Netze (−75 % Leistungspreis [unbelegt]) oder Batterie | 9,9 J. |
+| 3 Partner zahlt AC-Hardware (Betreibermodell) | 9,4 J. |
+| 4 Förderzusage 30 % auf DC | 8,0 J. |
+
+Die Gates stehen als Schalter in `config/assumptions.csv` und in der App.
 
 ## 9. Prüfen: woher wissen wir, dass es stimmt?
 

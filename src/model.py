@@ -16,11 +16,38 @@ from shapely.geometry import Point, shape
 ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "data/public/raw"
 
-# Ausbauplan je Welle (Empfehlung, research/00_EMPFEHLUNG.md)
-WAVES = {2027: dict(ac=40, hubs=6, boxes=0), 2028: dict(ac=100, hubs=5, boxes=0),
-         2029: dict(ac=110, hubs=4, boxes=3), 2030: dict(ac=110, hubs=2, boxes=3)}
+# Ausbauplan je Welle (Scope "Garage + Flotten-Hubs", research/P1-P4)
+# DC nur mit Ankerkunde (Taxifunk/Bolt/Carsharing): wenige Hubs, dafuer planbare Auslastung
+WAVES = {2027: dict(ac=40, hubs=6, boxes=0), 2028: dict(ac=110, hubs=2, boxes=0),
+         2029: dict(ac=120, hubs=1, boxes=2), 2030: dict(ac=122, hubs=1, boxes=2)}
+
+# Stage-Gates: eine Welle startet nur, wenn ihre Bedingungen erfuellt sind. Jedes Gate aendert Annahmen.
+GATES = {
+    "gate_anchor": ("Ankervertrag mit Mindestabnahme und Slot-Reservierung (Taxifunk/Bolt/Carsharing)",
+                    dict(dc_kwh_per_point_day=200, hub_peak_kw=200)),
+    "gate_flex": ("Flexibler Netzzugang Wiener Netze (ab 2027, Rabatt auf Leistungspreis gegen Abregelung)",
+                  dict(flex_grid_discount=0.75)),
+    "gate_partner_capex": ("Betreibermodell: Bauträger/Garage zahlt die AC-Hardware, Helix betreibt",
+                           dict(capex_ac_point=0)),
+    "gate_subsidy": ("Förderzusage (eCharge oder Nachfolger) über 30 % auf DC", dict(subsidy_dc_share=0.3)),
+}
+
+
+def apply_gates(a: dict) -> dict:
+    """Annahmen nach erfuellten Gates (Schalter gate_* in config/assumptions.csv, 1 = erfuellt)."""
+    out = dict(a)
+    for key, (_, change) in GATES.items():
+        if a.get(key, 0):
+            out |= {k: max(v, out.get(k, 0)) if k == "subsidy_dc_share" else v for k, v in change.items()}
+    return out
 DC_PER_HUB, DC_PER_BOX, AC_KW = 4, 2, 11
-AC_MAX = {"supermarket": 4, "garage": 6, "retail_large": 6}
+AC_MAX = {"wohnbau": 6, "garage": 6, "retail_large": 6}
+# Partner, die in Wien schon an einen Ladebetreiber gebunden sind (research/P3_partner_handel_frei.md)
+BLOCKED = {"spar": "Wien Energie", "eurospar": "Wien Energie", "interspar": "Wien Energie", "billa": "SMATRICS EnBW",
+           "penny": "SMATRICS EnBW", "hofer": "EVN", "lidl": "Lidl selbst", "ikea": "SMATRICS EnBW",
+           "xxxlutz": "EVN", "möbelix": "EVN", "mömax": "EVN", "obi": "Wien Energie", "hornbach": "Pfalzwerke",
+           "best in parking": "eigene Lader/Partner", "bip-garagen": "Best in Parking", "wipark": "Wiener Stadtwerke", "payuca": "PAYUCA/Verbund",
+           "sozialbau": "Sozialbau eigenes Angebot gemeinsam mobil", "bauhaus": "SMATRICS [unklar, Leadersnet 2022]"}
 MIN_SPACING_M = 400  # neue Standorte nicht naeher als 400 m zueinander
 
 
@@ -55,7 +82,14 @@ def district_of(lat, lon, polys):
     return None
 
 
+def blocked_by(name: str) -> str | None:
+    n = name.lower()
+    return next((v for k, v in BLOCKED.items() if k in n), None)
+
+
 def partner_sites(polys) -> pd.DataFrame:
+    """Kandidaten: oeffentliche Garagen, Wohnhausgaragen (Bautraeger) und freie Fachmaerkte.
+    Supermaerkte und gebundene Ketten fallen raus (BLOCKED)."""
     els = json.loads((RAW / "osm_partner_sites.json").read_text(encoding="utf-8"))["elements"]
     rows = []
     for e in els:
@@ -64,29 +98,24 @@ def partner_sites(polys) -> pd.DataFrame:
         lon = e.get("lon", e.get("center", {}).get("lon"))
         if lat is None:
             continue
+        oid = f'{e["type"]}/{e["id"]}'
         if t.get("shop") in ("furniture", "doityourself", "hardware"):
             name = (t.get("brand") or t.get("name") or "")
-            chain = next((c for c in ["IKEA", "XXXLutz", "Möbelix", "Mömax", "OBI", "Bauhaus", "Hornbach", "Hagebau", "Kika", "Leiner"]
-                          if c.lower().replace("ö", "o") in name.lower().replace("ö", "o")), None)
-            if not chain:
-                continue
-            rows.append(dict(osm_id=f'{e["type"]}/{e["id"]}', kind="retail_large", partner=chain, large=True,
-                             name=t.get("name", chain), lat=lat, lon=lon))
-        elif t.get("shop") == "supermarket":
-            name = (t.get("brand") or t.get("name") or "").lower()
-            chain = "Spar" if "spar" in name else "Billa" if "billa" in name else "Penny" if "penny" in name else None
-            if not chain:
-                continue
-            large = any(k in name for k in ["interspar", "eurospar", "billa plus"])
-            rows.append(dict(osm_id=f'{e["type"]}/{e["id"]}', kind="supermarket", partner=chain, large=large,
-                             name=t.get("name", chain), lat=lat, lon=lon))
-        else:
+            chain = next((c for c in ["Hagebau", "MediaMarkt"]
+                          if c.lower() in name.lower()), None)
+            if chain:
+                rows.append(dict(osm_id=oid, kind="retail_large", partner=chain, large=True, name=t.get("name", chain), lat=lat, lon=lon))
+        elif t.get("amenity") == "parking":
             op = t.get("operator", "")
-            # Wohnanlagen-Garagen (privat) sind nicht oeffentlich; WIPARK gehoert zu den Wiener Stadtwerken
-            if t.get("access") in ("private", "no") or "wipark" in op.lower():
+            if blocked_by(op) or blocked_by(t.get("name", "")):
                 continue
-            rows.append(dict(osm_id=f'{e["type"]}/{e["id"]}', kind="garage", partner=op or "Garage (Betreiber unbekannt)",
-                             large=True, name=t.get("name", op or "Garage"), lat=lat, lon=lon))
+            if t.get("access") in ("private", "no"):
+                # Wohnhaus-/Buerogarage: Helix macht sie mit Zufahrt fuer alle und Ad-hoc-Zahlung oeffentlich [Annahme]
+                rows.append(dict(osm_id=oid, kind="wohnbau", partner=op or "Wohnhausgarage (Bautraeger) [Annahme]",
+                                 large=False, name=t.get("name", op or "Wohnhausgarage"), lat=lat, lon=lon))
+            elif t.get("access") != "customers":
+                rows.append(dict(osm_id=oid, kind="garage", partner=op or "Garage (Betreiber unbekannt)",
+                                 large=True, name=t.get("name", op or "Garage"), lat=lat, lon=lon))
     s = pd.DataFrame(rows).drop_duplicates("osm_id")
     s["district_no"] = [district_of(a, b, polys) for a, b in zip(s.lat, s.lon)]
     return s.dropna(subset=["district_no"]).astype({"district_no": int})
@@ -145,8 +174,13 @@ def plan(s: pd.DataFrame) -> pd.DataFrame:
     n_boxes = sum(w["boxes"] for w in WAVES.values())
     n_ac = sum(w["ac"] for w in WAVES.values())
     # 1) DC-Hubs 4 x 150 kW nur bei 600 kW je Standort, grosse Maerkte und Garagen
-    hubs = take(s[(s.max_new_capacity_kw_per_site >= 600) & s.large], n_hubs,
-                lambda r: dict(site_type="DC-Hub", dc_points=DC_PER_HUB, ac_points=0, power_kw=600))
+    hub_c = s[(s.max_new_capacity_kw_per_site >= 600) & s.large].copy()
+    hub_c["hub_rank"] = hub_c.f_density + hub_c.f_ev_potential  # Nachfrage, ohne Luecken-Malus
+    hub_c = hub_c.sort_values("hub_rank", ascending=False)
+    hub_c = hub_c[hub_c.groupby("district_no").cumcount() < 3]  # hoechstens 3 Kandidaten je Bezirk: Hubs verteilen
+    hubs = take(hub_c, n_hubs,
+                lambda r: dict(site_type="DC-Hub", dc_points=DC_PER_HUB, ac_points=0, power_kw=600,
+                               anchor="Ankervertrag Taxifunk/Bolt/Carsharing [Annahme]"))
     # 2) Batterie-Boxen in den 44-kW-Innenbezirken
     boxes = take(s[s.max_new_capacity_kw_per_site <= 44], n_boxes,
                  lambda r: dict(site_type="Batterie-DC", dc_points=DC_PER_BOX, ac_points=0, power_kw=44))
@@ -215,18 +249,27 @@ def hourly_prices() -> pd.DataFrame:
 
 
 def dc_price(spot, a: dict):
-    """Kundenpreis DC netto je Stunde: fest oder Spot + Aufschlag mit Boden und Deckel."""
+    """Ad-hoc-Kundenpreis DC netto je Stunde: fest oder Spot + Aufschlag mit Boden und Deckel."""
     if a["dc_dynamic"]:
         return (spot + a["dc_markup"]).clip(lower=a["dc_floor_net"], upper=a["dc_cap_net"])
     return spot * 0 + a["price_dc_net"]
 
 
+def power_charge(a: dict) -> float:
+    """Leistungspreis je geladener kWh an einem Hub: EUR/kW/Jahr x abgerechnete Spitze / Jahres-kWh.
+    Lastmanagement begrenzt die Spitze, flexibler Netzzugang (Wiener Netze ab 2027) senkt den Preis."""
+    kwh_year = DC_PER_HUB * a["dc_kwh_per_point_day"] * 365
+    return a["power_price_kw_year"] * a["hub_peak_kw"] * (1 - a["flex_grid_discount"]) / kwh_year
+
+
 def dc_margin_hours(a: dict, hp: pd.DataFrame | None = None) -> pd.Series:
-    """DC-Marge je Stunde (8-20 Uhr) ueber 12 Monate mit echten Stundenpreisen."""
+    """DC-Marge je kWh und Stunde (8-20 Uhr) ueber 12 Monate mit echten Stundenpreisen.
+    Mischung aus Ankerkunden (Flottenvertrag: Spot + anchor_markup) und Ad-hoc-Kunden."""
     hp = hourly_prices() if hp is None else hp
     h = hp[hp.t.dt.hour.between(8, 19)]
     spot = h["spot"] * a["spot_markup"]
-    return dc_price(spot, a) - spot - a["grid_levies"] - a["power_charge_dc"] - a["partner_share"]
+    price = a["anchor_share"] * (spot + a["anchor_markup"]) + (1 - a["anchor_share"]) * dc_price(spot, a)
+    return price - spot - a["grid_levies"] - power_charge(a) - a["partner_share_dc"]
 
 
 def energy_cost(a: dict, prof: pd.DataFrame | None = None) -> dict:
@@ -242,6 +285,7 @@ def energy_cost(a: dict, prof: pd.DataFrame | None = None) -> dict:
 
 # ---------- Business Case Welle 1 ----------
 def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
+    a = apply_gates(a)
     w1 = p[p.wave == 2027]
     n_hubs = int((w1.site_type == "DC-Hub").sum())
     n_dc = int(w1.dc_points.sum())
@@ -255,7 +299,8 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
     e = energy_cost(a)
     mh = dc_margin_hours(a)
     m_dc = mh.mean()
-    e["dc_price_avg"] = mh.mean() + e["cost_dc"] + a["power_charge_dc"] + a["partner_share"]
+    e["dc_price_avg"] = mh.mean() + e["cost_dc"] + power_charge(a) + a["partner_share_dc"]
+    e["power_charge"] = power_charge(a)
     e["dc_loss_hours_share"] = float((mh < 0).mean())
     m_ac = a["price_ac_net"] - e["cost_ac"] - a["partner_share"]
     m_ex = a["price_ac_net"] - e["cost_ac"]  # Bestand: kein Partneranteil
@@ -306,13 +351,16 @@ if __name__ == "__main__":
     print(f"Marge DC {bc['margin_dc']:.3f}, AC {bc['margin_ac']:.3f} EUR/kWh; DC-Preis im Schnitt {bc['dc_price_avg']:.3f} netto; "
           f"DC-Stunden mit Verlust {bc['dc_loss_hours_share']:.1%}")
     a0 = load_assumptions()
-    fixed = business_case(p, a0 | dict(dc_dynamic=0))
-    print(f"Vergleich fester DC-Preis {a0['price_dc_net']:.3f}: Payback {fixed['payback_years']:.1f} J., Verluststunden {fixed['dc_loss_hours_share']:.1%}")
-    for name, sub in [("Pauschale alt 13.000/900", dict(subsidy_dc_point_eur=13000, subsidy_ac_point_eur=900)),
-                      ("eCharge 30 % DC", dict(subsidy_dc_share=0.3)), ("eCharge 60 % DC", dict(subsidy_dc_share=0.6))]:
-        for dyn in (0, 1):
-            r = business_case(p, a0 | sub | dict(dc_dynamic=dyn))
-            print(f"Foerderung {name}, {'dynamisch' if dyn else 'fest'}: Foerderung {r['subsidy']/1e3:.0f} T, Payback {r['payback_years']:.1f} J.")
+
+    def pb(b):
+        return f"{b['payback_years']:.1f} J." if b["payback_years"] else "> 15 J."
+    print("\nStage-Gates (kumuliert), Payback Welle 1:")
+    off = {k: 0 for k in GATES}
+    print(f"  keine Gates erfuellt: {pb(business_case(p, a0 | off))}")
+    on = {}
+    for k, (label, _) in GATES.items():
+        on[k] = 1
+        print(f"  + {label}: {pb(business_case(p, a0 | off | on))}")
     print(f"Noetiger Aufschlag fuer 8 Jahre: {markup_for_payback(p, a0)} EUR/kWh netto")
     print(f"Welle 1: Capex {bc['capex']/1e6:.2f} Mio, {bc['hubs']} Hubs, {bc['dc_points']} DC, {bc['ac_points']} AC; "
           f"Ertrag voll {bc['annual_full']/1e3:.0f} T/a; Payback {bc['payback_years']:.1f} J." if bc['payback_years'] else "kein Payback in 15 J.")

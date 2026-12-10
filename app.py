@@ -45,20 +45,30 @@ labels = {"density": "Laternenparker (Einwohnerdichte)", "ev_potential": "E-Auto
 w = pd.Series({k: st.sidebar.slider(labels[k], 0.0, 1.0, float(W[k]), 0.05) for k in W.index})
 w = w / w.sum() if w.sum() > 0 else W
 
-st.sidebar.header("Business Case (Annahmen)")
+st.sidebar.header("Stage-Gates Welle 1")
+st.sidebar.caption("Eine Welle startet nur, wenn ihre Gates erfüllt sind.")
 a = dict(A)
-a["dc_kwh_per_point_day"] = st.sidebar.slider("kWh je DC-Punkt und Tag", 100, 300, int(A["dc_kwh_per_point_day"]), 10)
+for g, (label, _) in model.GATES.items():
+    a[g] = float(st.sidebar.toggle(label, value=bool(A[g]), key=g))
+
+st.sidebar.header("Business Case (Annahmen)")
+if not a["gate_anchor"]:
+    a["dc_kwh_per_point_day"] = st.sidebar.slider("kWh je DC-Punkt und Tag (ohne Anker)", 80, 250, int(A["dc_kwh_per_point_day"]), 10)
+    a["hub_peak_kw"] = st.sidebar.slider("Abgerechnete Spitze je Hub kW", 150, 600, int(A["hub_peak_kw"]), 50)
 a["ac_kwh_per_point_day"] = st.sidebar.slider("kWh je AC-Punkt und Tag", 5, 30, int(A["ac_kwh_per_point_day"]), 1)
 a["dc_dynamic"] = float(st.sidebar.toggle("DC-Preis dynamisch (Börse + Aufschlag)", value=bool(A["dc_dynamic"])))
 if a["dc_dynamic"]:
-    a["dc_markup"] = st.sidebar.slider("DC-Aufschlag netto €/kWh", 0.20, 0.50, float(A["dc_markup"]), 0.01)
+    a["dc_markup"] = st.sidebar.slider("Ad-hoc-DC-Aufschlag netto €/kWh", 0.20, 0.50, float(A["dc_markup"]), 0.01)
 else:
     a["price_dc_net"] = st.sidebar.slider("DC-Festpreis netto €/kWh", 0.30, 0.60, float(A["price_dc_net"]), 0.01)
 a["spot_markup"] = st.sidebar.slider("Strompreis-Szenario (× letzte 12 Monate)", 0.5, 2.0, 1.0, 0.1)
 a["grid_levies"] = st.sidebar.slider("Netzentgelt + Abgaben €/kWh", 0.0, 0.15, float(A["grid_levies"]), 0.01)
+a["power_price_kw_year"] = st.sidebar.slider("Leistungspreis €/kW/Jahr", 0, 150, int(A["power_price_kw_year"]), 5)
+a["anchor_share"] = st.sidebar.slider("Anteil Ankerkunden an DC-kWh", 0.0, 1.0, float(A["anchor_share"]), 0.1)
 FOE = {"Keine (Basis, Programme 2026 geschlossen)": {}, "Alte Pauschale: 13.000 € DC, 900 € AC": dict(subsidy_dc_point_eur=13000, subsidy_ac_point_eur=900),
        "eCharge 30 % auf DC": dict(subsidy_dc_share=0.3), "eCharge 60 % auf DC (Bestfall)": dict(subsidy_dc_share=0.6)}
-a |= FOE[st.sidebar.selectbox("Förderung", list(FOE))]
+if not a["gate_subsidy"]:
+    a |= FOE[st.sidebar.selectbox("Förderung", list(FOE))]
 a["smart_charging"] = float(st.sidebar.toggle("AC Smart Charging (billigste Nachtstunden)", value=True))
 
 sites = model.score_sites(sites_raw, districts, w)
@@ -67,14 +77,15 @@ bc = model.business_case(plan, a)
 
 # ---------- Kopf ----------
 st.title("Helix Charging – die ersten 500 Ladepunkte in Wien")
-st.caption("Laden im Wohnviertel, abgerechnet auf der Stromrechnung. Partnerflächen bei Spar, Billa, Penny, Möbel- und Baumärkten und Garagen [Kooperationen angenommen].")
+st.caption("Helix lädt dort, wo Wien parkt: nachts in Wohnhaus- und öffentlichen Garagen, tagsüber an DC-Hubs mit Flotten-Ankerkunden. "
+           "Handelsketten sind in Wien schon an andere Betreiber gebunden und deshalb ausgeschlossen [Kooperationen angenommen].")
 k = st.columns(5)
 k[0].metric("Ladepunkte", f"{int(plan.dc_points.sum() + plan.ac_points.sum() + 60)}", "inkl. 60 Bestand")
 k[1].metric("Standorte neu", len(plan))
 k[2].metric("Capex Welle 1", f"{bc['capex']/1e6:.2f} Mio €", f"−{bc['subsidy']/1e3:.0f} T€ Förderung" if bc["subsidy"] else None)
 k[3].metric("Payback Welle 1", f"{bc['payback_years']:.1f} J." if bc["payback_years"] else "> 15 J.",
-            "unter 8 J." if bc["payback_years"] and bc["payback_years"] <= 8 else "über 8 J.", delta_color="normal"
-            if bc["payback_years"] and bc["payback_years"] <= 8 else "inverse")
+            ("unter 8 J." if bc["payback_years"] <= 7.95 else "an der Grenze 8 J." if bc["payback_years"] < 8.05 else "über 8 J.")
+            if bc["payback_years"] else "über 8 J.", delta_color="normal" if bc["payback_years"] and bc["payback_years"] < 8.05 else "inverse")
 k[4].metric("Marge DC / AC", f"{bc['margin_dc']:.2f} / {bc['margin_ac']:.2f} €/kWh")
 
 tab_map, tab_bc, tab_power, tab_method = st.tabs(["Karte und Wellen", "Business Case", "Strompreis live", "Methode und Quellen"])
@@ -120,19 +131,22 @@ with tab_bc:
 | Strom Spot DC (8–20 Uhr) | {bc['spot_dc']:.3f} |
 | Strom Spot AC (Nacht{', smart' if a['smart_charging'] else ''}) | {bc['spot_ac']:.3f} |
 | + Netzentgelt/Abgaben | {a['grid_levies']:.3f} |
-| DC-Kundenpreis im Schnitt netto ({'dynamisch' if a['dc_dynamic'] else 'fest'}) | {bc['dc_price_avg']:.3f} |
+| + Leistungspreis je DC-kWh (Hub) | {bc['power_charge']:.3f} |
+| DC-Kundenpreis im Schnitt netto (Anker + ad hoc) | {bc['dc_price_avg']:.3f} |
 | Marge DC nach Partner und Leistungspreis | **{bc['margin_dc']:.3f}** |
 | DC-Stunden mit Verlust (12 Monate) | {bc['dc_loss_hours_share']:.1%} |
 | Marge AC nach Partner | **{bc['margin_ac']:.3f}** |
 
 Ertrag im vollen Jahr nach Opex: **{bc['annual_full']/1e3:.0f} T€**. Payback: **{bc['payback_years']:.1f} Jahre** (Grenze 8).""" if bc["payback_years"] else "Kein Payback in 15 Jahren.")
-    fixed = model.business_case(plan, a | dict(dc_dynamic=0, price_dc_net=A["price_dc_net"]))
-    dyn = model.business_case(plan, a | dict(dc_dynamic=1))
-    need = model.markup_for_payback(plan, a)
-    st.info(f"**Fest vs. dynamisch:** Festpreis {A['price_dc_net']:.3f} €/kWh → Payback {fixed['payback_years'] or 99:.1f} J., "
-            f"{fixed['dc_loss_hours_share']:.1%} der DC-Stunden mit Verlust. Dynamisch mit {a['dc_markup']:.2f} € Aufschlag → "
-            f"{dyn['payback_years'] or 99:.1f} J., {dyn['dc_loss_hours_share']:.1%} Verluststunden. "
-            f"Für 8 Jahre nötig: **{need} € Aufschlag**" + (f" (Kundenpreis im Schnitt ca. {(need + bc['spot_dc']) * 1.2:.2f} € brutto)." if need else "."))
+    off = {k: 0.0 for k in model.GATES}
+    rows, on = [("Keine Gate erfüllt", model.business_case(plan, a | off)["payback_years"])], {}
+    for g, (label, _) in model.GATES.items():
+        on[g] = 1.0
+        rows.append(("+ " + label, model.business_case(plan, a | off | on)["payback_years"]))
+    st.markdown("**Stage-Gates (kumuliert):** Mit realistischen Wiener Netzkosten rechnet sich öffentliches Laden nicht von selbst. "
+                "Jede Bedingung senkt den Payback; erst alle zusammen erreichen die 8 Jahre.")
+    st.dataframe(pd.DataFrame([(l, f"{p:.1f} J." if p else "> 15 J.") for l, p in rows], columns=["Gate", "Payback Welle 1"]),
+                 hide_index=True, use_container_width=True)
     c2.line_chart(bc["cash"].set_index("year")["cumulative"], y_label="kumuliert € nach Capex", x_label="Jahr")
     st.caption("Alle Annahmen in config/assumptions.csv, markiert mit [Annahme]. Förderungen nicht eingerechnet.")
     st.dataframe(pd.read_csv("config/assumptions.csv"), hide_index=True, use_container_width=True)
@@ -145,7 +159,8 @@ with tab_power:
         c = st.columns(3)
         c[0].metric("Day-Ahead AT jetzt", f"{cur:.3f} €/kWh")
         p_now = float(model.dc_price(pd.Series([cur]), a).iloc[0])
-        c[1].metric("DC-Preis jetzt / Marge", f"{p_now:.2f} / {p_now - cur - a['grid_levies'] - a['power_charge_dc'] - a['partner_share']:.3f} €/kWh",
+        ag = model.apply_gates(a)
+        c[1].metric("DC ad hoc jetzt / Marge", f"{p_now:.2f} / {p_now - cur - a['grid_levies'] - model.power_charge(ag) - a['partner_share_dc']:.3f} €/kWh",
                     "dynamisch" if a["dc_dynamic"] else "Festpreis")
         night = lp[(lp.Zeit > now) & ((lp.Zeit.dt.hour >= 18) | (lp.Zeit.dt.hour <= 6))].head(13)
         best = night.nsmallest(6, "EUR/kWh").sort_values("Zeit")
@@ -163,9 +178,10 @@ with tab_power:
 
 with tab_method:
     st.markdown("""
-**Ablauf:** 973 Partnerflächen aus OpenStreetMap (Spar, Billa, Penny, IKEA, XXXLutz, Möbelix, Mömax, OBI, Bauhaus, Hornbach, öffentliche Garagen, ohne WIPARK) →
-Score 0–100 je Standort → Netzfilter (DC-Hub nur bei 600 kW, Batterie-DC in 44-kW-Bezirken, AC-Anzahl je Standort durch kW begrenzt) →
-Auswahl nach Score mit mindestens 400 m Abstand → Wellen nach Rang.
+**Ablauf:** Garagen aus OpenStreetMap → **Ausschluss gebundener Partner** (Spar, Billa, Penny, Hofer, Lidl, IKEA, XXXLutz-Gruppe, OBI,
+Hornbach, Bauhaus, Best in Parking, WIPARK, PAYUCA, Sozialbau; research/P3) → öffentliche Garagen und Wohnhausgaragen (Bauträger) →
+Score 0–100 je Standort → DC-Hubs nur bei 600 kW und nach Nachfrage (ohne Lücken-Malus, Ankerkunde je Hub), Batterie-DC in 44-kW-Bezirken,
+AC nach Score mit Mindestabdeckung je Bezirk und 400 m Abstand → Wellen nach Rang → **Stage-Gates** im Business Case.
 
 **Jährliche Pflege durch die Netzplanung:** `config/weights.csv` und `config/assumptions.csv` ändern, `python src/fetch_data.py`, dann `python src/model.py`.
 Für Graz/Linz: Bezirksgrenzen, Netztabelle und Bevölkerungsdaten tauschen, Code bleibt gleich.
