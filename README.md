@@ -12,9 +12,11 @@ Hackathon-Lösung für die (fiktive) Helix Energie AG: Wo sollen Wiens nächste 
 
 ```bash
 pip install -r requirements.txt
-python src/fetch_data.py   # Partnerstandorte (OSM) und Strompreise (Day-Ahead AT) aktualisieren
+python src/fetch_data.py   # Partnerstandorte + POI (OSM) und Strompreise (Day-Ahead AT) aktualisieren
 python src/model.py        # Bewertung, Plan der 500 Punkte, Business Case Welle 1
-streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
+python src/heatmap.py      # Heatmap 250x250 m ueber Wien (output/heatmap_250m.csv/.geojson)
+python src/mapviz.py       # Pitch-Export: output/strategy_map.html + strategy_map.png
+streamlit run app.py       # Demo mit Karte (LayerControl: Heatmap, POI, Wellen), Schiebereglern und Live-Strompreis
 ```
 
 ## Aufbau
@@ -23,9 +25,11 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 |---|---|
 | `config/weights.csv` | Kriterien und Gewichte des Bewertungs-Frameworks |
 | `config/assumptions.csv` | Alle Annahmen des Business Case, gekennzeichnet mit [Annahme] |
-| `src/fetch_data.py` | Holt Partnerflächen aus OpenStreetMap und Day-Ahead-Preise |
+| `src/fetch_data.py` | Holt Partnerflächen + POI-Layer (OSM) und Day-Ahead-Preise |
 | `src/model.py` | Standort-Score, Netzfilter, Auswahl, Wellen 2027–2030, Business Case |
 | `src/score.py` | Backtest gegen Helix-Auslastung und Robustheit der Gewichte |
+| `src/heatmap.py` | 250x250-m-Raster über Wien: Nachfrage + Wettbewerbs-Weißfläche + Netz je Zelle, Score wie Standortbewertung |
+| `src/mapviz.py` | Kartenaufbau (Layer: Heatmap, POI, Wettbewerber, Bestand, Wellen) + Export `strategy_map.html/.png` |
 | `app.py` | Streamlit-Demo |
 | `ladeplan.py`, `staedte/` | Werkzeug für andere Städte: `neu`, `holen`, `pruefen`, `rechnen`; Anleitung in `staedte/README.md`, Wien als Beispiel |
 | `data/public/` | Öffentliche Daten mit Quellen und Lizenzen in `SOURCES.md` |
@@ -33,7 +37,8 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 | `research/` | Recherche zu Konkurrenz, Preisen, Kooperationen, Kosten, Regulierung; drei Strategieoptionen und Empfehlung |
 | `helix-vienna-charging-plan.md` | Plan auf Englisch, auf das Modell abgeglichen (Framework, 83 Standorte, Gates, Payback-Formel) plus Recherche zu Wettbewerb, Nachfrage, Förderung und Blockiergebühren |
 | `research/E_evaluation.md`, `research/K_korrelation.md` | Prüfung der Strategie durch 20 Recherche- und 20 Gegenprüf-Agenten; Backtest und Robustheit |
-| `output/` | Ergebnisse: `plan_500.csv`, `sites_ranked.csv`, `district_ranking.csv` |
+| `web/` | Kunden-Webseite (`index.html`, gebaut mit `python web/build.py`) |
+| `output/` | Ergebnisse: `plan_500.csv`, `sites_ranked.csv`, `district_ranking.csv`, `heatmap_250m.csv/.geojson`, `strategy_map.html/.png` |
 | `helix_stations.csv`, `grid_capacity.csv` | Kundendaten der Helix Energie AG (fiktiv) |
 
 ## Für andere Städte
@@ -56,7 +61,9 @@ Anleitung: [`staedte/README.md`](staedte/README.md). `python ladeplan.py rechnen
 4. **Auswahl:** jeder Bezirk mindestens 8 Punkte, Rest nach Score, mindestens 400 m Abstand. 500 Punkte = 60 Bestand + 392 AC + 48 DC (10 Hubs, 4 Batterie-Boxen).
 5. **Wellen** 2027–2030 nach Rang; **Business Case Welle 1** mit Stromkosten aus dem stündlichen Day-Ahead-Profil der letzten 12 Monate, Netzentgelt, Leistungspreis, dynamischem Preis (Flotten Börse + 0,23, ad hoc Börse + 0,35, max. 0,466 netto = 0,56 brutto wie Wien Energie) und den **Stage-Gates** (`gate_*` in `config/assumptions.csv`, in der App als Schalter).
 
-Jährliche Pflege: Tabellen in `config/` anpassen und die drei Befehle oben ausführen. Für Graz oder Linz Bezirksgrenzen, Netztabelle und Bevölkerungsdaten tauschen.
+6. **Karte/Heatmap:** 250-m-Zellen über Wien mit Score (Einwohnerdichte, Pkw/km², Wettbewerber-Ladepunkte im Umkreis 500 m, Netzkapazität, Abstand zum Helix-Bestand – gleiche Gewichte wie der Standort-Score), dazu Layer für Supermärkte, Garagen, P+R, Bahnhöfe/U-Bahn (OSM), Wettbewerber-Punkte und die geplanten Standorte nach Welle. In der App: Tab **„Übersicht Wien“** zeigt alle POI-Kategorien auf einen Blick; Tab **„Karte & Plan“** hat einen Strategie-Schalter (Gesamtplan / Garagen & Wohnbau / DC-Hubs & Flotten / Supermarkt & Retail), der Karte, POI-Layer und Kandidaten auf die gewählte Strategie filtert, plus Wellen-Schalter. Standalone-Export: `output/strategy_map.html` (interaktiv) und `strategy_map.png` (Folien).
+
+Jährliche Pflege: Tabellen in `config/` anpassen und die Befehle oben ausführen. Für Graz oder Linz Bezirksgrenzen, Netztabelle und Bevölkerungsdaten tauschen.
 
 ## Quellen
 

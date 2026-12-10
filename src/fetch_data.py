@@ -22,18 +22,40 @@ Q = """[out:json][timeout:120];
 );
 out center tags;"""
 
+# POI-Layer fuer Karte/Heatmap: alle Supermaerkte, Garagen, P+R und Bahnhoefe/U-Bahn
+Q_POI = """[out:json][timeout:240];
+(
+  nwr["shop"~"^(supermarket|convenience)$"](48.117,16.18,48.323,16.578);
+  nwr["amenity"="parking"]["parking"~"multi-storey|underground"](48.117,16.18,48.323,16.578);
+  nwr["amenity"="parking"]["park_ride"~"yes|true|1",i](48.117,16.18,48.323,16.578);
+  nwr["amenity"="parking"]["name"~"P\\+R|Park & Ride|Parken und Reisen|Park\\+Ride",i](48.117,16.18,48.323,16.578);
+  nwr["public_transport"="park_ride"](48.117,16.18,48.323,16.578);
+  nwr["railway"="station"](48.117,16.18,48.323,16.578);
+  nwr["public_transport"="station"]["station"="subway"](48.117,16.18,48.323,16.578);
+);
+out center tags;"""
 
-def fetch_osm():
+
+def post_overpass(query: str):
     for url in MIRRORS:
         try:
-            r = requests.post(url, data={"data": Q}, headers=UA, timeout=(10, 180))
+            r = requests.post(url, data={"data": query}, headers=UA, timeout=(10, 300))
             r.raise_for_status()
             r.json()
-            break
+            return r
         except (requests.RequestException, ValueError) as e:
             print("Overpass nicht erreichbar:", url, type(e).__name__)
-    else:
-        raise SystemExit("Kein Overpass-Server erreichbar")
+    raise SystemExit("Kein Overpass-Server erreichbar")
+
+
+def fetch_pois():
+    r = post_overpass(Q_POI)
+    (RAW / "osm_pois_vienna.json").write_text(r.text, encoding="utf-8")
+    print("POI Elemente:", len(r.json()["elements"]))
+
+
+def fetch_osm():
+    r = post_overpass(Q)
     (RAW / "osm_partner_sites.json").write_text(r.text, encoding="utf-8")
     print("OSM Elemente:", len(r.json()["elements"]))
 
@@ -55,3 +77,4 @@ def fetch_prices(days=365):
 if __name__ == "__main__":
     fetch_prices()
     fetch_osm()
+    fetch_pois()

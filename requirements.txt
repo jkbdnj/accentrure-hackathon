@@ -3,5 +3,7 @@ numpy
 requests
 shapely
 streamlit
-folium
 streamlit-folium
+folium
+pyproj
+matplotlib
