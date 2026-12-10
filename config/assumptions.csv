@@ -26,3 +26,4 @@ dc_cap_net,0.60,EUR/kWh,[Annahme] Preisdeckel netto (ca. 0.72 brutto unter SMATR
 subsidy_dc_share,0,share,Foerderquote auf DC-Punkte und Netzanschluss (Basis 0: Bundesprogramme 2026 geschlossen; eCharge angekuendigt bis 60 %)
 subsidy_dc_point_eur,0,EUR,Pauschale je DC-Punkt (alte eMobilitaetsoffensive: 13.000 EUR bei 100-300 kW)
 subsidy_ac_point_eur,0,EUR,Pauschale je AC-Punkt (alte eMobilitaetsoffensive: 900 EUR)
+min_points_per_district,8,Punkte,Mindestabdeckung: jeder Bezirk bekommt zuerst mindestens 8 Ladepunkte (Gerechtigkeit und Flaechendeckung im Kombitarif)

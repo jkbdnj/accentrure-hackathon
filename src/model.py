@@ -152,16 +152,35 @@ def plan(s: pd.DataFrame) -> pd.DataFrame:
                  lambda r: dict(site_type="Batterie-DC", dc_points=DC_PER_BOX, ac_points=0, power_kw=44))
     # 3) AC-Cluster, Anzahl Punkte durch Netzgrenze je Standort begrenzt
     ac, left = [], n_ac
-    for _, r in s.iterrows():
-        if left <= 0:
-            break
-        if not far_enough(r):
-            continue
+    used = set()
+
+    def add_ac(r):
+        nonlocal left
         n = int(min(AC_MAX[r.kind], r.max_new_capacity_kw_per_site // AC_KW, left))
         row = dict(r) | dict(site_type="AC", dc_points=0, ac_points=n, power_kw=n * AC_KW)
         chosen.append(row)
         ac.append(row)
+        used.add(r.osm_id)
         left -= n
+
+    # 3a) Mindestabdeckung: jeder Bezirk bekommt zuerst min_points_per_district Punkte (DC zaehlt mit)
+    min_pts = int(load_assumptions().get("min_points_per_district", 0))
+    for dno, grp in s.groupby("district_no", sort=False):
+        have = sum(c["dc_points"] + c["ac_points"] for c in chosen if c["district_no"] == dno)
+        for _, r in grp.iterrows():
+            if have >= min_pts or left <= 0:
+                break
+            if far_enough(r):
+                add_ac(r)
+                have += ac[-1]["ac_points"]
+    # 3b) Rest nach Score
+    for _, r in s.iterrows():
+        if left <= 0:
+            break
+        if r.osm_id in used or not far_enough(r):
+            continue
+        add_ac(r)
+    ac.sort(key=lambda c: -c["score"])
 
     # Wellen nach Score-Rang innerhalb jedes Typs
     def assign(rows, key, unit):
