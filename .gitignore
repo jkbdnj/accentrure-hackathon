@@ -1,0 +1,11 @@
+# interne Notizen und Unterlagen der Veranstaltung
+PROJECT_STATE.md
+Hackathon_Kickoff.pdf
+tu-hackathon-coding-agents.md
+.claude/
+CLAUDE.md
+# Python
+__pycache__/
+*.pyc
+.venv/
+.env

@@ -1,0 +1,6 @@
+criterion,weight,description
+density,0.30,Einwohner je km2 im Bezirk - Laternenparker-Nachfrage (Stadt Wien 2025)
+ev_potential,0.20,Private Pkw je km2 im Bezirk - E-Auto-Potenzial bei 6.1 % E-Anteil [Annahme gleicher Anteil]
+gap,0.25,Wenige oeffentliche Ladepunkte im Umkreis von 500 m (OSM 2026)
+grid,0.15,Netzkapazitaet je Standort laut Helix (44/150/600 kW)
+distance_helix,0.10,Abstand zum naechsten Helix-Bestandsstandort (keine Doppelversorgung)

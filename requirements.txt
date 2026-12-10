@@ -1,0 +1,7 @@
+pandas
+numpy
+requests
+shapely
+streamlit
+folium
+streamlit-folium

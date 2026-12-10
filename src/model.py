@@ -1,0 +1,243 @@
+"""Helix Charging: Standortbewertung, Verteilung der 500 Punkte und Business Case Welle 1.
+
+Alle Stellschrauben liegen in config/weights.csv und config/assumptions.csv.
+Das Netzplanungsteam aendert nur diese Tabellen und fuehrt aus:  python src/model.py
+Ergebnis: output/sites_ranked.csv, output/plan_500.csv, Konsolenzusammenfassung.
+"""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+from shapely.geometry import Point, shape
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data/public/raw"
+
+# Ausbauplan je Welle (Empfehlung, research/00_EMPFEHLUNG.md)
+WAVES = {2027: dict(ac=40, hubs=6, boxes=0), 2028: dict(ac=100, hubs=5, boxes=0),
+         2029: dict(ac=110, hubs=4, boxes=3), 2030: dict(ac=110, hubs=2, boxes=3)}
+DC_PER_HUB, DC_PER_BOX, AC_KW = 4, 2, 11
+AC_MAX = {"supermarket": 4, "garage": 6}
+MIN_SPACING_M = 400  # neue Standorte nicht naeher als 400 m zueinander
+
+
+# ---------- Daten laden ----------
+def load_assumptions() -> dict:
+    a = pd.read_csv(ROOT / "config/assumptions.csv")
+    return dict(zip(a["key"], a["value"].astype(float)))
+
+
+def load_weights() -> pd.Series:
+    return pd.read_csv(ROOT / "config/weights.csv").set_index("criterion")["weight"]
+
+
+def districts():
+    gj = json.loads((RAW / "bezirksgrenzen_wien.geojson").read_text(encoding="utf-8"))
+    polys = [(int(f["properties"]["BEZNR"]), shape(f["geometry"])) for f in gj["features"]]
+    pop = pd.read_csv(ROOT / "data/public/population_density_2025.csv")
+    cars = pd.read_csv(ROOT / "data/public/car_stock_2025.csv")
+    grid = pd.read_csv(ROOT / "grid_capacity.csv")
+    d = (grid[["district_no", "district_name", "grid_capacity", "max_new_capacity_kw_per_site"]]
+         .merge(pop[["district_no", "pop_density_per_km2", "area_km2"]], on="district_no")
+         .merge(cars[["district_no", "pkw_owner_female", "pkw_owner_male"]], on="district_no"))
+    d["private_pkw_per_km2"] = (d["pkw_owner_female"] + d["pkw_owner_male"]) / d["area_km2"]
+    return polys, d
+
+
+def district_of(lat, lon, polys):
+    p = Point(lon, lat)
+    for no, poly in polys:
+        if poly.contains(p):
+            return no
+    return None
+
+
+def partner_sites(polys) -> pd.DataFrame:
+    els = json.loads((RAW / "osm_partner_sites.json").read_text(encoding="utf-8"))["elements"]
+    rows = []
+    for e in els:
+        t = e.get("tags", {})
+        lat = e.get("lat", e.get("center", {}).get("lat"))
+        lon = e.get("lon", e.get("center", {}).get("lon"))
+        if lat is None:
+            continue
+        if t.get("shop") == "supermarket":
+            name = (t.get("brand") or t.get("name") or "").lower()
+            chain = "Spar" if "spar" in name else "Billa" if "billa" in name else "Penny" if "penny" in name else None
+            if not chain:
+                continue
+            large = any(k in name for k in ["interspar", "eurospar", "billa plus"])
+            rows.append(dict(osm_id=f'{e["type"]}/{e["id"]}', kind="supermarket", partner=chain, large=large,
+                             name=t.get("name", chain), lat=lat, lon=lon))
+        else:
+            op = t.get("operator", "")
+            # Wohnanlagen-Garagen (privat) sind nicht oeffentlich; WIPARK gehoert zu den Wiener Stadtwerken
+            if t.get("access") in ("private", "no") or "wipark" in op.lower():
+                continue
+            rows.append(dict(osm_id=f'{e["type"]}/{e["id"]}', kind="garage", partner=op or "Garage (Betreiber unbekannt)",
+                             large=True, name=t.get("name", op or "Garage"), lat=lat, lon=lon))
+    s = pd.DataFrame(rows).drop_duplicates("osm_id")
+    s["district_no"] = [district_of(a, b, polys) for a, b in zip(s.lat, s.lon)]
+    return s.dropna(subset=["district_no"]).astype({"district_no": int})
+
+
+def haversine_m(lat1, lon1, lat2, lon2):
+    lat1, lon1, lat2, lon2 = map(np.radians, (lat1, lon1, lat2, lon2))
+    a = np.sin((lat2 - lat1) / 2) ** 2 + np.cos(lat1) * np.cos(lat2) * np.sin((lon2 - lon1) / 2) ** 2
+    return 6371000 * 2 * np.arcsin(np.sqrt(a))
+
+
+# ---------- Bewertung ----------
+def minmax(s):
+    return (s - s.min()) / (s.max() - s.min()) if s.max() > s.min() else s * 0
+
+
+def score_sites(sites: pd.DataFrame, d: pd.DataFrame, weights: pd.Series) -> pd.DataFrame:
+    s = sites.merge(d, on="district_no")
+    ch = pd.read_csv(ROOT / "data/public/osm_charging_stations_vienna_2026-12-10.csv")
+    ch = ch[ch["is_public"] == True]  # noqa: E712
+    ch_pts = ch["capacity"].fillna(2).clip(upper=20).to_numpy()  # fehlende capacity = 2 Punkte [Annahme]
+    hx = pd.read_csv(ROOT / "helix_stations.csv")
+    dist = haversine_m(s.lat.to_numpy()[:, None], s.lon.to_numpy()[:, None], ch.lat.to_numpy()[None], ch.lon.to_numpy()[None])
+    s["public_points_500m"] = (ch_pts[None] * (dist < 500)).sum(axis=1)
+    dh = haversine_m(s.lat.to_numpy()[:, None], s.lon.to_numpy()[:, None], hx.latitude.to_numpy()[None], hx.longitude.to_numpy()[None])
+    s["dist_helix_m"] = dh.min(axis=1).round()
+
+    s["f_density"] = minmax(s["pop_density_per_km2"])
+    s["f_ev_potential"] = minmax(s["private_pkw_per_km2"])
+    s["f_gap"] = minmax(1 / (1 + s["public_points_500m"]))
+    s["f_grid"] = s["grid_capacity"].map({"constrained": 0.0, "medium": 0.5, "high": 1.0})
+    s["f_distance_helix"] = (s["dist_helix_m"].clip(upper=1000) / 1000)
+    s["score"] = 100 * sum(weights[k] * s[f"f_{k}"] for k in weights.index)
+    return s.sort_values("score", ascending=False).reset_index(drop=True)
+
+
+# ---------- Auswahl der 500 Punkte ----------
+def plan(s: pd.DataFrame) -> pd.DataFrame:
+    chosen = []
+
+    def far_enough(r):
+        return all(haversine_m(r.lat, r.lon, c["lat"], c["lon"]) >= MIN_SPACING_M for c in chosen)
+
+    def take(cands, n, build):
+        out = []
+        for _, r in cands.iterrows():
+            if len(out) == n:
+                break
+            if far_enough(r):
+                row = dict(r) | build(r)
+                chosen.append(row)
+                out.append(row)
+        return out
+
+    n_hubs = sum(w["hubs"] for w in WAVES.values())
+    n_boxes = sum(w["boxes"] for w in WAVES.values())
+    n_ac = sum(w["ac"] for w in WAVES.values())
+    # 1) DC-Hubs 4 x 150 kW nur bei 600 kW je Standort, grosse Maerkte und Garagen
+    hubs = take(s[(s.max_new_capacity_kw_per_site >= 600) & s.large], n_hubs,
+                lambda r: dict(site_type="DC-Hub", dc_points=DC_PER_HUB, ac_points=0, power_kw=600))
+    # 2) Batterie-Boxen in den 44-kW-Innenbezirken
+    boxes = take(s[s.max_new_capacity_kw_per_site <= 44], n_boxes,
+                 lambda r: dict(site_type="Batterie-DC", dc_points=DC_PER_BOX, ac_points=0, power_kw=44))
+    # 3) AC-Cluster, Anzahl Punkte durch Netzgrenze je Standort begrenzt
+    ac, left = [], n_ac
+    for _, r in s.iterrows():
+        if left <= 0:
+            break
+        if not far_enough(r):
+            continue
+        n = int(min(AC_MAX[r.kind], r.max_new_capacity_kw_per_site // AC_KW, left))
+        row = dict(r) | dict(site_type="AC", dc_points=0, ac_points=n, power_kw=n * AC_KW)
+        chosen.append(row)
+        ac.append(row)
+        left -= n
+
+    # Wellen nach Score-Rang innerhalb jedes Typs
+    def assign(rows, key, unit):
+        i = 0
+        for year, w in WAVES.items():
+            quota = w[key]
+            while quota > 0 and i < len(rows):
+                rows[i]["wave"] = year
+                quota -= unit(rows[i])
+                i += 1
+    assign(hubs, "hubs", lambda r: 1)
+    assign(boxes, "boxes", lambda r: 1)
+    assign(ac, "ac", lambda r: r["ac_points"])
+    p = pd.DataFrame(hubs + boxes + ac)
+    return p.sort_values(["wave", "score"], ascending=[True, False]).reset_index(drop=True)
+
+
+# ---------- Strompreis ----------
+def price_profile() -> pd.DataFrame:
+    """Mittlerer Day-Ahead-Preis AT je Stunde (EUR/kWh) aus den letzten 12 Monaten (aWATTar/EPEX)."""
+    p = pd.DataFrame(json.loads((RAW / "awattar_prices_365d.json").read_text()))
+    p["t"] = pd.to_datetime(p.start_timestamp, unit="ms", utc=True).dt.tz_convert("Europe/Vienna")
+    return p.groupby(p.t.dt.hour)["marketprice"].mean().div(1000).rename("eur_per_kwh").to_frame()
+
+
+def energy_cost(a: dict, prof: pd.DataFrame | None = None) -> dict:
+    """Beschaffungspreis je kWh nach Ladeprofil: DC tagsueber 8-20 Uhr, AC abends/nachts 18-7 Uhr
+    (mit Smart Charging: nur die 6 billigsten Nachtstunden)."""
+    prof = price_profile() if prof is None else prof
+    spot = prof["eur_per_kwh"] * a["spot_markup"]
+    dc = spot.loc[8:19].mean()
+    night = pd.concat([spot.loc[18:23], spot.loc[0:6]])
+    ac = night.nsmallest(6).mean() if a["smart_charging"] else night.mean()
+    return dict(spot_dc=dc, spot_ac=ac, cost_dc=dc + a["grid_levies"], cost_ac=ac + a["grid_levies"])
+
+
+# ---------- Business Case Welle 1 ----------
+def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
+    w1 = p[p.wave == 2027]
+    n_hubs = int((w1.site_type == "DC-Hub").sum())
+    n_dc = int(w1.dc_points.sum())
+    n_ac = int(w1.ac_points.sum())
+    capex = (n_dc * a["capex_dc_point"] + n_hubs * a["capex_grid_hub"]
+             + int((w1.site_type == "Batterie-DC").sum()) * a["capex_battery_box"]
+             + n_ac * a["capex_ac_point"] + a["capex_wave1_other"])
+    e = energy_cost(a)
+    m_dc = a["price_dc_net"] - e["cost_dc"] - a["power_charge_dc"] - a["partner_share"]
+    m_ac = a["price_ac_net"] - e["cost_ac"] - a["partner_share"]
+    m_ex = a["price_ac_net"] - e["cost_ac"]  # Bestand: kein Partneranteil
+    full = (n_dc * a["dc_kwh_per_point_day"] * m_dc + n_ac * a["ac_kwh_per_point_day"] * m_ac
+            + 60 * (a["existing_kwh_per_point_day"] - 17.3) * m_ex) * 365  # nur Mehrertrag Bestand
+    cash, cum, payback = [], 0.0, None
+    for y in range(1, years + 1):
+        ramp = a["ramp_y1"] if y == 1 else a["ramp_y2"] if y == 2 else (1 + a["growth_from_y4"]) ** max(0, y - 3)
+        cf = full * ramp + a["subscription_income"] - a["opex_wave1"]
+        prev, cum = cum, cum + cf
+        cash.append(dict(year=y, cashflow=round(cf), cumulative=round(cum - capex)))
+        if payback is None and cum >= capex:
+            payback = y - 1 + (capex - prev) / cf
+    return dict(capex=capex, dc_points=n_dc, ac_points=n_ac, hubs=n_hubs, margin_dc=m_dc, margin_ac=m_ac,
+                annual_full=full + a["subscription_income"] - a["opex_wave1"], payback_years=payback,
+                cash=pd.DataFrame(cash), **e)
+
+
+def run(weights=None, a=None):
+    polys, d = districts()
+    sites = score_sites(partner_sites(polys), d, load_weights() if weights is None else weights)
+    p = plan(sites)
+    bc = business_case(p, load_assumptions() if a is None else a)
+    return sites, p, bc
+
+
+if __name__ == "__main__":
+    sites, p, bc = run()
+    (ROOT / "output").mkdir(exist_ok=True)
+    sites.to_csv(ROOT / "output/sites_ranked.csv", index=False)
+    cols = ["wave", "site_type", "partner", "name", "district_no", "district_name", "dc_points", "ac_points",
+            "power_kw", "score", "public_points_500m", "lat", "lon"]
+    p[cols].to_csv(ROOT / "output/plan_500.csv", index=False)
+    print(f"Kandidaten: {len(sites)} ({sites.kind.value_counts().to_dict()})")
+    print(f"Neue Punkte: DC {p.dc_points.sum()}, AC {p.ac_points.sum()}, + 60 Bestand = {p.dc_points.sum() + p.ac_points.sum() + 60}")
+    print(p.groupby("wave")[["dc_points", "ac_points"]].sum())
+    print(p.groupby("partner")[["dc_points", "ac_points"]].sum().sort_values("ac_points", ascending=False).head(8))
+    print(f"\nStrom: Spot DC {bc['spot_dc']:.3f}, Spot AC {bc['spot_ac']:.3f} EUR/kWh; Kosten inkl. Netz DC {bc['cost_dc']:.3f}, AC {bc['cost_ac']:.3f}")
+    print(f"Marge DC {bc['margin_dc']:.3f}, AC {bc['margin_ac']:.3f} EUR/kWh")
+    print(f"Welle 1: Capex {bc['capex']/1e6:.2f} Mio, {bc['hubs']} Hubs, {bc['dc_points']} DC, {bc['ac_points']} AC; "
+          f"Ertrag voll {bc['annual_full']/1e3:.0f} T/a; Payback {bc['payback_years']:.1f} J." if bc['payback_years'] else "kein Payback in 15 J.")

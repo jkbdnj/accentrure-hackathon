@@ -1,0 +1,21 @@
+key,value,unit,label
+capex_dc_point,70000,EUR,[Annahme] DC 150 kW je Punkt (R10: 60-140 T EUR)
+capex_grid_hub,120000,EUR,[Annahme] Netzanschluss je DC-Hub
+capex_ac_point,8000,EUR,[Annahme] AC 11 kW mit Lastmanagement (R10)
+capex_battery_box,190000,EUR,[Annahme] Batterie-DC-Box 2 Punkte an 44 kW Anschluss (R08)
+capex_wave1_other,800000,EUR,[Annahme] Bestand verlegen 0.3 + IT 0.3 + Akquise 0.2 Mio
+dc_kwh_per_point_day,200,kWh,[Annahme] 5 Ladungen a 40 kWh
+ac_kwh_per_point_day,12,kWh,[Annahme] DE-Benchmark ca. 11 kWh (R13)
+existing_kwh_per_point_day,26,kWh,[Annahme] Bestand 17 kWh heute (Helix) +50 % nach Verlegung
+price_dc_net,0.437,EUR/kWh,[Annahme] Mix Flotte/Kombi/ad hoc netto (R05)
+price_ac_net,0.366,EUR/kWh,[Annahme] Mix Kombi/ad hoc netto (R05)
+grid_levies,0.06,EUR/kWh,[Annahme] Netzentgelt und Abgaben auf Ladestrom
+partner_share,0.03,EUR/kWh,[Annahme] Umsatzbeteiligung Partner (Spar/Billa/Garage)
+power_charge_dc,0.03,EUR/kWh,[Annahme] Leistungspreis DC
+spot_markup,1.0,factor,Szenario-Faktor auf Day-Ahead-Preis (1.0 = letzte 12 Monate)
+smart_charging,1,0/1,AC laedt in den 6 billigsten Nachtstunden statt sofort
+subscription_income,71000,EUR/a,[Annahme] 1000 Kombikunden x 4.08 EUR + 120 Flottenfahrzeuge x 15 EUR (monatlich)
+opex_wave1,122000,EUR/a,[Annahme] Backend 30 EUR/Port/Monat + Wartung + Service (R10)
+ramp_y1,0.5,factor,[Annahme] Auslastung Jahr 1
+ramp_y2,0.8,factor,[Annahme] Auslastung Jahr 2
+growth_from_y4,0.10,1/a,[Annahme] E-Pkw Wien 46.000 -> 120-160.000 bis 2030 (R12)

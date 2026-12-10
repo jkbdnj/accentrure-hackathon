@@ -1,0 +1,804 @@
+osm_type,osm_id,lat,lon,district_no,district_name,access,capacity,max_socket_output_kw,sockets,operator,network,name,is_public
+node,1733303065,48.2226444,16.3987848,2,Leopoldstadt,,2.0,,type2,Telekom Austria,A1,,True
+node,2765737959,48.2321208,16.4136546,22,Donaustadt,,3.0,,schuko,,,,True
+node,2957268832,48.1372745,16.301714,23,Liesing,yes,,,,,,,True
+node,2984618511,48.1989999,16.3676315,4,Wieden,,2.0,,,Wien Energie,,,True
+node,3442486027,48.2431391,16.4568282,22,Donaustadt,,2.0,,type2,SMATRICS,,,True
+node,3501430761,48.2272335,16.3486381,18,Währing,,,,schuko,Wien Energie,,,True
+node,3659474512,48.2175345,16.3953711,2,Leopoldstadt,,1.0,,,A1,,,True
+node,4916737825,48.137174,16.3397921,23,Liesing,,,,,Tele Haase Steuergeräte GmbH,,,True
+node,5343850319,48.2183226,16.3672422,9,Alsergrund,,,22.0,type2,SMATRICS,,,True
+node,5557593436,48.1763651,16.3020763,13,Hietzing,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5573807860,48.252819,16.41364,21,Floridsdorf,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5652469184,48.2252914,16.5027167,22,Donaustadt,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5659122975,48.1918628,16.3167801,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5659491115,48.1905064,16.3254571,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5659502551,48.1950073,16.3368581,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,5659511768,48.1973397,16.3356462,15,Rudolfsheim-Fünfhaus,,,11.0,schuko;type2,Wien Energie,,,True
+node,5659513219,48.2034866,16.3260505,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5659520568,48.1991808,16.3111028,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,5659525465,48.1864093,16.3311688,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,5691837906,48.1253041,16.2241285,23,Liesing,,,11.0,schuko;type2,Wien Energie,,,True
+node,5732456956,48.1293154,16.3104075,23,Liesing,,8.0,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5732464556,48.1376423,16.3119669,23,Liesing,,,11.0,schuko;type2,Wien Energie,,,True
+node,5732505406,48.2142629,16.5114173,22,Donaustadt,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5732692821,48.2249299,16.5010108,22,Donaustadt,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5732760236,48.2256529,16.501085,22,Donaustadt,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5732762046,48.2242727,16.4982132,22,Donaustadt,,22.0,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5732769580,48.2274579,16.4865956,22,Donaustadt,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5733782633,48.2376826,16.4783561,22,Donaustadt,,,11.0,type2,Wien Energie GmbH,,,True
+node,5733793282,48.228659,16.4583366,22,Donaustadt,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5733797648,48.2184575,16.4500201,22,Donaustadt,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5733803538,48.2038313,16.4333897,2,Leopoldstadt,,2.0,11.0,schuko;type2,Wien Energie,,,True
+node,5733807836,48.2320233,16.4125883,22,Donaustadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5733813155,48.2462083,16.4341389,22,Donaustadt,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5733816278,48.2646094,16.4539633,21,Floridsdorf,,,11.0,schuko;type2,Wien Energie,,,True
+node,5733824599,48.2780656,16.4561321,21,Floridsdorf,,,11.0,schuko;type2,Wien Energie,,,True
+node,5733829649,48.2987037,16.4210288,21,Floridsdorf,,2.0,11.0,type2,Wien Energie,,,True
+node,5733853343,48.2582956,16.4096241,21,Floridsdorf,,2.0,22.0,schuko;type2,Wien Energie,,,True
+node,5733857689,48.257438,16.3969763,21,Floridsdorf,yes,2.0,11.0,type2,Wien Energie,,,True
+node,5733862030,48.2608942,16.3883353,21,Floridsdorf,,2.0,11.0,type2,Wien Energie,,,True
+node,5733869519,48.2713072,16.4055487,21,Floridsdorf,,2.0,11.0,type2,Wien Energie,,,True
+node,5733876948,48.2680135,16.4290709,21,Floridsdorf,,,11.0,schuko;type2,Wien Energie,,,True
+node,5733881625,48.2679655,16.4290617,21,Floridsdorf,,,11.0,schuko;type2,Wien Energie,,,True
+node,5733885220,48.2596839,16.3651628,19,Döbling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5761742719,48.1378195,16.2574216,23,Liesing,,1.0,50.0,chademo;type2_combo,Turmstrom,,,True
+node,5792301824,48.2497115,16.3626421,19,Döbling,,2.0,11.0,type2,Wien Energie,,,True
+node,5792374980,48.246805,16.3662913,19,Döbling,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792605625,48.2430996,16.3800773,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,5792617049,48.2404904,16.3870064,20,Brigittenau,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792620774,48.2336526,16.3836777,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,5792627271,48.2223926,16.3899966,2,Leopoldstadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792629798,48.2218445,16.3968183,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5792633099,48.2165366,16.3907253,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5792639186,48.2176698,16.3984958,2,Leopoldstadt,yes,,11.0,type2,Best in Parking,,,True
+node,5792641953,48.2176625,16.3994338,2,Leopoldstadt,yes,,11.0,type2,Wien Energie,,,True
+node,5792649061,48.212914,16.4130476,2,Leopoldstadt,,,11.0,type2,Wien Energie,,,True
+node,5792656958,48.2129031,16.4130738,2,Leopoldstadt,,,11.0,type2,Wien Energie,,,True
+node,5792670261,48.154214,16.4425093,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,5792678553,48.1751641,16.4388276,11,Simmering,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792932199,48.1816618,16.4228854,11,Simmering,customers,2.0,11.0,schuko;type2,Wien Energie,,,True
+node,5792935761,48.1852628,16.4210159,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,5792940384,48.1745988,16.4079802,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,5792942456,48.1864298,16.4065212,3,Landstraße,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792945171,48.1908036,16.4124742,3,Landstraße,,1.0,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5792947508,48.1897975,16.4048394,3,Landstraße,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792952587,48.1718256,16.3890135,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792954309,48.1721874,16.3802536,10,Favoriten,,,11.0,type2,Wien Energie,,,True
+node,5792955457,48.1751285,16.3798317,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792957857,48.1778401,16.383473,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792960179,48.1841888,16.3786082,10,Favoriten,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792961101,48.1840996,16.3785785,10,Favoriten,,,11.0,schuko;type2,Wien Energie,,,True
+node,5792963467,48.1684324,16.3468354,10,Favoriten,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,5792966193,48.1711702,16.3333749,12,Meidling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792967737,48.1647098,16.3336301,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,5792971402,48.1658969,16.3163252,12,Meidling,,2.0,11.0,type2,Wien Energie,,,True
+node,5792972362,48.175072,16.333377,12,Meidling,,2.0,11.0,type2,Wien Energie,,,True
+node,5792973727,48.1617455,16.3159072,12,Meidling,private,2.0,11.0,schuko;type2,Wien Energie,,,False
+node,5792976593,48.146381,16.2963323,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792979803,48.1468126,16.2864188,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792980697,48.1364814,16.2797904,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792984598,48.1306378,16.3103094,23,Liesing,,2.0,11.0,type2,Wien Energie,,,True
+node,5792984699,48.1365778,16.3126522,23,Liesing,,2.0,11.0,type2,Wien Energie,,,True
+node,5792988551,48.1706919,16.2892026,13,Hietzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5792989701,48.1749563,16.2843213,13,Hietzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5793002442,48.1828852,16.3600459,5,Margareten,,2.0,11.0,type2,Wien Energie,,,True
+node,5808629410,48.1664883,16.2576795,13,Hietzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808650953,48.1919245,16.2775981,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,5808665071,48.2015476,16.2627997,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,5808676605,48.197214,16.2870589,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,5808678801,48.1975765,16.2970683,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,5808698285,48.1830418,16.3276544,12,Meidling,,2.0,11.0,type2,Wien Energie,,,True
+node,5808700492,48.1812931,16.3328733,12,Meidling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808735076,48.2102493,16.3278097,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,5808743127,48.2134388,16.3199325,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,5808747388,48.2129017,16.3255047,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,5808758440,48.2138656,16.3345863,16,Ottakring,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808769883,48.2177676,16.3377629,17,Hernals,,2.0,11.0,type2,Wien Energie,,,True
+node,5808777260,48.2162748,16.3203558,16,Ottakring,private,1.0,11.0,type2,Wien Energie GmbH,,,False
+node,5808784345,48.2199302,16.3250405,17,Hernals,,2.0,11.0,type2,Wien Energie,,,True
+node,5808785653,48.2239515,16.3138786,17,Hernals,,2.0,11.0,type2,Wien Energie,,,True
+node,5808791455,48.2301791,16.2977867,17,Hernals,,,11.0,type2,Wien Energie,,,True
+node,5808794921,48.2227684,16.3303894,17,Hernals,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808796766,48.2210867,16.3429043,18,Währing,,2.0,11.0,type2,Wien Energie,,,True
+node,5808802912,48.2251469,16.3486785,18,Währing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808806182,48.2284465,16.3365065,18,Währing,,2.0,11.0,type2,Wien Energie,,,True
+node,5808808760,48.2311832,16.3282438,18,Währing,,2.0,11.0,type2,Wien Energie,,,True
+node,5808811827,48.2383476,16.3193543,18,Währing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808815261,48.2377792,16.3317666,19,Döbling,private,2.0,11.0,schuko;type2,Wien Energie,,,False
+node,5808816254,48.2398635,16.3492725,19,Döbling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808820396,48.2381799,16.3581283,19,Döbling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5808839068,48.2385515,16.3610092,19,Döbling,,,22.0,schuko;type2,Wien Energie,,,True
+node,5808843576,48.2491911,16.3421199,19,Döbling,,2.0,11.0,type2,Wien Energie,,,True
+node,5810317170,48.236194,16.3691555,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,5810328253,48.2331206,16.3716726,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,5810329632,48.2335886,16.3598699,9,Alsergrund,private,,50.0,schuko;type2,Wien Energie,,,False
+node,5810336481,48.2333736,16.3600667,9,Alsergrund,private,,22.0,type2,Wien Energie,,,False
+node,5810339017,48.2305752,16.3542541,9,Alsergrund,customers,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5810343037,48.2248505,16.3563443,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,5810345224,48.228953,16.3625105,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,5810356723,48.2289969,16.3729826,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,5810359106,48.2235733,16.3695369,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5810364088,48.2177826,16.3771217,2,Leopoldstadt,,1.0,11.0,schuko;type2,Wien Energie,,,True
+node,5810365584,48.2169394,16.3773102,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810372277,48.2135124,16.3780224,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810376933,48.2133407,16.380689,2,Leopoldstadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810401645,48.2214502,16.3543416,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,5810404719,48.2202055,16.3539006,9,Alsergrund,,,11.0,type2,Wien Energie,,,True
+node,5810413678,48.219133,16.3637259,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,5810416397,48.2163577,16.3692871,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810421892,48.2156261,16.3667068,1,Innere Stadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810427347,48.2151288,16.3605092,9,Alsergrund,,6.0,11.0,schuko;type2,Wien Energie,,,True
+node,5810436080,48.2148765,16.3512582,8,Josefstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810441423,48.2124006,16.3450134,8,Josefstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810443114,48.2141337,16.3428469,8,Josefstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810451058,48.2071126,16.3459037,8,Josefstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810451450,48.2117479,16.3502787,8,Josefstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810460798,48.2095168,16.3615696,1,Innere Stadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810466483,48.2101519,16.360307,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810467047,48.2071723,16.3591279,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810471436,48.2025492,16.365318,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810476401,48.2019686,16.3696304,1,Innere Stadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810484684,48.2079253,16.3808722,1,Innere Stadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810488015,48.202233,16.3770753,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810499700,48.2093159,16.3820205,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810526574,48.2130506,16.374207,1,Innere Stadt,,2.0,11.0,type2,Wien Energie,,,True
+node,5810530376,48.21255,16.3755174,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,5810541859,48.2008906,16.3618565,6,Mariahilf,,2.0,11.0,type2,Wien Energie,,,True
+node,5810546718,48.1986727,16.3657283,4,Wieden,,2.0,11.0,type2,Wien Energie,,,True
+node,5810548954,48.2007893,16.3529597,7,Neubau,,1.0,11.0,schuko;type2,Wien Energie,,,True
+node,5810551002,48.2002961,16.3479815,7,Neubau,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5810553046,48.2035447,16.3386623,7,Neubau,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5810553220,48.2016907,16.339187,7,Neubau,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5810562434,48.1978685,16.3410842,7,Neubau,,2.0,11.0,type2,Wien Energie,,,True
+node,5810564813,48.1974406,16.345842,7,Neubau,,2.0,11.0,type2,Wien Energie,,,True
+node,5810566788,48.197028,16.3512284,6,Mariahilf,,2.0,11.0,type2,Wien Energie,,,True
+node,5810569252,48.1909214,16.3436144,6,Mariahilf,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5816089364,48.1864969,16.3463243,5,Margareten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,5816120819,48.1889742,16.360855,5,Margareten,,2.0,11.0,type2,Wien Energie,,,True
+node,5816124575,48.1937526,16.3590558,5,Margareten,,2.0,11.0,type2,Wien Energie,,,True
+node,5816127141,48.1948617,16.3667665,4,Wieden,,2.0,11.0,type2,Wien Energie,,,True
+node,5816132793,48.1934716,16.3688691,4,Wieden,,2.0,11.0,type2,Wien Energie,,,True
+node,5816135276,48.1984056,16.3731067,4,Wieden,,2.0,11.0,type2,Wien Energie,,,True
+node,5816137619,48.1995526,16.376862,3,Landstraße,,,11.0,schuko;type2,Wien Energie,,,True
+node,5816140320,48.192816,16.3784918,4,Wieden,,2.0,11.0,type2,Wien Energie,,,True
+node,5816153051,48.1963236,16.3869931,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,5816160195,48.1968904,16.3919136,3,Landstraße,,3.0,22.0,schuko;type2,Wien Energie,,,True
+node,5816162429,48.1961681,16.3963303,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,5816176382,48.1998908,16.2554691,14,Penzing,,,22.0,type2,SMATRICS,,,True
+node,5816218568,48.1615014,16.2782986,23,Liesing,,2.0,50.0,chademo;type2;type2_combo,SMATRICS,,,True
+node,5888185820,48.1910346,16.2792569,13,Hietzing,,2.0,50.0,chademo;type2;type2_combo,SMATRICS,,,True
+node,5945371984,48.1782972,16.3569734,10,Favoriten,customers,6.0,,schuko,spotLITE,,,True
+node,5975642413,48.1914926,16.2820453,13,Hietzing,permissive,,11.0,schuko;type2,Wien Energie,,,True
+node,5993592536,48.1815776,16.4442353,11,Simmering,,2.0,50.0,chademo;type2;type2_combo,SMATRICS,,,True
+node,5993606445,48.1704376,16.472479,11,Simmering,yes,18.0,11.0,type2;type2_cable,EVN,,,True
+node,6139427532,48.2128108,16.4411523,22,Donaustadt,,,11.0,type2,Wien Energie GmbH,,,True
+node,6139446179,48.2383233,16.4232605,22,Donaustadt,yes,2.0,11.0,type2,Wien Energie,,,True
+node,6139651095,48.2383337,16.3617963,19,Döbling,,,50.0,chademo;type2;type2_combo,Wien Energie,,,True
+node,6139694437,48.2056684,16.3952232,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6139695896,48.2026447,16.3844285,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6139697715,48.2027389,16.390166,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6139705085,48.19212,16.4126338,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6139705116,48.1930761,16.4110614,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6140412089,48.1429401,16.401894,10,Favoriten,,,11.0,schuko;type2,Wien Energie,,,True
+node,6141265488,48.1914646,16.3532233,6,Mariahilf,,2.0,11.0,type2,Wien Energie,,,True
+node,6146232982,48.2068041,16.3545783,8,Josefstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,6150038747,48.2164285,16.3076789,16,Ottakring,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6150042648,48.212626,16.3188183,16,Ottakring,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,6150347922,48.2276351,16.3038119,17,Hernals,,,11.0,type2,Wien Energie,,,True
+node,6376633073,48.2402397,16.4096096,22,Donaustadt,private,2.0,,,,,,False
+node,6406974444,48.1736593,16.3662868,10,Favoriten,,2.0,50.0,chademo;type2;type2_combo,Lidl,,,True
+node,6440161280,48.2036537,16.2401586,14,Penzing,,1.0,50.0,chademo;type2;type2_combo,Lidl Österreich GmbH,,,True
+node,6440172750,48.2374939,16.4777893,22,Donaustadt,customers,2.0,,schuko,Lidl,,,True
+node,6440200278,48.1595597,16.3850812,10,Favoriten,,4.0,300.0,type2_combo,Wien Energie powered by Smatrics,,,True
+node,6563480765,48.2081407,16.3136168,16,Ottakring,,2.0,50.0,type2;type2_combo,Wien Energie GmbH,,,True
+node,6563906116,48.1904394,16.2939305,14,Penzing,,,50.0,type2;type2_combo,Wien Energie GmbH,,,True
+node,6563934328,48.2437657,16.3697013,20,Brigittenau,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6564429431,48.2125319,16.3755524,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,6564430186,48.209305,16.3820171,1,Innere Stadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,6564580485,48.2022057,16.377118,1,Innere Stadt,,,50.0,chademo;type2;type2_combo,Wien Energie,,,True
+node,6564670128,48.2223693,16.3899996,2,Leopoldstadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,6564688079,48.2178032,16.377121,2,Leopoldstadt,,2.0,11.0,schuko;type2,Wien Energie,,,True
+node,6564701737,48.2128787,16.4131216,2,Leopoldstadt,,,11.0,type2,Wien Energie,,,True
+node,6564727071,48.2128887,16.4130999,2,Leopoldstadt,,,11.0,type2,Wien Energie,,,True
+node,6565259888,48.1995047,16.3767804,3,Landstraße,,,11.0,schuko;type2,Wien Energie,,,True
+node,6565263461,48.1986119,16.3783908,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6565289134,48.1897623,16.4047963,3,Landstraße,,,11.0,schuko;type2,Wien Energie,,,True
+node,6565289524,48.1897272,16.4047553,3,Landstraße,,,11.0,schuko;type2,Wien Energie,,,True
+node,6565303957,48.2091019,16.3915117,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6565304652,48.1907771,16.4126866,3,Landstraße,,2.0,50.0,type2;type2_combo,Wien Energie,,,True
+node,6565305332,48.2122677,16.389264,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6565722503,48.2001666,16.3893025,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6565724951,48.1974789,16.40217,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6565728398,48.1918604,16.3859553,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6565735485,48.192987,16.4015888,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6565744334,48.1911317,16.3961359,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,6566009175,48.2058787,16.3417022,7,Neubau,,2.0,11.0,type2,Wien Energie,,,True
+node,6566030292,48.1999831,16.3431857,7,Neubau,,2.0,11.0,type2,Wien Energie,,,True
+node,6566045849,48.2072629,16.3435654,7,Neubau,,2.0,11.0,type2,Wien Energie,,,True
+node,6566048592,48.2041585,16.3459707,7,Neubau,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6566058460,48.2024127,16.3549465,7,Neubau,,2.0,11.0,type2,Wien Energie,,,True
+node,6566062812,48.2042479,16.3529252,7,Neubau,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6566062848,48.2007768,16.3529213,7,Neubau,,1.0,11.0,schuko;type2,Wien Energie,,,True
+node,6571240315,48.2149054,16.3553414,9,Alsergrund,,,11.0,schuko;type2,Wien Energie,,,True
+node,6576450502,48.2158475,16.3639179,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,6576974605,48.2173873,16.3464628,9,Alsergrund,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6576994297,48.2258231,16.3627373,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,6577001065,48.2281683,16.3563728,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,6577013585,48.2202128,16.3538176,9,Alsergrund,,,11.0,type2,Wien Energie,,,True
+node,6577014045,48.2327296,16.3603616,9,Alsergrund,,,22.0,type2;type2_combo,Wien Energie,,,True
+node,6577025009,48.2260809,16.3530615,9,Alsergrund,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6577026729,48.2281048,16.3535498,9,Alsergrund,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6577178480,48.2219042,16.3602016,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,6577181375,48.2220555,16.3654518,9,Alsergrund,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6577207809,48.2233776,16.3648799,9,Alsergrund,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6577221744,48.1861568,16.3775327,10,Favoriten,,,22.0,type2,Wien Energie,,,True
+node,6577225813,48.1841136,16.3784057,10,Favoriten,,,50.0,type2;type2_combo,Wien Energie,,,True
+node,6577239400,48.1796594,16.3869015,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6577241100,48.1797006,16.3868533,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6579169438,48.181629,16.4229892,11,Simmering,,2.0,11.0,schuko;type2,Wien Energie,,,True
+node,6579181760,48.1695712,16.420841,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,6579182633,48.1735652,16.4613746,11,Simmering,,,22.0,type2,Wien Energie GmbH,,,True
+node,6579190801,48.1735392,16.4613585,11,Simmering,,,22.0,type2,Wien Energie GmbH,,,True
+node,6579200782,48.1689679,16.4221292,11,Simmering,,,11.0,schuko;type2,Wien Energie,,,True
+node,6579203397,48.1689317,16.4221654,11,Simmering,,,11.0,schuko;type2,Wien Energie,,,True
+node,6579896357,48.1973293,16.335604,15,Rudolfsheim-Fünfhaus,,,50.0,chademo;type2;type2_combo,Wien Energie,,,True
+node,6579923302,48.2126041,16.31882,16,Ottakring,,,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,6581339175,48.2385425,16.361056,19,Döbling,,,22.0,schuko;type2,Wien Energie,,,True
+node,6587211516,48.2596199,16.4113927,21,Floridsdorf,,,50.0,type2;type2_combo,Wien Energie,,,True
+node,6587228354,48.2650769,16.4526045,21,Floridsdorf,,,11.0,type2,Wien Energie,,,True
+node,6587243190,48.2650912,16.4526145,21,Floridsdorf,,,11.0,schuko;type2,Wien Energie,,,True
+node,6587244323,48.2645967,16.4544204,21,Floridsdorf,,,50.0,type2;type2_combo,Wien Energie,,,True
+node,6587256831,48.2650526,16.452587,21,Floridsdorf,,,11.0,type2,Wien Energie,,,True
+node,6587283714,48.2650648,16.4525951,21,Floridsdorf,,,11.0,type2,Wien Energie,,,True
+node,6587290049,48.2429418,16.4383792,22,Donaustadt,,,22.0,type2,Wien Energie GmbH,,,True
+node,6587305056,48.2780783,16.4561866,21,Floridsdorf,,,11.0,schuko;type2,Wien Energie,,,True
+node,6587352137,48.2128326,16.4412075,22,Donaustadt,,,11.0,type2,Wien Energie GmbH,,,True
+node,6587354755,48.2128234,16.4411816,22,Donaustadt,,,11.0,type2,Wien Energie GmbH,,,True
+node,6587355074,48.2242693,16.4982449,22,Donaustadt,,22.0,11.0,schuko;type2,Wien Energie GmbH,,,True
+node,6609788987,48.1355411,16.2837047,23,Liesing,,2.0,50.0,type2;type2_combo,Wien Energie GmbH,,,True
+node,6700061844,48.2341215,16.3273047,18,Währing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6700103905,48.2167705,16.3148687,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,6700125464,48.2410032,16.3320248,19,Döbling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6785875723,48.2457781,16.315696,19,Döbling,,2.0,50.0,chademo;type2_combo,Turmöl,,,True
+node,6786399847,48.2440917,16.330712,19,Döbling,,,11.0,type2,Wien Energie,,,True
+node,6786399849,48.2438597,16.3201308,19,Döbling,,,11.0,type2,Wien Energie,,,True
+node,6810812013,48.2424932,16.3419586,19,Döbling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,6874278989,48.2556607,16.4974054,22,Donaustadt,,2.0,,type2;type2_cable,Wien Energie GmbH,,,True
+node,6909467421,48.2531878,16.4068821,21,Floridsdorf,yes,2.0,11.0,type2,Wien Energie,,,True
+node,6915346946,48.1800087,16.395755,3,Landstraße,,4.0,,type2,TU Wien - Enio,,,True
+node,6955597701,48.2000675,16.3626308,6,Mariahilf,,2.0,,type2,TU Wien - Enio,,,True
+node,6976475407,48.2257052,16.3928926,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,7003341300,48.2575164,16.4109086,21,Floridsdorf,yes,2.0,11.0,type2,Wien Energie,,,True
+node,7006278852,48.166663,16.4752841,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,7019516966,48.1636713,16.3682073,10,Favoriten,customers,2.0,,chademo;type2;type2_combo,Lidl,,,True
+node,7026996035,48.2379989,16.3399862,19,Döbling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7026996036,48.2176582,16.3200527,17,Hernals,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7026996037,48.2074738,16.3187239,16,Ottakring,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7026996038,48.2025578,16.3029615,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,7026996039,48.2108476,16.3045022,16,Ottakring,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7090527562,48.246862,16.3748828,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,7121712095,48.2574636,16.4487602,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,7124551535,48.1863065,16.3235472,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,7164886346,48.1679566,16.4709144,11,Simmering,yes,10.0,240.0,type2_combo,EVN,,,True
+node,7293248085,48.1380188,16.3032214,23,Liesing,,,11.0,type2,SMATRICS,,,True
+node,7293248086,48.2074045,16.3099337,16,Ottakring,,,22.0,type2,SMATRICS GmbH & Co KG,,,True
+node,7293443949,48.2557828,16.3435999,19,Döbling,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443950,48.246815,16.333553,19,Döbling,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443951,48.2517347,16.321896,19,Döbling,,,11.0,type2,Wien Energie,,,True
+node,7293443952,48.250331,16.3035586,19,Döbling,,,11.0,type2,Wien Energie,,,True
+node,7293443954,48.1767175,16.3155643,12,Meidling,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443956,48.1780074,16.2634732,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443957,48.1748317,16.2776216,13,Hietzing,,,11.0,type2,Wien Energie GmbH,,,True
+node,7293443958,48.1758553,16.296641,13,Hietzing,no,2.0,11.0,type2,Wien Energie GmbH,,,False
+node,7293443959,48.1648452,16.2809292,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443960,48.1673585,16.304598,12,Meidling,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443961,48.1617729,16.3236223,12,Meidling,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443962,48.1691655,16.3313478,12,Meidling,,,11.0,type2,Wien Energie,,,True
+node,7293443963,48.177999,16.3764168,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7293443964,48.178894,16.3673924,10,Favoriten,,,11.0,type2,Wien Energie,,,True
+node,7293443965,48.176275,16.3544987,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443966,48.1734494,16.3583789,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443967,48.1723451,16.3660008,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443968,48.1726443,16.3704468,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443969,48.1718797,16.374782,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443970,48.1682996,16.379813,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7293443971,48.1545295,16.3477759,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7293443972,48.1589465,16.3633906,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443973,48.1579271,16.3825492,10,Favoriten,,,11.0,type2,Wien Energie,,,True
+node,7293443974,48.1538086,16.3833834,10,Favoriten,,,11.0,type2,Wien Energie,,,True
+node,7293443975,48.1494693,16.3834936,10,Favoriten,,,11.0,type2,Wien Energie,,,True
+node,7293443977,48.1409149,16.388974,10,Favoriten,yes,2.0,11.0,type2,Wien Energie,,,True
+node,7293443978,48.1436764,16.3530318,23,Liesing,,2.0,11.0,type2,Wien Energie,,,True
+node,7293443979,48.1439539,16.3409989,23,Liesing,,,11.0,type2,Wien Energie,,,True
+node,7293443980,48.1505803,16.3132754,23,Liesing,,,50.0,chademo;type2;type2_combo,Wien Energie,,,True
+node,7293443981,48.1527792,16.3024698,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7293443983,48.1457002,16.2541392,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7293443984,48.1356005,16.28572,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7433290945,48.1913797,16.3727486,4,Wieden,,2.0,11.0,type2,Wien Energie,,,True
+node,7501483614,48.2331752,16.2912919,17,Hernals,,2.0,,,Wien Energie,,,True
+node,7556855091,48.1665121,16.411348,11,Simmering,,,22.0,type2,SMATRICS,,,True
+node,7557171763,48.1718657,16.3716694,10,Favoriten,,2.0,22.0,type2,SMATRICS,,,True
+node,7557171772,48.1798394,16.3509916,5,Margareten,,2.0,50.0,chademo;type2;type2_combo,SMATRICS,,,True
+node,7557171773,48.1706502,16.3393132,10,Favoriten,,2.0,50.0,chademo;type2;type2_combo,SMATRICS,,,True
+node,7557171774,48.1832975,16.3276014,12,Meidling,,,22.0,type2,SMATRICS,,,True
+node,7572742328,48.2694782,16.4268132,21,Floridsdorf,customers,4.0,,,,,,True
+node,7647052963,48.2111675,16.3349388,16,Ottakring,,2.0,,,Wien Energie,,,True
+node,7796589399,48.2714944,16.4207733,21,Floridsdorf,,2.0,,,Wien Energie,,,True
+node,7829546384,48.2030424,16.3133565,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7829552485,48.2000649,16.3172504,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,7833610493,48.1705715,16.3418218,12,Meidling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,7842461942,48.2803919,16.3339066,19,Döbling,,,,,,,,True
+node,7890785489,48.2296715,16.3621329,9,Alsergrund,yes,,,,Wien Energie,,,True
+node,7894337497,48.1652732,16.4320006,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,7894337498,48.1588039,16.453081,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,7894337499,48.154054,16.4506128,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,7894337500,48.2520643,16.4307259,21,Floridsdorf,,2.0,11.0,type2,Wien Energie,,,True
+node,7894337501,48.249743,16.444855,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,7894337502,48.2430192,16.4369183,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,7894337503,48.2389326,16.438865,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,7894337504,48.2344192,16.4416547,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,7894337505,48.2280016,16.4399993,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,7894337506,48.237647,16.479476,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,7894337507,48.2178069,16.473261,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,7894337508,48.2255265,16.4746228,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,7894337509,48.2204206,16.4806673,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,7894337510,48.2169655,16.4876684,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,7894337511,48.2123666,16.5292214,22,Donaustadt,,1.0,11.0,type2,Wien Energie,,,True
+node,7916634279,48.2163546,16.3807856,2,Leopoldstadt,,2.0,,type2,Wien Energie,,,True
+node,7922572987,48.2225423,16.3822103,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,7993359959,48.152192,16.4068618,10,Favoriten,,2.0,,,Wien Energie GmbH,,,True
+node,8000620530,48.2325559,16.4116933,22,Donaustadt,,,22.0,type2,Wien Energie,,,True
+node,8062908936,48.2200145,16.32915,17,Hernals,,2.0,,,Wien Energie GmbH,,,True
+node,8118347838,48.2383124,16.3781775,20,Brigittenau,,2.0,,,Wien Energie,,,True
+node,8118922688,48.2269373,16.4240558,22,Donaustadt,,2.0,,,Wien Energie,,,True
+node,8165000805,48.2179332,16.332871,17,Hernals,,2.0,,type2;type2_cable,Wien Energie,,,True
+node,8171321376,48.190853,16.3628368,5,Margareten,,2.0,,type2;type2_cable,Wien Energie,,,True
+node,8194552994,48.2637948,16.4578515,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,8194552995,48.26309,16.4400185,21,Floridsdorf,,2.0,11.0,type2,Wien Energie,,,True
+node,8194552996,48.2602695,16.4159936,21,Floridsdorf,,,11.0,type2,Wien Energie GmbH,,,True
+node,8194552998,48.2350741,16.420847,22,Donaustadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,8194552999,48.2350581,16.4208122,22,Donaustadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,8194553000,48.2350402,16.4207706,22,Donaustadt,,,11.0,schuko;type2,Wien Energie,,,True
+node,8194553001,48.235749,16.4238296,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,8194553002,48.2325139,16.417796,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,8195435578,48.2423197,16.4803304,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,8195435579,48.2372665,16.4634643,22,Donaustadt,,,11.0,type2,Wien Energie GmbH,,,True
+node,8195435580,48.2543584,16.4585907,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,8195435581,48.2486476,16.450667,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,8195435582,48.2371609,16.4478837,22,Donaustadt,,,11.0,type2,Wien Energie,,,True
+node,8195435583,48.243097,16.4481459,22,Donaustadt,,2.0,11.0,type2,Wien Energie,,,True
+node,8211665490,48.1858184,16.4080804,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,8228329380,48.2025906,16.3295309,15,Rudolfsheim-Fünfhaus,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,8228329381,48.1991388,16.3252679,15,Rudolfsheim-Fünfhaus,,,11.0,type2,Wien Energie GmbH,,,True
+node,8228329382,48.1691616,16.3313221,12,Meidling,,,11.0,schuko;type2,Wien Energie,,,True
+node,8228329383,48.169161,16.3313345,12,Meidling,,,11.0,type2,Wien Energie,,,True
+node,8228329384,48.1691601,16.3313467,12,Meidling,,,11.0,type2,Wien Energie GmbH,,,True
+node,8228329385,48.1691667,16.3313072,12,Meidling,,,11.0,schuko;type2,Wien Energie,,,True
+node,8228329386,48.1691663,16.3313216,12,Meidling,,,11.0,type2,Wien Energie,,,True
+node,8228329387,48.1691659,16.331335,12,Meidling,,,11.0,type2,Wien Energie,,,True
+node,8228329388,48.1975037,16.3286251,15,Rudolfsheim-Fünfhaus,,,11.0,type2,Wien Energie GmbH,,,True
+node,8228329389,48.197436,16.3230087,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,8228329390,48.1948577,16.3256972,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,8228329407,48.1942342,16.3176443,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,8228329408,48.2469435,16.3687652,19,Döbling,,,11.0,schuko;type2,Wien Energie,,,True
+node,8228329409,48.2342161,16.3527136,19,Döbling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,8238188432,48.2152428,16.4686901,22,Donaustadt,yes,2.0,,,Wien Energie,,,True
+node,8238188433,48.2173354,16.4626786,22,Donaustadt,yes,2.0,,,Wien Energie,,,True
+node,8255103405,48.2168497,16.3233114,17,Hernals,,2.0,,,Wien Energie GmbH,,,True
+node,8259740239,48.2224997,16.3190358,17,Hernals,,2.0,,,Wien Energie,,,True
+node,8264262003,48.2163748,16.3282264,17,Hernals,,2.0,,,Wien Energie GmbH,,,True
+node,8269896802,48.2263357,16.3312078,18,Währing,,2.0,,,Wien Energie,,,True
+node,8274760630,48.2219257,16.3345236,17,Hernals,yes,2.0,,,Wien Energie GmbH,,,True
+node,8274763688,48.220182,16.3401048,18,Währing,,2.0,,,Wien Energie,,,True
+node,8309094750,48.2170509,16.3754885,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,8318299155,48.2264679,16.3594333,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,8334800126,48.2294416,16.3446163,18,Währing,yes,2.0,,,Wien Energie,,,True
+node,8334802422,48.2303284,16.3476373,18,Währing,,2.0,,,Wien Energie,,,True
+node,8365502585,48.2320599,16.3377061,18,Währing,,2.0,11.0,type2,Wien Energie,,,True
+node,8372511413,48.18545,16.3185945,13,Hietzing,,10.0,,chademo;type2;type2_combo,i-CHARGE,,,True
+node,8434771658,48.2128663,16.3804772,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,8436605938,48.21717,16.4409949,22,Donaustadt,,2.0,,,Wien Energie,,,True
+node,8441345066,48.2124875,16.2897669,16,Ottakring,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,8483156514,48.2822194,16.4504732,21,Floridsdorf,,,,,Wien Energie,,,True
+node,8483286995,48.277017,16.4513882,21,Floridsdorf,,2.0,,type2;type2_cable,Wien Energie,,,True
+node,8494287778,48.2853547,16.4242487,21,Floridsdorf,yes,2.0,,,Wien Energie,,,True
+node,8494391885,48.2041563,16.3203995,15,Rudolfsheim-Fünfhaus,customers,4.0,,,Schrack Technik,,,True
+node,8533130550,48.2464132,16.3975049,21,Floridsdorf,yes,2.0,11.0,type2,Wien Energie,Wien Energie,,True
+node,8554819199,48.223451,16.3855758,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,8566931685,48.2170747,16.3615664,9,Alsergrund,,2.0,11.0,type2,Wien Energie,,,True
+node,8640029005,48.208261,16.3479531,8,Josefstadt,customers,2.0,11.0,type2,Wien Energie,,,True
+node,8640075330,48.2094259,16.3403691,8,Josefstadt,,2.0,,,Wien Energie,,,True
+node,8640598386,48.2329253,16.3767778,20,Brigittenau,,2.0,,,Wien Energie,,,True
+node,8647759163,48.2113182,16.422071,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,8654634802,48.2472433,16.3772422,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,8657500507,48.1708513,16.337628,10,Favoriten,,2.0,,,ÖAMTC,,,True
+node,8665600457,48.2356273,16.3882498,20,Brigittenau,,2.0,,type2,Wien Energie,,,True
+node,8713354442,48.2609244,16.4027122,21,Floridsdorf,,2.0,,,Wien Energie GmbH,,,True
+node,8717681313,48.1743533,16.413616,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,8726457083,48.2038549,16.376686,1,Innere Stadt,,2.0,,,Wien Energie,,,True
+node,8735001081,48.2078496,16.2172267,14,Penzing,yes,4.0,,schuko,,,,True
+node,8742444550,48.1800108,16.3416219,12,Meidling,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,8762276503,48.2383082,16.3829066,20,Brigittenau,,2.0,,,Wien Energie,,,True
+node,8790088921,48.2674263,16.4029484,21,Floridsdorf,,2.0,,,SMATRICS,,,True
+node,8807264010,48.2214393,16.316115,16,Ottakring,,2.0,,type2;type2_cable,Wien Energie GmbH,,,True
+node,8811964006,48.1695835,16.42063,11,Simmering,,,,,,,,True
+node,8811978784,48.2485008,16.3682615,19,Döbling,,2.0,,,Wien Energie,,,True
+node,8830010581,48.1852012,16.3688439,4,Wieden,,2.0,,,Wien Energie,,,True
+node,8833570628,48.26717,16.3995991,21,Floridsdorf,,3.0,,,APOCA Charging,,,True
+node,8833589188,48.2343882,16.3936507,20,Brigittenau,,4.0,,type2_combo,Wien Energie,,,True
+node,8836959837,48.1950835,16.293504,14,Penzing,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,8848621859,48.2241188,16.5069643,22,Donaustadt,,,,,,,,True
+node,8849229565,48.1739934,16.4269876,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,8891107442,48.1917546,16.3098762,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,8898881962,48.2470823,16.4643033,22,Donaustadt,yes,16.0,250.0,tesla_supercharger_ccs;type2_combo,Tesla,,,True
+node,8907958855,48.2094396,16.3854244,3,Landstraße,,2.0,11.0,type2,Turmstrom,,,True
+node,8909778860,48.2159849,16.3428434,9,Alsergrund,,2.0,,,Wien Energie,,,True
+node,8920753369,48.1967549,16.3599364,4,Wieden,,2.0,11.0,type2;unknown,Wien Energie,,,True
+node,8929017584,48.1624621,16.3156351,12,Meidling,customers,2.0,,chademo;type2;type2_combo,Lidl,,,True
+node,8992416766,48.2226365,16.426544,22,Donaustadt,,2.0,,,Wien Energie,,,True
+node,9041156807,48.1897167,16.3073046,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,9070511411,48.2517748,16.2974461,19,Döbling,,2.0,,type2,Wien Energie,,,True
+node,9108140027,48.1993925,16.3971888,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,9119600134,48.2137994,16.3871216,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,9119600135,48.2196588,16.3870666,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,9119600136,48.2167095,16.3859166,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,9124323006,48.2657861,16.4529622,21,Floridsdorf,customers,,,,SMATRICS,,,True
+node,9124623267,48.2030285,16.3656539,1,Innere Stadt,,2.0,,,Wien Energie,,,True
+node,9131442019,48.195958,16.3478148,6,Mariahilf,,2.0,,type2,Wien Energie,,,True
+node,9131444434,48.1940398,16.3478934,6,Mariahilf,,2.0,,,Wien Energie,,,True
+node,9138086306,48.1944246,16.3982117,3,Landstraße,,2.0,,,Wien Energie,,,True
+node,9142698086,48.2367237,16.2880954,17,Hernals,,2.0,,,Wien Energie,,,True
+node,9157948752,48.2190903,16.3520829,9,Alsergrund,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9176983461,48.2963323,16.4387203,21,Floridsdorf,,2.0,,,Wien Energie,,,True
+node,9178821816,48.2363078,16.3488484,19,Döbling,,2.0,,,Wien Energie,,,True
+node,9183467032,48.2070288,16.3888508,3,Landstraße,,2.0,,,Wien Energie,,,True
+node,9209466567,48.2507319,16.4884378,22,Donaustadt,,2.0,,,Wien Energie,,,True
+node,9233237220,48.2347571,16.3633167,20,Brigittenau,yes,2.0,,,Wien Energie,,,True
+node,9233463538,48.2468308,16.307651,18,Währing,yes,2.0,11.0,type2,Wien Energie,,,True
+node,9241684350,48.1976497,16.3598208,6,Mariahilf,,2.0,,,Wien Energie,,,True
+node,9258372062,48.1407349,16.2915525,23,Liesing,customers,2.0,50.0,chademo;type2;type2_combo,Lidl,,,True
+node,9288080411,48.1981357,16.3005915,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9324379946,48.1869687,16.2919394,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,9324379947,48.2236989,16.3533535,9,Alsergrund,,2.0,,,Wien Energie,,,True
+node,9324379948,48.2148603,16.3487822,8,Josefstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,9324379949,48.2198641,16.3803408,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,9324379950,48.1918582,16.3327883,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,9399537763,48.208746,16.3071878,16,Ottakring,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9450190898,48.1328923,16.3011843,23,Liesing,permit,2.0,11.0,,Triple A Aqua Service GmbH,,,False
+node,9452903557,48.2316023,16.3653487,20,Brigittenau,,2.0,,,Wien Energie,,,True
+node,9452903568,48.227842,16.3677219,20,Brigittenau,,2.0,,,Wien Energie,,,True
+node,9453443510,48.2702228,16.4512355,21,Floridsdorf,,2.0,,,Wien Energie,,,True
+node,9466826290,48.1364494,16.3065346,23,Liesing,,4.0,,,,,,True
+node,9481991390,48.192966,16.2781468,14,Penzing,,2.0,75.0,chademo;type2;type2_combo,,,,True
+node,9493776456,48.2036987,16.3568454,7,Neubau,,2.0,,type2;type2_cable,Wien Energie,,,True
+node,9494726798,48.1872672,16.2832268,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,9522282880,48.1943987,16.3621931,4,Wieden,,2.0,,,Wien Energie,,,True
+node,9522282881,48.1893961,16.3674221,4,Wieden,,2.0,,,Wien Energie,,,True
+node,9522282882,48.1877608,16.3642598,5,Margareten,,2.0,,,Wien Energie,,,True
+node,9522282883,48.1905696,16.3571841,5,Margareten,,2.0,,,Wien Energie,,,True
+node,9522282885,48.1862207,16.3605637,5,Margareten,,2.0,,,Wien Energie,,,True
+node,9522282887,48.1813555,16.3510707,5,Margareten,,2.0,,type2;type2_cable,Wien Energie,,,True
+node,9522282888,48.1857705,16.3508204,5,Margareten,,2.0,,,Wien Energie,,,True
+node,9522282889,48.1836762,16.348073,5,Margareten,,2.0,,,Wien Energie,,,True
+node,9522282890,48.1893313,16.3469495,6,Mariahilf,,2.0,,,Wien Energie,,,True
+node,9522282891,48.1885905,16.3492233,5,Margareten,,2.0,,,Wien Energie GmbH,,,True
+node,9529872308,48.208346,16.3856078,3,Landstraße,,1.0,,,,,,True
+node,9534192499,48.21556,16.3554992,9,Alsergrund,,2.0,,,Wien Energie,,,True
+node,9534208731,48.2429092,16.361504,19,Döbling,,2.0,,,Wien Energie,,,True
+node,9537290766,48.1489316,16.3093101,23,Liesing,customers,1.0,,schuko;type2,Dampfvilla,,,True
+node,9560776844,48.2400615,16.3674922,20,Brigittenau,,2.0,,,,,,True
+node,9589508693,48.2447657,16.3558948,19,Döbling,,2.0,,,Wien Energie,,,True
+node,9589508694,48.2026717,16.3781785,1,Innere Stadt,,2.0,,,Wien Energie,,,True
+node,9653829340,48.202075,16.5182794,22,Donaustadt,,,,,,,,True
+node,9666589285,48.2268845,16.3450818,18,Währing,,2.0,,,Wien Energie,,,True
+node,9675348676,48.1374595,16.4028668,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,9679811776,48.1781995,16.3975632,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,9679811777,48.1764934,16.3945252,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,9679811778,48.1748598,16.3845461,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9679811779,48.1769138,16.3792111,10,Favoriten,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9685153617,48.1483723,16.3921616,10,Favoriten,,,11.0,type2,Wien Energie,,,True
+node,9697145857,48.1959491,16.3059228,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9697145858,48.1946856,16.3021985,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9697145859,48.2071771,16.3220618,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,9697145860,48.2075948,16.3262418,16,Ottakring,,,11.0,type2,Wien Energie GmbH,,,True
+node,9697145861,48.2060934,16.3284764,16,Ottakring,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9697145864,48.2120775,16.3098369,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,9697145865,48.2037655,16.2787724,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,9697145866,48.2016385,16.2918368,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,9707708490,48.2038286,16.401426,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,9719015169,48.2185,16.3123414,16,Ottakring,,2.0,,,Wien Energie,,,True
+node,9760100205,48.1485924,16.2781089,23,Liesing,yes,2.0,11.0,type2,Wien Energie,,,True
+node,9760203973,48.1562063,16.2806346,23,Liesing,yes,2.0,11.0,type2,Wien Energie,,,True
+node,9760682985,48.151113,16.3177142,23,Liesing,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9764074435,48.2635993,16.3670182,19,Döbling,yes,3.0,,schuko,,,,True
+node,9767141275,48.1916187,16.2936212,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,9804769074,48.1949578,16.340078,6,Mariahilf,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9817580323,48.2532684,16.4167672,21,Floridsdorf,yes,2.0,,type2,Wien Energie,,,True
+node,9860899394,48.2062125,16.358706,1,Innere Stadt,yes,2.0,,,Wien Energie,,,True
+node,9869038971,48.2170744,16.3737201,2,Leopoldstadt,,2.0,,,laddestation gruppe,,,True
+node,9869039027,48.2237928,16.3452423,18,Währing,,2.0,,,,,,True
+node,9883331293,48.2255812,16.3102543,17,Hernals,yes,2.0,,,Wien Energie,,,True
+node,9916548079,48.1405697,16.2915926,23,Liesing,customers,4.0,,schuko,Lidl,,,True
+node,9916564892,48.1638222,16.368258,10,Favoriten,customers,4.0,,schuko,Lidl,,,True
+node,9916579328,48.2375795,16.4780967,22,Donaustadt,customers,2.0,,chademo;type2;type2_combo,Lidl,,,True
+node,9917029336,48.1330605,16.2599812,23,Liesing,customers,3.0,,cee_red_16a;schuko,Spar,,,True
+node,9920566499,48.2477407,16.4638856,22,Donaustadt,yes,3.0,,ropd,bike-energy,,bike-energy,True
+node,9920614835,48.2464306,16.4643511,22,Donaustadt,yes,2.0,,ropd,bike-energy,,,True
+node,9921016294,48.2580743,16.2933306,19,Döbling,customers,1.0,,schuko,Gasthaus Häuserl am Stoan,,,True
+node,9937442307,48.247479,16.3459078,19,Döbling,yes,2.0,,,Wien Energie,,,True
+node,9937702834,48.1767578,16.4067497,11,Simmering,,2.0,,,,,,True
+node,9942597307,48.1891776,16.4048054,3,Landstraße,yes,1.0,,schuko,Wien Energie,,,True
+node,9944157073,48.2149583,16.2775089,14,Penzing,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,9961145295,48.2378894,16.3869267,20,Brigittenau,,2.0,,,Wien Energie,,,True
+node,9964627755,48.2489662,16.4528008,22,Donaustadt,,2.0,,,Lidl,,,True
+node,10032118820,48.2070636,16.3387399,7,Neubau,,2.0,11.0,type2,Wien Energie,,,True
+node,10073099105,48.215066,16.3597401,9,Alsergrund,yes,2.0,,,Wien Energie,,,True
+node,10073329745,48.1668422,16.2852405,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,10082454043,48.2126093,16.3587472,1,Innere Stadt,yes,2.0,,,Wien Energie,,,True
+node,10099233727,48.1693524,16.3614415,10,Favoriten,,2.0,11.0,type2,Wien Energie,,,True
+node,10109949114,48.1883521,16.3585715,5,Margareten,yes,2.0,,,Wien Energie,,,True
+node,10109989300,48.1344367,16.3152875,23,Liesing,,,22.0,type2,,,,True
+node,10121439848,48.1900886,16.2993987,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,10130888721,48.2099166,16.3321885,16,Ottakring,,2.0,,,Wien Energie,,,True
+node,10131023958,48.1992774,16.2526625,13,Hietzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,10139498827,48.189158,16.403337,3,Landstraße,,,,,illwerke vkw,,,True
+node,10151355908,48.2490431,16.3524472,19,Döbling,,2.0,,,Wien Energie,,,True
+node,10173994717,48.146455,16.378548,10,Favoriten,private,4.0,,bosch_3pin;schuko;shimano_steps_5pin,,,,False
+node,10201985549,48.2314627,16.3762633,20,Brigittenau,,2.0,11.0,type2,Wien Energie,,,True
+node,10225736300,48.2339589,16.3875654,20,Brigittenau,,2.0,,type2,Wien Energie,,,True
+node,10247590655,48.2831531,16.4146402,21,Floridsdorf,,2.0,,,Wien Energie,,,True
+node,10249855879,48.196497,16.3134549,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,10282016791,48.2996976,16.4222364,21,Floridsdorf,,2.0,,,SMATRICS,,,True
+node,10295101900,48.2336988,16.4208393,22,Donaustadt,private,,,,Schwandl,,,False
+node,10295675338,48.1998402,16.3595916,6,Mariahilf,yes,2.0,,,Wien Energie,,,True
+node,10302463715,48.2001649,16.3731256,1,Innere Stadt,,2.0,,,Wien Energie,,,True
+node,10313458920,48.240947,16.4323402,22,Donaustadt,,2.0,,,Wien Energie,,,True
+node,10537042238,48.1971088,16.3922758,3,Landstraße,,2.0,,,Wien Energie,,,True
+node,10570044739,48.2093743,16.3613923,1,Innere Stadt,yes,2.0,,,Wien Energie,,,True
+node,10570044740,48.2094439,16.3615101,1,Innere Stadt,yes,2.0,,,Wien Energie,,,True
+node,10570044744,48.2054062,16.3500892,7,Neubau,yes,2.0,,,Wien Energie,,,True
+node,10574520621,48.184646,16.3573946,5,Margareten,yes,2.0,,,Wien Energie,,,True
+node,10584523004,48.1962895,16.3821721,3,Landstraße,yes,2.0,,,Wien Energie,,,True
+node,10606115229,48.2025591,16.3942367,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,10655335748,48.1610199,16.3193767,12,Meidling,,2.0,100.0,type2_combo,Wien Energie GmbH,,,True
+node,10773438691,48.2245843,16.4698581,22,Donaustadt,yes,2.0,50.0,chademo;type2;type2_combo,Lidl,Lidl,,True
+node,10820118370,48.1857042,16.4043007,3,Landstraße,,1.0,,,Austria Trend Hotels,,,True
+node,10884182433,48.1798639,16.4178491,11,Simmering,,2.0,,,Wien Energie,,,True
+node,10922325158,48.1966103,16.3809689,3,Landstraße,private,1.0,,,Salm Bräu,,,False
+node,10931533162,48.1996479,16.3743218,4,Wieden,private,1.0,,,WKO,,,False
+node,10948769921,48.1713492,16.3887423,10,Favoriten,,5.0,150.0,type2;type2_combo,Turmöl,,,True
+node,10958148599,48.2248484,16.3612265,9,Alsergrund,private,3.0,,,,,,False
+node,10961820263,48.2258397,16.3440963,18,Währing,yes,2.0,,,Wien Energie,,,True
+node,10965553997,48.1914185,16.3472618,6,Mariahilf,yes,2.0,,,Wien Energie,,,True
+node,10979643276,48.1929825,16.2754767,14,Penzing,yes,4.0,,,Mer,,Mer,True
+node,10998260519,48.212754,16.3665395,1,Innere Stadt,private,2.0,,,,,,False
+node,10998260520,48.2127386,16.366661,1,Innere Stadt,private,2.0,,,,,,False
+node,11049581136,48.1367319,16.3107734,23,Liesing,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,11049581139,48.1372113,16.2999992,23,Liesing,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,11068725420,48.1593682,16.2953659,12,Meidling,yes,2.0,11.0,type2,Wien Energie,,,True
+node,11068725421,48.1594064,16.2953932,12,Meidling,yes,2.0,11.0,type2,Wien Energie,,,True
+node,11068725422,48.1322879,16.3146533,23,Liesing,yes,2.0,11.0,type2,Wien Energie,,,True
+node,11068725423,48.1500786,16.3204157,23,Liesing,yes,2.0,11.0,type2,Wien Energie,,,True
+node,11068725425,48.192115,16.3299217,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725426,48.1936912,16.332299,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725427,48.1930648,16.3353872,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725428,48.1898315,16.3350804,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,11068725429,48.1880154,16.3360433,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725430,48.1884757,16.3215677,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725431,48.1847179,16.3274308,15,Rudolfsheim-Fünfhaus,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725433,48.1776012,16.2723257,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725434,48.1876092,16.302958,13,Hietzing,yes,2.0,11.0,type2,Wien Energie,,,True
+node,11068725435,48.1820347,16.2839652,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725437,48.1877036,16.2750739,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725438,48.1905975,16.2721876,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725439,48.2073253,16.2198217,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725440,48.2037896,16.249095,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725441,48.1983845,16.2584386,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,11068725442,48.194545,16.2610457,13,Hietzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725443,48.1991178,16.2707164,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725444,48.1970447,16.2768661,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11068725445,48.1953293,16.2815881,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,11126854111,48.1801361,16.3521374,5,Margareten,,,150.0,chademo;type2_combo,Wien Energie,,,True
+node,11166805292,48.2219828,16.3507065,9,Alsergrund,yes,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,11174970787,48.2333,16.3593816,9,Alsergrund,yes,2.0,,,Wien Energie,,,True
+node,11181657733,48.2024452,16.3431421,7,Neubau,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,11224791096,48.1784056,16.3263987,12,Meidling,,2.0,11.0,type2,Wien Energie,,,True
+node,11246629413,48.2971175,16.3875445,21,Floridsdorf,,2.0,,,Wien Energie,,,True
+node,11248234689,48.2738462,16.4035692,21,Floridsdorf,,,,,,,,True
+node,11256107790,48.2175722,16.351718,9,Alsergrund,private,1.0,,,,,,False
+node,11276714378,48.200912,16.3562215,7,Neubau,private,,,type2,,,,False
+node,11435827383,48.217578,16.3420208,18,Währing,yes,10.0,,,Wien Energie,,,True
+node,11519517519,48.2103006,16.3978224,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,11519517520,48.2034115,16.3933309,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,11519517521,48.2005552,16.4010473,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,11519517522,48.2002652,16.4066978,3,Landstraße,,2.0,11.0,type2,Wien Energie,,,True
+node,11519517523,48.1983998,16.4133185,2,Leopoldstadt,,2.0,11.0,type2,Wien Energie,,,True
+node,11519517532,48.1742113,16.4204829,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,11519517533,48.1533509,16.4680237,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,11519517534,48.1520844,16.4621222,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,11519517535,48.1532562,16.4511681,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,11519517536,48.161357,16.4260907,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,11519517537,48.1640217,16.4229681,11,Simmering,,2.0,11.0,type2,Wien Energie,,,True
+node,11519517538,48.1677304,16.4177724,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,11525075774,48.2282952,16.4288823,22,Donaustadt,,,,schuko,,,,True
+node,11549257167,48.1486429,16.3338311,23,Liesing,private,2.0,,,Wien Energie Bussines,,,False
+node,11549257168,48.1484654,16.3336707,23,Liesing,private,2.0,,,Wien Energie Bussines,,,False
+node,11582063062,48.2297844,16.4562082,22,Donaustadt,yes,4.0,120.0,type2_combo,EnerCharge,Pfalzwerke,,True
+node,11582067334,48.2303457,16.4580819,22,Donaustadt,yes,2.0,22.0,type2,Wien Energie,Wien Energie,,True
+node,11641091168,48.274806,16.3889895,21,Floridsdorf,,2.0,22.0,type2,Wien Energie,,,True
+node,11793133436,48.2074858,16.2219293,14,Penzing,yes,6.0,120.0,type2;type2_cable;type2_combo,EVN,,,True
+node,11862450070,48.2055633,16.3467027,7,Neubau,,2.0,,,Wien Energie,,,True
+node,11919899577,48.2093237,16.3438101,8,Josefstadt,,2.0,,,Wien Energie,,,True
+node,11975744676,48.2810578,16.4072799,21,Floridsdorf,,2.0,,type2,Wien Energie,,,True
+node,11978505175,48.1908571,16.3452571,6,Mariahilf,,2.0,,,Wien Energie GmbH,,,True
+node,11983095638,48.2054202,16.3344637,16,Ottakring,,2.0,,,Wien Energie,,,True
+node,12072225447,48.2197032,16.3742859,2,Leopoldstadt,,2.0,,,,,,True
+node,12125094530,48.22254,16.3373943,18,Währing,,2.0,,,Wien Energie,,,True
+node,12134169147,48.2596379,16.3700779,20,Brigittenau,,2.0,,,Wien Energie,,,True
+node,12138293713,48.2123889,16.3383746,16,Ottakring,,2.0,,,Wien Energie,,,True
+node,12144666504,48.193751,16.3323548,15,Rudolfsheim-Fünfhaus,,2.0,,,Wiener Netze,,,True
+node,12214262031,48.2769527,16.380216,21,Floridsdorf,yes,2.0,,,Wien Energie,,,True
+node,12214394994,48.2626855,16.4654235,22,Donaustadt,,2.0,,,,,,True
+node,12214395010,48.2628759,16.4673153,22,Donaustadt,private,12.0,,,,,,False
+node,12214395014,48.2625959,16.4682117,22,Donaustadt,private,8.0,,,,,,False
+node,12251043522,48.2729847,16.4465904,21,Floridsdorf,,3.0,,,Stromquelle,,,True
+node,12273060118,48.2524524,16.4265639,21,Floridsdorf,,2.0,,,EVN,,,True
+node,12323575153,48.2373552,16.3351445,19,Döbling,yes,7.0,3.5,schuko,"University of Natural Resources and Life Sciences, Vienna",,,True
+node,12323575154,48.237353,16.3351443,19,Döbling,private,1.0,,schuko,"University of Natural Resources and Life Sciences, Vienna",,,False
+node,12324721535,48.2015266,16.3642397,1,Innere Stadt,,2.0,,,Wien Energie,,,True
+node,12324721536,48.2049307,16.3777852,1,Innere Stadt,,,,,,,,True
+node,12346117101,48.1930732,16.2770437,14,Penzing,no,8.0,250.0,type2_combo,Tesla,,Wien Supercharger,False
+node,12380670121,48.2354744,16.3530719,19,Döbling,,2.0,,type2;type2_cable,Wien Energie,,,True
+node,12390153809,48.1464037,16.4608734,11,Simmering,,2.0,150.0,type2_combo,SMATRICS,,,True
+node,12390153810,48.1463593,16.4608185,11,Simmering,,2.0,150.0,type2_combo,SMATRICS,,,True
+node,12431000716,48.2434176,16.4565019,22,Donaustadt,,2.0,22.0,type2,Wien Energie,,,True
+node,12507112383,48.1881941,16.3803927,4,Wieden,,2.0,,,Wien Energie,,,True
+node,12692837395,48.1819644,16.3901319,3,Landstraße,,2.0,,,Schrack Technik,,,True
+node,12855659421,48.2183249,16.3684303,9,Alsergrund,,2.0,,,,,,True
+node,12896103698,48.2410956,16.4965848,22,Donaustadt,,,,,Wien Energie,,,True
+node,12896231213,48.2471547,16.4793887,22,Donaustadt,,,,,Wien Energie,,,True
+node,12896231214,48.2511877,16.4920777,22,Donaustadt,,,,,Wien Energie,,,True
+node,12925608502,48.2103654,16.3829639,1,Innere Stadt,yes,,,,Wien Energie,,,True
+node,12943797108,48.270284,16.4226542,21,Floridsdorf,,4.0,300.0,type2_combo,SMATRICS,,,True
+node,12986120392,48.1860152,16.4132835,3,Landstraße,,4.0,,,SMATRICS,,,True
+node,12999168688,48.135808,16.356533,23,Liesing,yes,4.0,,,Jet Strom,,,True
+node,12999168689,48.1465868,16.3608315,23,Liesing,yes,2.0,,,,,,True
+node,13020964579,48.2204374,16.4878086,22,Donaustadt,,2.0,,,Wien Energie,,,True
+node,13028085677,48.2868291,16.4348628,21,Floridsdorf,yes,2.0,,,Wien Energie,,,True
+node,13028309947,48.1504238,16.3002226,23,Liesing,,6.0,200.0,type2_combo,Smartrics,,,True
+node,13028313937,48.1923534,16.2805075,14,Penzing,,,400.0,type2_combo,,,,True
+node,13055198619,48.2273859,16.3954166,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,13067300994,48.2495015,16.412825,21,Floridsdorf,,,11.0,type2,Wien Energie,,,True
+node,13073817751,48.2539067,16.4721838,22,Donaustadt,,2.0,,,SMATRICS,,,True
+node,13159563107,48.1942084,16.3537118,6,Mariahilf,yes,2.0,,,Wien Energie,,,True
+node,13239823007,48.2433803,16.4139987,22,Donaustadt,yes,2.0,11.0,type2,Wien Energie,Wien Energie,,True
+node,13249927594,48.1917111,16.2791855,13,Hietzing,,4.0,,,Mer,,MER,True
+node,13254162786,48.2425685,16.4440923,22,Donaustadt,yes,2.0,11.0,type2,Wien Energie,,,True
+node,13255933245,48.2473916,16.4648588,22,Donaustadt,yes,2.0,,,da emobil,,,True
+node,13255933246,48.2459912,16.4633841,22,Donaustadt,,2.0,,,,,Amic,True
+node,13274433628,48.2019213,16.2358891,13,Hietzing,,,300.0,type2_combo,,,,True
+node,13281308881,48.2184605,16.3357431,17,Hernals,,2.0,,,EVN,,,True
+node,13303317583,48.1971546,16.3382132,15,Rudolfsheim-Fünfhaus,permit,2.0,9.5,type2,ÖBB-Infrastruktur AG,,,False
+node,13318775578,48.2376559,16.3321067,19,Döbling,private,4.0,11.0,type2,Universität für Bodenkultur Wien,,,False
+node,13325985479,48.1571851,16.3340748,23,Liesing,yes,,,,IVAM Real Estate,,,True
+node,13340098849,48.2141023,16.3037044,16,Ottakring,,2.0,,type2,Wien Energie,,,True
+node,13348467997,48.2002714,16.3316724,15,Rudolfsheim-Fünfhaus,,2.0,,,Wien Energie,,,True
+node,13351732216,48.2108247,16.3139848,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,13359288964,48.1963948,16.3551192,6,Mariahilf,,2.0,,,Wien Energie,,,True
+node,13382101179,48.186591,16.4164345,3,Landstraße,,,,,,,,True
+node,13394494764,48.1661556,16.4104074,11,Simmering,yes,6.0,150.0,type2_combo,EVN,,,True
+node,13394693488,48.2091655,16.2550761,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,13394693489,48.2073991,16.2517679,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,13394693490,48.2036016,16.2452105,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,13418163580,48.2105388,16.2254121,14,Penzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,13420674612,48.2197493,16.2848663,16,Ottakring,customers,10.0,,,,,,True
+node,13430436839,48.1959051,16.3577109,5,Margareten,,,,,,,,True
+node,13430458558,48.196099,16.359771,5,Margareten,,,,,bike-energy,,bike-energy,True
+node,13462134353,48.2158798,16.5053346,22,Donaustadt,,6.0,,,Mer,,,True
+node,13473195271,48.2502986,16.4501003,22,Donaustadt,,,,,Wien Energie,,,True
+node,13474617301,48.2438324,16.4547988,22,Donaustadt,,,,,Shell Recharge,,,True
+node,13495053005,48.229106,16.3231538,18,Währing,,2.0,11.0,type2,Wien Energie,,,True
+node,13495167688,48.2355407,16.3013327,17,Hernals,,2.0,11.0,type2,Wien Energie,,,True
+node,13551011504,48.225299,16.3397609,18,Währing,,2.0,11.0,type2,Wien Energie,,,True
+node,13556677532,48.1673088,16.3478958,10,Favoriten,yes,8.0,250.0,type2_combo,Tesla,,Wien Supercharger,True
+node,13664154232,48.1935361,16.4098473,3,Landstraße,yes,6.0,400.0,type2_combo,Wien Energie,,Wien Energie City - HPC HUB Erdbergstraße,True
+node,13664157039,48.137999,16.2983211,23,Liesing,yes,6.0,400.0,type2_combo,Wien Energie,,Wien Energie City - HPC HUB Brunner Straße,True
+node,13679793347,48.2201214,16.4455457,22,Donaustadt,customers,6.0,,,,,,True
+node,13687395102,48.220786,16.3339739,17,Hernals,,,,,Wien Energie,,Ladesäule,True
+node,13687401301,48.2194207,16.331324,17,Hernals,,,,,Wien Energie,,,True
+node,13720696398,48.2008381,16.3033911,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,13720802833,48.2074376,16.2202681,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,13720802834,48.2171508,16.2256708,14,Penzing,,2.0,11.0,type2,Wien Energie,,,True
+node,13720802835,48.20915,16.315978,16,Ottakring,,2.0,11.0,type2,Wien Energie,,,True
+node,13722823551,48.2219198,16.4015479,2,Leopoldstadt,,2.0,,,Wien Energie,,,True
+node,13723273801,48.24748,16.3692724,19,Döbling,,,120.0,type2_combo,EVN,,EVN,True
+node,13734261516,48.1671016,16.3491545,10,Favoriten,,,,type2_combo,,,MOON,True
+node,13737975201,48.1664372,16.4311357,11,Simmering,,,60.0,type2_combo,EVN,,,True
+node,13743101497,48.2025153,16.3021948,14,Penzing,yes,6.0,180.0,type2_combo,EVN,,,True
+node,13764275001,48.1627837,16.4290393,11,Simmering,,,11.0,type2,,,,True
+node,13782243438,48.1546488,16.4618791,11,Simmering,,2.0,,,Wien Energie,,,True
+node,13782832793,48.1824894,16.3835595,10,Favoriten,yes,2.0,,,Wien Energie,,,True
+node,13791394261,48.1348983,16.2735287,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,13798358011,48.1511658,16.4632056,11,Simmering,yes,4.0,320.0,type2_combo,OMV,,,True
+node,13806345402,48.1790039,16.411433,11,Simmering,,,11.0,type2,Wien Energie,,,True
+node,13873347317,48.1484449,16.3353221,23,Liesing,private,2.0,,,Tesla,,Tesla Service Supercharger,False
+node,13876574753,48.2185771,16.4466251,22,Donaustadt,private,,,,,,,False
+node,13876574754,48.2185288,16.4466114,22,Donaustadt,private,,,,,,,False
+node,13889229153,48.2191173,16.4107668,2,Leopoldstadt,,,,,Wien Energie,,,True
+node,13896738601,48.1961952,16.2642109,14,Penzing,,,11.0,type2,,,,True
+node,13905233327,48.2219487,16.3876872,2,Leopoldstadt,,,,,Wien Energie,,,True
+node,13906481422,48.2674141,16.4291897,21,Floridsdorf,,6.0,300.0,type2_combo,Electra,,,True
+node,13917680206,48.176679,16.3708334,10,Favoriten,,2.0,,,Wien Energie,,,True
+node,13930589259,48.2676427,16.4220652,21,Floridsdorf,private,2.0,,,,,,False
+node,13930589260,48.2676713,16.4220111,21,Floridsdorf,private,2.0,,,,,,False
+node,13930589261,48.2676971,16.4219622,21,Floridsdorf,private,2.0,,,,,,False
+node,13930589262,48.2677225,16.4219141,21,Floridsdorf,private,2.0,,,,,,False
+node,13930589263,48.2677483,16.4218654,21,Floridsdorf,private,,,,,,,False
+node,13930589264,48.2677737,16.4218173,21,Floridsdorf,private,,,,,,,False
+node,13935047709,48.1417954,16.2807428,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,13965210359,48.2168986,16.5281742,22,Donaustadt,yes,2.0,11.0,type2,Wien Energie,,,True
+node,13965432093,48.1548554,16.3529063,10,Favoriten,,,,,Wien Energie,,,True
+node,13975664553,48.2075878,16.2171185,14,Penzing,,2.0,,,Electra,,,True
+node,13975664554,48.2075511,16.2171078,14,Penzing,,2.0,,,Electra,,,True
+node,13975664555,48.2075189,16.217097,14,Penzing,,2.0,,,Electra,,,True
+node,14004650766,48.2381184,16.4768317,22,Donaustadt,,,,,,,,True
+node,14004650767,48.23801,16.4772036,22,Donaustadt,,,,,,,,True
+node,14004650768,48.2380481,16.4770731,22,Donaustadt,,,,,,,,True
+node,14004650769,48.2380851,16.4769443,22,Donaustadt,,,,,,,,True
+node,14046200147,48.267855,16.4568574,21,Floridsdorf,,,,,,,,True
+node,14049650832,48.1649481,16.3344858,10,Favoriten,,,,,EVN,,,True
+node,14110837229,48.2443742,16.4615837,22,Donaustadt,,,,,SMATRICS GmbH & Co KG,,,True
+node,14110895597,48.2422547,16.4571563,22,Donaustadt,,,,,OMV,,,True
+node,14110945641,48.2422085,16.4570958,22,Donaustadt,,,,,EVN AG,,,True
+node,14120614244,48.2483859,16.4496118,22,Donaustadt,,,,,Wien Energie GmbH,,,True
+node,14132913842,48.1635614,16.3124843,12,Meidling,,,,,EVN,,,True
+node,14132930477,48.1633688,16.312277,12,Meidling,,,,,EVN AG,,,True
+node,14134145805,48.135835,16.2480517,23,Liesing,,,,,,,,True
+node,14134145806,48.1357955,16.2481274,23,Liesing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,14135624520,48.266454,16.427853,21,Floridsdorf,,4.0,11.0,type2,SMATRICS,,,True
+node,14144147687,48.1699636,16.3286823,12,Meidling,,,,,Wien Energie GmbH,,,True
+node,14175676374,48.1667298,16.2736033,13,Hietzing,,,,,Wien Energie,,,True
+node,14180593526,48.1951373,16.2813537,14,Penzing,,4.0,300.0,type2_combo,,,Avanti,True
+node,14203907501,48.2185426,16.3558428,9,Alsergrund,no,,,,,,,False
+node,14219241001,48.2695634,16.4411585,21,Floridsdorf,,,11.0,type2,Wien Energie,,,True
+node,14245729138,48.1664291,16.3245472,12,Meidling,,,,,Wien Energie GmbH,,,True
+node,14284248473,48.1519306,16.4716866,11,Simmering,,4.0,400.0,type2_combo,SMATRICS,,,True
+node,14284310217,48.1515586,16.4645049,11,Simmering,yes,8.0,300.0,type2_combo,Electra,,,True
+node,14294318555,48.2351625,16.4422932,22,Donaustadt,,,,,,,,True
+node,14294318556,48.2351068,16.4421989,22,Donaustadt,,,,,,,,True
+node,14323091088,48.1616635,16.4716968,11,Simmering,,,180.0,type2_combo,EVN,,,True
+node,14324664922,48.2271714,16.4862496,22,Donaustadt,,,,,,,,True
+node,14325087602,48.2681458,16.4284621,21,Floridsdorf,,,,type2,,,,True
+node,14325100101,48.2524327,16.4266873,21,Floridsdorf,,2.0,,,EVN,,,True
+node,14330682666,48.155087,16.4700364,11,Simmering,,2.0,22.0,type2,Wien Energie,,,True
+node,14344916428,48.2743895,16.4494327,21,Floridsdorf,,4.0,,,Wien Energie,,,True
+node,14352945886,48.185149,16.4115864,3,Landstraße,,6.0,150.0,type2_combo,EVN,,EVN,True
+node,14353812028,48.1477046,16.309068,23,Liesing,yes,2.0,11.0,type2,Wien Energie,,,True
+node,14362244548,48.1738857,16.3171959,12,Meidling,yes,2.0,,,Wien Energie,,,True
+node,14374538587,48.227039,16.3509342,9,Alsergrund,,2.0,,,Wien Energie,,,True
+node,14374538588,48.2234158,16.3359614,18,Währing,,2.0,,,Wien Energie,,,True
+node,14377263547,48.1860659,16.4132463,3,Landstraße,,4.0,,,SMATRICS,,,True
+node,14386547367,48.1746936,16.2870524,13,Hietzing,,2.0,11.0,type2,Wien Energie GmbH,,,True
+node,14402401772,48.2710235,16.422247,21,Floridsdorf,,10.0,11.0,type2,GOLDBECK Parking,,,True
+node,14402968126,48.2620462,16.4242455,21,Floridsdorf,,,320.0,type2_combo,Porsche Sales & Marketplace,,,True
+node,14402971524,48.262079,16.4248393,21,Floridsdorf,yes,,25.0,type2_combo,MOON POWER,,,True
+node,14420467051,48.2167318,16.3909485,2,Leopoldstadt,,,,,,,,True
+node,14420526033,48.2165428,16.3908405,2,Leopoldstadt,,,,,,,,True
+node,14420531652,48.2166227,16.3908892,2,Leopoldstadt,,,,,,,,True
+node,14420535231,48.2166795,16.3909182,2,Leopoldstadt,,,,,,,,True
+node,14464692296,48.2521984,16.4695512,22,Donaustadt,,,,,,,,True
+node,14464692297,48.2521422,16.4695146,22,Donaustadt,,,,,,,,True
+node,14464692298,48.2520714,16.4694854,22,Donaustadt,,,,,,,,True
+node,14464692299,48.2519745,16.4694389,22,Donaustadt,,,,,,,,True
+node,14465808673,48.228976,16.3520066,9,Alsergrund,yes,2.0,,,Wien Energie,,,True
+way,1272560649,48.2520835,16.4694339,22,Donaustadt,,,,,SMATRICS,,SMATRICS Schnellladestation IKEA Wien Nord,True
+way,1349203083,48.2166013,16.5050638,22,Donaustadt,,,,,Shell,,,True
+way,1360118866,48.2074092,16.2182872,14,Penzing,customers,6.0,300.0,type2_combo,Allego,,,True
+way,1386278942,48.2032406,16.2434848,14,Penzing,,6.0,120.0,type2_combo,EVN,,,True
+way,1417718077,48.1923693,16.280509,14,Penzing,customers,12.0,,,SMATRICS,,,True
+way,1435065925,48.1480165,16.4618329,11,Simmering,,,150.0,type2_combo,,,,True
+way,1459256863,48.1554953,16.4413209,11,Simmering,,8.0,400.0,type2_combo,Wien Energie,,,True
+way,1571985973,48.1420234,16.3141003,23,Liesing,,,,,,,,True
+way,1571995176,48.1377866,16.3215323,23,Liesing,yes,2.0,11.0,type2,Wien Energie,,,True
+way,1587550921,48.172255,16.4152068,11,Simmering,,2.0,100.0,type2_combo,EVN,,EVN,True
