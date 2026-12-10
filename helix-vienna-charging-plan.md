@@ -1,4 +1,7 @@
 # Helix Energie AG: 500 public charging points in Vienna by 2030
+
+> **Status (10.12.2026, 13:40): research basis, not the team's business case.** Sections 1, 2, 9 and 10 (competitors, demand signals, funding, blocking fees) feed into `entscheidungs_framework.md`. The paybacks in sections 5, 7 and 11 leave out grid charges (~0.08 EUR/kWh), the demand charge (83 EUR/kW/yr), VAT on the 0.55/0.69 EUR prices, and assume 30-45 % utilization (Helix today: 8 %). Several partners named here (Best in Parking, Billa, Hofer, Lidl, street space) are already tied to other operators (research/P3). The valid business case is in `README.md` and `src/model.py`: wave 1 pays back in 7.8 years once the stage gates are met.
+
 ## Strategy, evaluation framework, site ranking, business case and payback model
 
 Prepared for the Accenture Charging Network Hackathon, 10.12.2026. Client: Helix Energie AG (fictional Vienna utility).

@@ -114,12 +114,13 @@ Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr auf
 |---|---|---|
 | 0 Brandschutz | Hub nur in Garagen mit Sprinkler/BMA und Alarm an die Feuerwehr, sonst offenes Oberdeck (MA 37, Pkt. 2.3) | Voraussetzung |
 | – | keines erfüllt | > 15 J. |
-| 1 Ankervertrag | Take-or-Pay mit Flottenbetreibern mit eigenen Fahrzeugen (Taxi-/Mietwagenunternehmen, Carsharing): Mindest-kWh, Slots im Zeitfenster, Blockiergebühr. Funkzentralen und Bolt sind Vertriebskanal. → 200 kWh/Punkt/Tag, Spitze 200 kW | 11,9 J. |
+| 1 Ankervertrag | Take-or-Pay mit Flottenbetreibern mit eigenen Fahrzeugen (Taxi-/Mietwagenunternehmen, Carsharing): Mindest-kWh, Slots im Zeitfenster, Blockiergebühr. Funkzentralen und Bolt sind Vertriebskanal. Blockiergebühr DC 0,10 €/min ab 60 min (Markt: Wien Energie 0,05 ab 3 h, SMATRICS 0,20 ab 61 min) hält die Slots frei. → 200 kWh/Punkt/Tag, Spitze 200 kW | 11,9 J. |
 | 2 Flexibler Netzzugang | Leistungspreis −75 % in der flexiblen Zone gegen 2 × 2 h Drosselung am Tag (E-Control, Begutachtungsentwurf SNE-T-V 2027, § 10: Wien NE6 119 statt 476 ct/kW/Monat; Entwurf, frühestens 2027/28) | 10,0 J. |
-| 3 Betreibermodell | Bauträger/Garage zahlt die AC-Hardware, Helix betreibt | 9,4 J. |
+| 3 Betreibermodell | Bauträger/Garage zahlt die AC-Hardware, Helix betreibt. MA 22 fördert den Bauträger mit bis zu 2.500 € je Wohnanlage + 500 € Wien-Bonus | 9,4 J. |
 | 4 KVO-Abnahmevertrag | Erlös aus der THG-Quote (Kraftstoffverordnung) ≥ 4 ct/kWh netto für 3 Jahre; gerechnet 5 ct [Annahme; ladestellenbonus.at 2026: ca. 9 ct netto für Unternehmen] | **7,8 J.** |
 
-- **Förderung rechnen wir nicht ein** (eRide-Pauschale im März 2026 ausgeschöpft). 30 % eCharge wäre Upside: 6,6 J.
+- **Förderung rechnen wir nicht ein** (eRide-Pauschale im März 2026 ausgeschöpft). Für 2027/28 sind rund 330 Mio € mit Schwerpunkt Ladeinfrastruktur angekündigt [laut foerderzentrum.at/emcaustria, nicht bestätigt]. 30 % auf DC wären Upside: 6,6 J.
+- **Blockiergebühr AC:** 0,05 €/min ab 8 h tagsüber, nachts 22–8 Uhr frei (schützt Laternenparker), Deckel 20 €. Erlös klein, Zweck ist Umschlag.
 - **Fallback ohne Gate 2:** 9,0 J. → Welle wird nicht freigegeben, bis Gate 2 oder eine Batterie die Spitze senkt. Ohne Gate 2 und 4: 11,3 J.
 - **Ankerstrom:** 24 DC × 200 kWh × 60 % = 2.880 kWh/Tag ≈ 64 Taxi-Tagesmengen ≈ 10 % der 655 Wiener E-Taxis (WKO-Taxi-Innung 01/2026). 200 kWh entsprechen 5,6 % Energieauslastung eines 150-kW-Punkts. Planungswert, nicht gemessen.
 - **Preis:** Ad hoc Börse + 0,35, Deckel 0,466 netto = 0,56 brutto, also nie teurer als Wien Energie Direct Payment (Schnitt 0,53 brutto). Flotten Börse + 0,23 (Schnitt 0,44 brutto, knapp unter dem Wien-Energie-Taxitarif EXPERT 0,43–0,47 € + 34,90 €/Monat).
@@ -137,6 +138,7 @@ Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr auf
 | Rückblick (Backtest) | Erklärt der Score die Auslastung der 30 Helix-Standorte? | **Nein** (Spearman −0,04, p = 0,83, n = 30; kein anderes Merkmal signifikant, research/K_korrelation.md). Nachweisbar wäre erst \|rho\| ≥ 0,36: Die fiktiven Daten belegen oder widerlegen den Score nicht. Deshalb nicht auf Rauschen kalibrieren. `python src/score.py` |
 | Robustheit | Bleiben die Top-Standorte, wenn sich die Gewichte ändern? | **Ja:** Gewichte je ±20 % (200 Läufe) → 96 der Top 100 bleiben (5-%-Fall 86); Lücke halbiert → 83 |
 | Pilot und Stage-Gate | Welle 1 misst echte kWh je Standort | DC-Ausbau 2028 nur bei ≥ 175 kWh je Punkt und Tag; Gewichte kalibrieren ab ca. 85 gemessenen Standorten (Power 0,8 bei rho 0,3) |
+| Betrieb | Laufen die Punkte? | Verfügbarkeit ≥ 97 %, kWh je Punkt und Tag, Erlös je Punkt, Preisanzeige nach AFIR Art. 5; monatliches Dashboard |
 | Ausbauregel | Wo die Auslastung hoch ist, wird nachverdichtet | > 25 % Zeit (AC) oder > 250 kWh (DC) → Erweiterung |
 
 ## 10. Pflege und Übertragung
