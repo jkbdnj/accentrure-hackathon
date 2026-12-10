@@ -1,0 +1,24 @@
+district_no,district_name,pop_density_per_km2,area_km2,private_pkw,grid_capacity,max_new_capacity_kw_per_site
+1,Innere Stadt,5675.25,2.87,7252,constrained,44
+2,Leopoldstadt,5855.68,19.24,26591,high,600
+3,Landstraße,13366.38,7.4,26468,high,600
+4,Wieden,18839.48,1.78,8704,medium,150
+5,Margareten,27132.61,2.01,12392,constrained,44
+6,Mariahilf,21362.25,1.46,7405,constrained,44
+7,Neubau,19480.82,1.61,7154,constrained,44
+8,Josefstadt,22241.48,1.09,6060,constrained,44
+9,Alsergrund,14040.65,2.97,10849,medium,150
+10,Favoriten,7012.26,31.83,61327,medium,150
+11,Simmering,4822.3,23.26,35160,high,600
+12,Meidling,12636.04,8.1,27602,high,600
+13,Hietzing,1487.69,37.71,22205,medium,150
+14,Penzing,2933.63,33.76,33213,high,600
+15,Rudolfsheim-Fünfhaus,19370.35,3.92,17746,medium,150
+16,Ottakring,11844.39,8.67,27108,medium,150
+17,Hernals,4983.41,11.39,16080,medium,150
+18,Währing,8094.27,6.35,16269,medium,150
+19,Döbling,3049.81,24.94,27156,high,600
+20,Brigittenau,15226.41,5.71,20219,high,600
+21,Floridsdorf,4265.01,44.44,65110,medium,150
+22,Donaustadt,2230.29,102.3,83415,medium,150
+23,Liesing,3858.62,32.06,49001,high,600

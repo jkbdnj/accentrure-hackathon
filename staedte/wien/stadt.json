@@ -1,0 +1,67 @@
+{
+  "name": "Wien",
+  "id_field": "BEZNR",
+  "name_field": "NAMEK_NUM",
+  "preiszone": "AT",
+  "tz": "Europe/Vienna",
+  "bestand_punkte": 60,
+  "bestand_kwh_heute": 17.3,
+  "mindestabstand_m": 400,
+  "wellen": {
+    "2027": {
+      "ac": 40,
+      "hubs": 6,
+      "boxes": 0
+    },
+    "2028": {
+      "ac": 110,
+      "hubs": 2,
+      "boxes": 0
+    },
+    "2029": {
+      "ac": 120,
+      "hubs": 1,
+      "boxes": 2
+    },
+    "2030": {
+      "ac": 122,
+      "hubs": 1,
+      "boxes": 2
+    }
+  },
+  "gebundene_partner": {
+    "spar": "Wien Energie",
+    "eurospar": "Wien Energie",
+    "interspar": "Wien Energie",
+    "billa": "SMATRICS EnBW",
+    "penny": "SMATRICS EnBW",
+    "hofer": "EVN",
+    "lidl": "Lidl selbst",
+    "ikea": "SMATRICS EnBW",
+    "xxxlutz": "EVN",
+    "möbelix": "EVN",
+    "mömax": "EVN",
+    "obi": "Wien Energie",
+    "hornbach": "Pfalzwerke",
+    "best in parking": "eigene Lader/Partner",
+    "bip-garagen": "Best in Parking",
+    "wipark": "Wiener Stadtwerke",
+    "payuca": "PAYUCA/Verbund",
+    "sozialbau": "Sozialbau eigenes Angebot gemeinsam mobil",
+    "bauhaus": "SMATRICS [unklar, Leadersnet 2022]"
+  },
+  "freie_ketten": [
+    "Hagebau",
+    "MediaMarkt"
+  ],
+  "dateien": {
+    "geojson": "../../data/public/raw/bezirksgrenzen_wien.geojson",
+    "bezirke": "bezirke.csv",
+    "partners": "../../data/public/raw/osm_partner_sites.json",
+    "charging": "../../data/public/osm_charging_stations_vienna_2026-12-10.csv",
+    "bestand": "../../helix_stations.csv",
+    "prices": "../../data/public/raw/awattar_prices_365d.json",
+    "assumptions": "../../config/assumptions.csv",
+    "weights": "../../config/weights.csv"
+  }
+}

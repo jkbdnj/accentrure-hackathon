@@ -27,6 +27,7 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 | `src/model.py` | Standort-Score, Netzfilter, Auswahl, Wellen 2027–2030, Business Case |
 | `src/score.py` | Backtest gegen Helix-Auslastung und Robustheit der Gewichte |
 | `app.py` | Streamlit-Demo |
+| `ladeplan.py`, `staedte/` | Werkzeug für andere Städte: `neu`, `holen`, `pruefen`, `rechnen`; Anleitung in `staedte/README.md`, Wien als Beispiel |
 | `data/public/` | Öffentliche Daten mit Quellen und Lizenzen in `SOURCES.md` |
 | `entscheidungs_framework.md` | Wie das Entscheidungs-Framework aufgebaut ist und geprüft wird |
 | `research/` | Recherche zu Konkurrenz, Preisen, Kooperationen, Kosten, Regulierung; drei Strategieoptionen und Empfehlung |
@@ -34,6 +35,18 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 | `research/E_evaluation.md`, `research/K_korrelation.md` | Prüfung der Strategie durch 20 Recherche- und 20 Gegenprüf-Agenten; Backtest und Robustheit |
 | `output/` | Ergebnisse: `plan_500.csv`, `sites_ranked.csv`, `district_ranking.csv` |
 | `helix_stations.csv`, `grid_capacity.csv` | Kundendaten der Helix Energie AG (fiktiv) |
+
+## Für andere Städte
+
+Dasselbe Modell läuft mit einem Stadtprofil für jede Stadt. Selbst besorgen muss man nur Bezirksgrenzen und eine Tabelle je Bezirk. Garagen, Ladestationen und Strompreise holt das Werkzeug selbst.
+
+```
+python ladeplan.py neu graz        # Ordner staedte/graz aus der Vorlage
+python ladeplan.py holen graz      # OSM-Garagen, Fachmärkte, Ladestationen, aWATTar-Preise
+python ladeplan.py rechnen graz    # Bericht, Plan, Karte in staedte/graz/ergebnis/
+```
+
+Anleitung: [`staedte/README.md`](staedte/README.md). `python ladeplan.py rechnen wien` ergibt denselben Plan wie die App.
 
 ## Methode
 

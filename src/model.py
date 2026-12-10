@@ -50,20 +50,60 @@ BLOCKED = {"spar": "Wien Energie", "eurospar": "Wien Energie", "interspar": "Wie
            "sozialbau": "Sozialbau eigenes Angebot gemeinsam mobil", "bauhaus": "SMATRICS [unklar, Leadersnet 2022]"}
 MIN_SPACING_M = 400  # neue Standorte nicht naeher als 400 m zueinander
 
+# ---------- Stadtprofil ----------
+# Standard ist Wien mit den Projektdateien. Eine andere Stadt laedt ihr Profil mit use_city("staedte/<name>")
+# (Werkzeug: python ladeplan.py, Anleitung staedte/README.md).
+CFG = dict(
+    name="Wien",
+    geojson=RAW / "bezirksgrenzen_wien.geojson", id_field="BEZNR", name_field="NAMEK_NUM",
+    bezirke=None,  # Standardtabelle je Bezirk; None = die Wiener Quelldateien unten zusammenfuehren
+    partners=RAW / "osm_partner_sites.json",
+    charging=ROOT / "data/public/osm_charging_stations_vienna_2026-12-10.csv",
+    bestand=ROOT / "helix_stations.csv",
+    prices=RAW / "awattar_prices_365d.json", tz="Europe/Vienna",
+    assumptions=ROOT / "config/assumptions.csv", weights=ROOT / "config/weights.csv",
+    bestand_punkte=60, bestand_kwh_heute=17.3,
+    freie_ketten=["Hagebau", "MediaMarkt"],
+)
+
+
+def use_city(folder) -> dict:
+    """Laedt staedte/<name>/stadt.json: Dateipfade relativ zum Stadtordner, dazu Wellen, gebundene Partner,
+    Mindestabstand und Bestand. Fehlende Eintraege behalten den Wiener Wert."""
+    global WAVES, BLOCKED, MIN_SPACING_M
+    folder = Path(folder).resolve()
+    j = json.loads((folder / "stadt.json").read_text(encoding="utf-8"))
+    for k in ("geojson", "bezirke", "partners", "charging", "bestand", "prices", "assumptions", "weights"):
+        if j.get("dateien", {}).get(k):
+            CFG[k] = (folder / j["dateien"][k]).resolve()
+    for k in ("name", "id_field", "name_field", "tz", "bestand_punkte", "bestand_kwh_heute", "freie_ketten"):
+        if k in j:
+            CFG[k] = j[k]
+    if "wellen" in j:
+        WAVES = {int(y): dict(ac=w["ac"], hubs=w["hubs"], boxes=w.get("boxes", 0)) for y, w in j["wellen"].items()}
+    if "gebundene_partner" in j:
+        BLOCKED = {k.lower(): v for k, v in j["gebundene_partner"].items()}
+    MIN_SPACING_M = j.get("mindestabstand_m", MIN_SPACING_M)
+    return CFG
+
 
 # ---------- Daten laden ----------
 def load_assumptions() -> dict:
-    a = pd.read_csv(ROOT / "config/assumptions.csv")
+    a = pd.read_csv(CFG["assumptions"])
     return dict(zip(a["key"], a["value"].astype(float)))
 
 
 def load_weights() -> pd.Series:
-    return pd.read_csv(ROOT / "config/weights.csv").set_index("criterion")["weight"]
+    return pd.read_csv(CFG["weights"]).set_index("criterion")["weight"]
 
 
 def districts():
-    gj = json.loads((RAW / "bezirksgrenzen_wien.geojson").read_text(encoding="utf-8"))
-    polys = [(int(f["properties"]["BEZNR"]), shape(f["geometry"])) for f in gj["features"]]
+    gj = json.loads(Path(CFG["geojson"]).read_text(encoding="utf-8"))
+    polys = [(int(f["properties"][CFG["id_field"]]), shape(f["geometry"])) for f in gj["features"]]
+    if CFG["bezirke"]:  # Standardtabelle einer Stadt (staedte/_vorlage/bezirke.csv)
+        d = pd.read_csv(CFG["bezirke"])
+        d["private_pkw_per_km2"] = d["private_pkw"] / d["area_km2"]
+        return polys, d
     pop = pd.read_csv(ROOT / "data/public/population_density_2025.csv")
     cars = pd.read_csv(ROOT / "data/public/car_stock_2025.csv")
     grid = pd.read_csv(ROOT / "grid_capacity.csv")
@@ -90,7 +130,7 @@ def blocked_by(name: str) -> str | None:
 def partner_sites(polys) -> pd.DataFrame:
     """Kandidaten: oeffentliche Garagen, Wohnhausgaragen (Bautraeger) und freie Fachmaerkte.
     Supermaerkte und gebundene Ketten fallen raus (BLOCKED)."""
-    els = json.loads((RAW / "osm_partner_sites.json").read_text(encoding="utf-8"))["elements"]
+    els = json.loads(Path(CFG["partners"]).read_text(encoding="utf-8"))["elements"]
     rows = []
     for e in els:
         t = e.get("tags", {})
@@ -101,7 +141,7 @@ def partner_sites(polys) -> pd.DataFrame:
         oid = f'{e["type"]}/{e["id"]}'
         if t.get("shop") in ("furniture", "doityourself", "hardware"):
             name = (t.get("brand") or t.get("name") or "")
-            chain = next((c for c in ["Hagebau", "MediaMarkt"]
+            chain = next((c for c in CFG["freie_ketten"]
                           if c.lower() in name.lower()), None)
             if chain:
                 rows.append(dict(osm_id=oid, kind="retail_large", partner=chain, large=True, name=t.get("name", chain), lat=lat, lon=lon))
@@ -127,6 +167,13 @@ def haversine_m(lat1, lon1, lat2, lon2):
     return 6371000 * 2 * np.arcsin(np.sqrt(a))
 
 
+def load_bestand() -> pd.DataFrame:
+    """Eigene Bestandsstandorte (lat/lon oder latitude/longitude). Ohne Datei: leere Tabelle."""
+    if not CFG["bestand"] or not Path(CFG["bestand"]).exists():
+        return pd.DataFrame(columns=["latitude", "longitude"])
+    return pd.read_csv(CFG["bestand"]).rename(columns={"lat": "latitude", "lon": "longitude"})
+
+
 # ---------- Bewertung ----------
 def minmax(s):
     return (s - s.min()) / (s.max() - s.min()) if s.max() > s.min() else s * 0
@@ -134,14 +181,17 @@ def minmax(s):
 
 def score_sites(sites: pd.DataFrame, d: pd.DataFrame, weights: pd.Series) -> pd.DataFrame:
     s = sites.merge(d, on="district_no")
-    ch = pd.read_csv(ROOT / "data/public/osm_charging_stations_vienna_2026-12-10.csv")
+    ch = pd.read_csv(CFG["charging"])
     ch = ch[ch["is_public"] == True]  # noqa: E712
     ch_pts = ch["capacity"].fillna(2).clip(upper=20).to_numpy()  # fehlende capacity = 2 Punkte [Annahme]
-    hx = pd.read_csv(ROOT / "helix_stations.csv")
+    hx = load_bestand()
     dist = haversine_m(s.lat.to_numpy()[:, None], s.lon.to_numpy()[:, None], ch.lat.to_numpy()[None], ch.lon.to_numpy()[None])
     s["public_points_500m"] = (ch_pts[None] * (dist < 500)).sum(axis=1)
-    dh = haversine_m(s.lat.to_numpy()[:, None], s.lon.to_numpy()[:, None], hx.latitude.to_numpy()[None], hx.longitude.to_numpy()[None])
-    s["dist_helix_m"] = dh.min(axis=1).round()
+    if len(hx):
+        dh = haversine_m(s.lat.to_numpy()[:, None], s.lon.to_numpy()[:, None], hx.latitude.to_numpy()[None], hx.longitude.to_numpy()[None])
+        s["dist_helix_m"] = dh.min(axis=1).round()
+    else:  # noch kein eigener Bestand: kein Abzug fuer Doppelversorgung
+        s["dist_helix_m"] = 1000.0
 
     s["f_density"] = minmax(s["pop_density_per_km2"])
     s["f_ev_potential"] = minmax(s["private_pkw_per_km2"])
@@ -241,15 +291,15 @@ def plan(s: pd.DataFrame) -> pd.DataFrame:
 # ---------- Strompreis ----------
 def price_profile() -> pd.DataFrame:
     """Mittlerer Day-Ahead-Preis AT je Stunde (EUR/kWh) aus den letzten 12 Monaten (aWATTar/EPEX)."""
-    p = pd.DataFrame(json.loads((RAW / "awattar_prices_365d.json").read_text()))
-    p["t"] = pd.to_datetime(p.start_timestamp, unit="ms", utc=True).dt.tz_convert("Europe/Vienna")
+    p = pd.DataFrame(json.loads(Path(CFG["prices"]).read_text()))
+    p["t"] = pd.to_datetime(p.start_timestamp, unit="ms", utc=True).dt.tz_convert(CFG["tz"])
     return p.groupby(p.t.dt.hour)["marketprice"].mean().div(1000).rename("eur_per_kwh").to_frame()
 
 
 def hourly_prices() -> pd.DataFrame:
     """Alle Stundenpreise der letzten 12 Monate (EUR/kWh)."""
-    p = pd.DataFrame(json.loads((RAW / "awattar_prices_365d.json").read_text()))
-    p["t"] = pd.to_datetime(p.start_timestamp, unit="ms", utc=True).dt.tz_convert("Europe/Vienna")
+    p = pd.DataFrame(json.loads(Path(CFG["prices"]).read_text()))
+    p["t"] = pd.to_datetime(p.start_timestamp, unit="ms", utc=True).dt.tz_convert(CFG["tz"])
     p["spot"] = p.marketprice / 1000
     return p[["t", "spot"]]
 
@@ -302,7 +352,7 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
         mask = (p.dc_points > 0) if dc else (p.ac_points > 0)
         p.loc[mask, "lage"] = 1 + loc * (2 * p.loc[mask, "score"].rank(pct=True) - 1)
     p["typ"] = p.kind.map({"garage": a.get("ac_factor_garage", 1.0), "wohnbau": a.get("ac_factor_wohnbau", 1.0)}).fillna(1.0)
-    w1 = p[p.wave == 2027]
+    w1 = p[p.wave == min(WAVES)]  # erste Welle
     if w1.ac_points.sum():
         a = a | dict(ac_kwh_per_point_day=a["ac_kwh_per_point_day"]
                      * float((w1.ac_points * w1.lage * w1.typ).sum() / w1.ac_points.sum()))
@@ -330,7 +380,7 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
     m_ac = a["price_ac_net"] - e["cost_ac"] - a["partner_share"] + a.get("thg_credit_eur_kwh", 0)
     m_ex = a["price_ac_net"] - e["cost_ac"]  # Bestand: kein Partneranteil
     full = (n_dc * a["dc_kwh_per_point_day"] * m_dc + n_ac * a["ac_kwh_per_point_day"] * m_ac
-            + 60 * (a["existing_kwh_per_point_day"] - 17.3) * m_ex) * 365  # nur Mehrertrag Bestand
+            + CFG["bestand_punkte"] * (a["existing_kwh_per_point_day"] - CFG["bestand_kwh_heute"]) * m_ex) * 365  # nur Mehrertrag Bestand
     cash, cum, payback = [], 0.0, None
     for y in range(1, years + 1):
         ramp = a["ramp_y1"] if y == 1 else a["ramp_y2"] if y == 2 else (1 + a["growth_from_y4"]) ** max(0, y - 3)
@@ -369,10 +419,11 @@ if __name__ == "__main__":
             "power_kw", "afir_status", "brandschutz", "score", "public_points_500m", "lat", "lon"]
     p[cols].to_csv(ROOT / "output/plan_500.csv", index=False)
     print(f"Kandidaten: {len(sites)} ({sites.kind.value_counts().to_dict()})")
-    print(f"Neue Punkte: DC {p.dc_points.sum()}, AC {p.ac_points.sum()}, + 60 Bestand = {p.dc_points.sum() + p.ac_points.sum() + 60}")
+    nb = CFG["bestand_punkte"]
+    print(f"Neue Punkte: DC {p.dc_points.sum()}, AC {p.ac_points.sum()}, + {nb} Bestand = {p.dc_points.sum() + p.ac_points.sum() + nb}")
     print(p.groupby("wave")[["dc_points", "ac_points"]].sum())
     pts = p.dc_points + p.ac_points
-    print(f"AFIR: sicher {pts[p.afir_status == 'sicher'].sum()} neue + 60 Bestand, bedingt {pts[p.afir_status != 'sicher'].sum()}")
+    print(f"AFIR: sicher {pts[p.afir_status == 'sicher'].sum()} neue + {nb} Bestand, bedingt {pts[p.afir_status != 'sicher'].sum()}")
     print(p.groupby("partner")[["dc_points", "ac_points"]].sum().sort_values("ac_points", ascending=False).head(8))
     print(f"\nStrom: Spot DC {bc['spot_dc']:.3f}, Spot AC {bc['spot_ac']:.3f} EUR/kWh; Kosten inkl. Netz DC {bc['cost_dc']:.3f}, AC {bc['cost_ac']:.3f}")
     print(f"Marge DC {bc['margin_dc']:.3f}, AC {bc['margin_ac']:.3f} EUR/kWh; DC-Preis im Schnitt {bc['dc_price_avg']:.3f} netto; "

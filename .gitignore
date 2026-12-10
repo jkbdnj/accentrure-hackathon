@@ -12,3 +12,7 @@ __pycache__/
 gemini_deep_research_prompt.md
 gemini_prompt_partnerschaften.md
 .taste-skill/
+
+# Ladeplan-Werkzeug: Karten sind gross, Probelaeufe lokal
+staedte/*/ergebnis/karte.html
+staedte/probe/

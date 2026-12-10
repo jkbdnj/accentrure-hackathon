@@ -1,0 +1,54 @@
+{
+  "name": "Neue Stadt",
+  "id_field": "BEZNR",
+  "name_field": "NAME",
+  "preiszone": "AT",
+  "tz": "Europe/Vienna",
+  "bestand_punkte": 0,
+  "bestand_kwh_heute": 0,
+  "mindestabstand_m": 400,
+  "wellen": {
+    "2027": {
+      "ac": 20,
+      "hubs": 2,
+      "boxes": 0
+    },
+    "2028": {
+      "ac": 40,
+      "hubs": 1,
+      "boxes": 0
+    },
+    "2029": {
+      "ac": 40,
+      "hubs": 1,
+      "boxes": 0
+    },
+    "2030": {
+      "ac": 40,
+      "hubs": 0,
+      "boxes": 0
+    }
+  },
+  "gebundene_partner": {
+    "spar": "Wien Energie",
+    "billa": "SMATRICS EnBW",
+    "penny": "SMATRICS EnBW",
+    "hofer": "EVN",
+    "lidl": "Lidl selbst",
+    "ikea": "SMATRICS EnBW"
+  },
+  "freie_ketten": [
+    "Hagebau",
+    "MediaMarkt"
+  ],
+  "dateien": {
+    "geojson": "bezirke.geojson",
+    "bezirke": "bezirke.csv",
+    "partners": "osm_kandidaten.json",
+    "charging": "ladepunkte.csv",
+    "bestand": "bestand.csv",
+    "prices": "strompreise.json",
+    "assumptions": "annahmen.csv",
+    "weights": "gewichte.csv"
+  }
+}
