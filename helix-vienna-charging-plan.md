@@ -212,3 +212,23 @@ Helix recommendation: AC EUR 0.05/min after 8h daytime with night waiver 22:00-0
 - Public data as cited inline with links in sections 1-2 and 9-10. District population, car ownership per 1,000 inhabitants, home-charging deficit, daytime-employment, retail and competitor-whitespace indices are modeled estimates anchored to the cited statistics; published district-level EV shares and Kaufkraft values are used where available.
 - Commercial parameters (prices, energy cost, capex, opex, subsidy caps, blocking fees) are market benchmarks from the cited public sources as of Nov-Dec 2026; utilization targets are assumptions to be validated against wave-1 telemetry.
 - Only public and client-provided information used, per hackathon rule 04.
+
+---
+
+## 13. Visualisierung: Heatmap 250 x 250 m und Strategie-Layer (Demo + Pitch)
+
+**Beste Darstellungsoption:** eine interaktive Karte (Folium/Leaflet) in der Streamlit-Demo (`streamlit run app.py`, Tab „Karte und Wellen") mit per LayerControl schaltbaren Layern — das ist das „Solution & demo“-Kriterium (25/100). Für den Pitch zusätzlich ein Standalone-Export ohne Streamlit: `python src/mapviz.py` erzeugt `output/strategy_map.html` (interaktiv) und `output/strategy_map.png` (statisch für Folien).
+
+**Layer:**
+
+| Layer | Inhalt | Quelle |
+|---|---|---|
+| Heatmap 250 m | 6.626 Zellen über Wien (EPSG:32633, echte 250-m-Raster), Farbe = Score 0-100 in 7 Klassen (YlOrRd) | `src/heatmap.py` → `output/heatmap_250m.csv/.geojson` |
+| Score je Zelle | gleiches Framework wie die Standortbewertung (`config/weights.csv`): Einwohnerdichte + private Pkw/km² (Bezirk) + Weißfläche (1/(1+öffentliche Wettbewerber-Punkte im Umkreis 500 m)) + Netzkapazität (44/150/600 kW) + Abstand zum Helix-Bestand | OSM-Ladestationen 2026, `grid_capacity.csv`, `helix_stations.csv`, Stadt-Wien-Bevölkerung/Pkw 2025 |
+| POI | Supermärkte (1.459), Garagen (509), P+R (14), Bahnhöfe (44), U-Bahn (84) — die Strategie-Standorttypen aus Abschnitt 5/6 | `data/public/raw/osm_pois_vienna.json` (Overpass, Query in `src/fetch_data.py`) |
+| Wettbewerber | 768 öffentliche OSM-Ladepunkte (grau, geclustert) | `osm_charging_stations_vienna_2026-12-10.csv` |
+| Helix-Bestand | 30 Stationen / 60 Punkte | `helix_stations.csv` |
+| Plan | 392 neue Standorte, Farbe = Welle 2027-2030, DC-Hubs groß mit Rand | `output/plan_500.csv` |
+| Bezirke | Füllung = Netzkapazität (rot 44 / gelb 150 / grün 600 kW) | `bezirksgrenzen_wien.geojson` + `grid_capacity.csv` |
+
+Klick auf eine Heatmap-Zelle zeigt Bezirk, Score, Wettbewerber-Punkte und POI im Umkreis. Top-Zellen liegen wie erwartet in den äußeren 600-kW-Bezirken mit wenig Wettbewerb (Brigittenau, Landstraße), die Innenstadt ist durch den 500-m-Wettbewerb und 44-kW-Netz abgewertet — siehe Abschnitte 1 und 4. Regenerieren: `python src/fetch_data.py && python src/model.py && python src/heatmap.py && python src/mapviz.py`.
