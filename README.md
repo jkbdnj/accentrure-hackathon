@@ -4,7 +4,9 @@ Hackathon-Lösung für die (fiktive) Helix Energie AG: Wo sollen Wiens nächste 
 
 **Strategie: „Helix lädt dort, wo Wien parkt.“** Nachts AC in Wohnhausgaragen gemeinnütziger Bauträger und in öffentlichen Garagen, tagsüber DC-Hubs mit Flotten-Ankerkunden (Taxifunk, Bolt, Carsharing), abgerechnet auf der Helix-Stromrechnung [Kooperationen angenommen]. Straßenraum und große Handelsketten sind in Wien schon an Wien Energie, SMATRICS EnBW, EVN und andere gebunden und werden deshalb ausgeschlossen (`research/P1`–`P4`).
 
-**Investitionsregel (Stage-Gates):** Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr) rechnet sich öffentliches Laden nicht von selbst. Welle 1 erreicht 8 Jahre Payback nur, wenn vier Gates erfüllt sind: Ankervertrag je Hub, flexibler Netzzugang, Partner zahlt AC-Hardware, Förderzusage 30 % auf DC. Ohne Gates: über 15 Jahre.
+**Investitionsregel (Stage-Gates):** Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr) rechnet sich öffentliches Laden nicht von selbst. Welle 1 wird nur freigegeben, wenn ihre Gates erfüllt sind: Brandschutz (Gate 0), Take-or-Pay-Ankervertrag je Hub, flexibler Netzzugang (E-Control-Entwurf 2027 § 10), Partner zahlt AC-Hardware, KVO-Abnahmevertrag. Payback: über 15 J. → 11,9 → 10,0 → 9,4 → **7,8 Jahre**. Förderung ist nicht eingerechnet (Upside: 6,6 J.). Fallback ohne flexiblen Netzzugang: 9,0 J., dann keine Freigabe.
+
+**AFIR:** 320 der 500 Punkte sind sicher öffentlich, 180 in Wohnhausgaragen nur, wenn die Zufahrt für alle offen ist (eigenes Gate). **Backtest:** Der Score erklärt die fiktive Helix-Auslastung nicht (Spearman −0,04, n = 30), kein anderes Merkmal auch nicht; die Auswahl ist aber robust (96 der Top 100 bleiben bei Gewichten ±20 %). `python src/score.py`
 
 ## Starten
 
@@ -23,7 +25,7 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 | `config/assumptions.csv` | Alle Annahmen des Business Case, gekennzeichnet mit [Annahme] |
 | `src/fetch_data.py` | Holt Partnerflächen aus OpenStreetMap und Day-Ahead-Preise |
 | `src/model.py` | Standort-Score, Netzfilter, Auswahl, Wellen 2027–2030, Business Case |
-| `src/score.py` | Erste Bezirksbewertung (Vorstufe) |
+| `src/score.py` | Backtest gegen Helix-Auslastung und Robustheit der Gewichte |
 | `app.py` | Streamlit-Demo |
 | `data/public/` | Öffentliche Daten mit Quellen und Lizenzen in `SOURCES.md` |
 | `entscheidungs_framework.md` | Wie das Entscheidungs-Framework aufgebaut ist und geprüft wird |
@@ -37,7 +39,7 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 2. **Score 0–100 je Standort:** Einwohnerdichte (Laternenparker), private Pkw je km² (E-Auto-Potenzial), öffentliche Ladepunkte im Umkreis von 500 m (Versorgungslücke), Netzkapazität, Abstand zum Helix-Bestand.
 3. **Netzfilter:** DC-Hubs (4 × 150 kW) nur bei 600 kW je Standort, gereiht nach Nachfrage ohne Lücken-Malus und mit Ankerkunde, Batterie-DC in den 44-kW-Innenbezirken, Zahl der AC-Punkte durch die Leistung je Standort begrenzt.
 4. **Auswahl:** jeder Bezirk mindestens 8 Punkte, Rest nach Score, mindestens 400 m Abstand. 500 Punkte = 60 Bestand + 392 AC + 48 DC (10 Hubs, 4 Batterie-Boxen).
-5. **Wellen** 2027–2030 nach Rang; **Business Case Welle 1** mit Stromkosten aus dem stündlichen Day-Ahead-Profil der letzten 12 Monate, Netzentgelt, Leistungspreis, dynamischem Preis (Flotten Börse + 0,22, ad hoc Börse + 0,35, max. 0,50 netto) und den vier **Stage-Gates** (`gate_*` in `config/assumptions.csv`, in der App als Schalter).
+5. **Wellen** 2027–2030 nach Rang; **Business Case Welle 1** mit Stromkosten aus dem stündlichen Day-Ahead-Profil der letzten 12 Monate, Netzentgelt, Leistungspreis, dynamischem Preis (Flotten Börse + 0,23, ad hoc Börse + 0,35, max. 0,466 netto = 0,56 brutto wie Wien Energie) und den **Stage-Gates** (`gate_*` in `config/assumptions.csv`, in der App als Schalter).
 
 Jährliche Pflege: Tabellen in `config/` anpassen und die drei Befehle oben ausführen. Für Graz oder Linz Bezirksgrenzen, Netztabelle und Bevölkerungsdaten tauschen.
 

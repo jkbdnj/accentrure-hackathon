@@ -41,6 +41,7 @@ Was nicht geht, wird nicht bewertet, sondern aussortiert:
 | Partner schon gebunden | Handelsketten, Best in Parking, PAYUCA, Sozialbau haben schon einen Ladebetreiber | research/P3, `BLOCKED` in src/model.py |
 | Private Garagen, WIPARK | Nicht öffentlich bzw. Wiener Stadtwerke | OSM `access`, `operator` |
 | Netzgrenze | Leistung je Standort nicht überschreiten (44/150/600 kW) | grid_capacity.csv (Helix) |
+| Brandschutz (DC in Garagen) | Über 22 kW in Garagen nur mit Sprinkler oder Brandmeldeanlage mit Alarm an die Feuerwehr, Lader nahe der Einfahrt (MA 37, Leitfaden Ladeplätze, Pkt. 2.3) | Gate 0, Spalte `brandschutz` in plan_500 |
 | Zu nah an anderem neuen Standort | Unter 400 m nur Doppelversorgung | Berechnet |
 
 ## 4. Parkdauer bestimmt die Leistung
@@ -100,24 +101,32 @@ Ein Standort kommt nur in eine Welle, wenn er die Mindest-Ladung schaffen kann:
 
 | Typ | Investition je Punkt | Marge je kWh | Break-even |
 |---|---|---|---|
-| DC 150 kW | 70 T€ + ¼ Netzanschluss = 100 T€ | 0,22 € (dynamisch) | **≈ 156 kWh/Tag** (ca. 4 Ladungen) |
-| AC 11/22 kW | 8 T€ | 0,13 € | **≈ 20 kWh/Tag** |
+| DC 150 kW | 70 T€ + ¼ Netzanschluss = 100 T€ | 0,155 € (ohne KVO) / 0,205 € (mit KVO 5 ct) | **≈ 221 / 171 kWh/Tag** |
+| AC 11 kW | 8 T€ | 0,114 € / 0,164 € | **≈ 24 / 17 kWh/Tag** |
 
-Werte aus `config/assumptions.csv` [Annahme], ohne Betriebskosten. Bei 8 % Auslastung schaffen die heutigen Helix-Punkte nur 17 kWh. Deshalb ist AC Kundenbindung, und die Hardware trägt der Garagenpartner.
+Werte aus `config/assumptions.csv` [Annahme], ohne Betriebskosten. Bei 8 % Zeitauslastung schaffen die heutigen Helix-Punkte 17,3 kWh (Wien-Schnitt aller Ladepunkte: 19 %, E-Control 25.02.2026). Deshalb ist AC Kundenbindung, und die Hardware trägt der Garagenpartner.
 
 ## 8a. Stage-Gates: Investitionsregel statt Hoffnung
 
-Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr) erreicht Welle 1 ohne Bedingungen keinen Payback in 15 Jahren. Deshalb baut eine Welle erst, wenn ihre Gates erfüllt sind:
+Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr auf NE7) erreicht Welle 1 ohne Bedingungen keinen Payback in 15 Jahren. Deshalb wird eine Welle erst freigegeben, wenn ihre Gates erfüllt sind. **DC wird nur nach unterschriebenem Ankervertrag gebaut.**
 
-| Gate | Wirkung (kumuliert, Payback Welle 1) |
-|---|---|
-| keines | > 15 J. |
-| 1 Ankervertrag je Hub (Mindestabnahme, Slot-Reservierung → 200 kWh, Spitze 200 kW) | 11,9 J. |
-| 2 Flexibler Netzzugang Wiener Netze (−75 % Leistungspreis [unbelegt]) oder Batterie | 9,9 J. |
-| 3 Partner zahlt AC-Hardware (Betreibermodell) | 9,4 J. |
-| 4 Förderzusage 30 % auf DC | 8,0 J. |
+| Gate | Bedingung | Payback Welle 1 (kumuliert) |
+|---|---|---|
+| 0 Brandschutz | Hub nur in Garagen mit Sprinkler/BMA und Alarm an die Feuerwehr, sonst offenes Oberdeck (MA 37, Pkt. 2.3) | Voraussetzung |
+| – | keines erfüllt | > 15 J. |
+| 1 Ankervertrag | Take-or-Pay mit Flottenbetreibern mit eigenen Fahrzeugen (Taxi-/Mietwagenunternehmen, Carsharing): Mindest-kWh, Slots im Zeitfenster, Blockiergebühr. Funkzentralen und Bolt sind Vertriebskanal. → 200 kWh/Punkt/Tag, Spitze 200 kW | 11,9 J. |
+| 2 Flexibler Netzzugang | Leistungspreis −75 % in der flexiblen Zone gegen 2 × 2 h Drosselung am Tag (E-Control, Begutachtungsentwurf SNE-T-V 2027, § 10: Wien NE6 119 statt 476 ct/kW/Monat; Entwurf, frühestens 2027/28) | 10,0 J. |
+| 3 Betreibermodell | Bauträger/Garage zahlt die AC-Hardware, Helix betreibt | 9,4 J. |
+| 4 KVO-Abnahmevertrag | Erlös aus der THG-Quote (Kraftstoffverordnung) ≥ 4 ct/kWh netto für 3 Jahre; gerechnet 5 ct [Annahme; ladestellenbonus.at 2026: ca. 9 ct netto für Unternehmen] | **7,8 J.** |
 
-Die Gates stehen als Schalter in `config/assumptions.csv` und in der App.
+- **Förderung rechnen wir nicht ein** (eRide-Pauschale im März 2026 ausgeschöpft). 30 % eCharge wäre Upside: 6,6 J.
+- **Fallback ohne Gate 2:** 9,0 J. → Welle wird nicht freigegeben, bis Gate 2 oder eine Batterie die Spitze senkt. Ohne Gate 2 und 4: 11,3 J.
+- **Ankerstrom:** 24 DC × 200 kWh × 60 % = 2.880 kWh/Tag ≈ 64 Taxi-Tagesmengen ≈ 10 % der 655 Wiener E-Taxis (WKO-Taxi-Innung 01/2026). 200 kWh entsprechen 5,6 % Energieauslastung eines 150-kW-Punkts. Planungswert, nicht gemessen.
+- **Preis:** Ad hoc Börse + 0,35, Deckel 0,466 netto = 0,56 brutto, also nie teurer als Wien Energie Direct Payment (Schnitt 0,53 brutto). Flotten Börse + 0,23 (Schnitt 0,44 brutto, knapp unter dem Wien-Energie-Taxitarif EXPERT 0,43–0,47 € + 34,90 €/Monat).
+
+## 8b. AFIR: welche Punkte zählen als öffentlich?
+
+Öffentliche Garagen und alle DC-Standorte zählen auch mit Schranke und Parkgebühr (VO (EU) 2023/1804 Art. 2, DG-MOVE-Q&A Q2.13). Wohnhausgaragen zählen nur, wenn die Zufahrt für alle offen ist (Q2.15), z. B. per Kennzeichen oder App. Deshalb weist `plan_500.csv` je Standort `afir_status` aus: **sicher 320 Punkte (260 neu + 60 Bestand), bedingt 180** (Gate „Öffnung Wohnhausgarage“). Die Stromrechnung ist ein Zusatzangebot; ad hoc per QR-Code (AC) bzw. Karte (DC) geht an jedem Punkt (AFIR Art. 5).
 
 ## 9. Prüfen: woher wissen wir, dass es stimmt?
 
@@ -125,8 +134,9 @@ Die Gates stehen als Schalter in `config/assumptions.csv` und in der App.
 |---|---|---|
 | Plausibilität | Liegen die Top-Standorte dort, wo es dicht und unterversorgt ist? | Ja: Landstraße, Meidling, Rudolfsheim-Fünfhaus, Brigittenau |
 | Sensitivität | Gewichte ±20 %, Strompreis ×1,5, kWh 150–250 | In Demo und Business-Case-Folie |
-| Rückblick (Backtest) | Erklärt der Score die Auslastung der 30 Helix-Standorte? | **Nein** (Spearman −0,22, n = 19). Offen sagen. |
-| Pilot und Stage-Gate | Welle 1 misst echte kWh je Standort | DC-Ausbau 2028 nur bei ≥ 175 kWh je Punkt und Tag |
+| Rückblick (Backtest) | Erklärt der Score die Auslastung der 30 Helix-Standorte? | **Nein** (Spearman −0,04, p = 0,83, n = 30; kein anderes Merkmal signifikant, research/K_korrelation.md). Nachweisbar wäre erst \|rho\| ≥ 0,36: Die fiktiven Daten belegen oder widerlegen den Score nicht. Deshalb nicht auf Rauschen kalibrieren. `python src/score.py` |
+| Robustheit | Bleiben die Top-Standorte, wenn sich die Gewichte ändern? | **Ja:** Gewichte je ±20 % (200 Läufe) → 96 der Top 100 bleiben (5-%-Fall 86); Lücke halbiert → 83 |
+| Pilot und Stage-Gate | Welle 1 misst echte kWh je Standort | DC-Ausbau 2028 nur bei ≥ 175 kWh je Punkt und Tag; Gewichte kalibrieren ab ca. 85 gemessenen Standorten (Power 0,8 bei rho 0,3) |
 | Ausbauregel | Wo die Auslastung hoch ist, wird nachverdichtet | > 25 % Zeit (AC) oder > 250 kWh (DC) → Erweiterung |
 
 ## 10. Pflege und Übertragung

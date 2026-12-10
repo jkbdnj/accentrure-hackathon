@@ -23,13 +23,13 @@ WAVES = {2027: dict(ac=40, hubs=6, boxes=0), 2028: dict(ac=110, hubs=2, boxes=0)
 
 # Stage-Gates: eine Welle startet nur, wenn ihre Bedingungen erfuellt sind. Jedes Gate aendert Annahmen.
 GATES = {
-    "gate_anchor": ("Ankervertrag mit Mindestabnahme und Slot-Reservierung (Taxifunk/Bolt/Carsharing)",
+    "gate_anchor": ("Ankervertrag Take-or-Pay mit Flottenbetreibern (Taxi-/Mietwagenunternehmen, Carsharing)",
                     dict(dc_kwh_per_point_day=200, hub_peak_kw=200)),
-    "gate_flex": ("Flexibler Netzzugang Wiener Netze (ab 2027, Rabatt auf Leistungspreis gegen Abregelung)",
+    "gate_flex": ("Flexibler Netzzugang (E-Control-Entwurf 2027 § 10: -75 % Leistungspreis in der flexiblen Zone)",
                   dict(flex_grid_discount=0.75)),
     "gate_partner_capex": ("Betreibermodell: Bauträger/Garage zahlt die AC-Hardware, Helix betreibt",
                            dict(capex_ac_point=0)),
-    "gate_subsidy": ("Förderzusage (eCharge oder Nachfolger) über 30 % auf DC", dict(subsidy_dc_share=0.3)),
+    "gate_kvo": ("KVO-Abnahmevertrag (THG-Quote) über 3 Jahre: 5 ct/kWh", dict(thg_credit_eur_kwh=0.05)),
 }
 
 
@@ -38,7 +38,7 @@ def apply_gates(a: dict) -> dict:
     out = dict(a)
     for key, (_, change) in GATES.items():
         if a.get(key, 0):
-            out |= {k: max(v, out.get(k, 0)) if k == "subsidy_dc_share" else v for k, v in change.items()}
+            out |= {k: max(v, out.get(k, 0)) if k == "thg_credit_eur_kwh" else v for k, v in change.items()}
     return out
 DC_PER_HUB, DC_PER_BOX, AC_KW = 4, 2, 11
 AC_MAX = {"wohnbau": 6, "garage": 6, "retail_large": 6}
@@ -182,7 +182,7 @@ def plan(s: pd.DataFrame) -> pd.DataFrame:
                 lambda r: dict(site_type="DC-Hub", dc_points=DC_PER_HUB, ac_points=0, power_kw=600,
                                anchor="Ankervertrag Taxifunk/Bolt/Carsharing [Annahme]"))
     # 2) Batterie-Boxen in den 44-kW-Innenbezirken
-    boxes = take(s[s.max_new_capacity_kw_per_site <= 44], n_boxes,
+    boxes = take(s[(s.max_new_capacity_kw_per_site <= 44) & (s.kind != "wohnbau")], n_boxes,
                  lambda r: dict(site_type="Batterie-DC", dc_points=DC_PER_BOX, ac_points=0, power_kw=44))
     # 3) AC-Cluster, Anzahl Punkte durch Netzgrenze je Standort begrenzt
     ac, left = [], n_ac
@@ -229,6 +229,12 @@ def plan(s: pd.DataFrame) -> pd.DataFrame:
     assign(boxes, "boxes", lambda r: 1)
     assign(ac, "ac", lambda r: r["ac_points"])
     p = pd.DataFrame(hubs + boxes + ac)
+    # AFIR (VO 2023/1804, Q&A Q2.13-2.16): oeffentliche Garagen zaehlen auch mit Schranke und Parkgebuehr,
+    # Wohnhausgaragen nur, wenn die Zufahrt fuer alle offen ist (Kennzeichen/App) -> eigenes Gate
+    p["afir_status"] = np.where(p.kind == "wohnbau", "bedingt (Garage öffnen)", "sicher")
+    # Brandschutz MA 37 Leitfaden Ladeplaetze 2.3: ueber 22 kW in Garagen nur mit Sprinkler/BMA mit Alarm an Feuerwehr
+    p["brandschutz"] = np.where(p.dc_points > 0,
+                                "Gate 0: Sprinkler/BMA prüfen, sonst offenes Oberdeck", "AC 11 kW: Standard")
     return p.sort_values(["wave", "score"], ascending=[True, False]).reset_index(drop=True)
 
 
@@ -269,7 +275,7 @@ def dc_margin_hours(a: dict, hp: pd.DataFrame | None = None) -> pd.Series:
     h = hp[hp.t.dt.hour.between(8, 19)]
     spot = h["spot"] * a["spot_markup"]
     price = a["anchor_share"] * (spot + a["anchor_markup"]) + (1 - a["anchor_share"]) * dc_price(spot, a)
-    return price - spot - a["grid_levies"] - power_charge(a) - a["partner_share_dc"]
+    return price - spot - a["grid_levies"] - power_charge(a) - a["partner_share_dc"] + a.get("thg_credit_eur_kwh", 0)
 
 
 def energy_cost(a: dict, prof: pd.DataFrame | None = None) -> dict:
@@ -299,10 +305,10 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
     e = energy_cost(a)
     mh = dc_margin_hours(a)
     m_dc = mh.mean()
-    e["dc_price_avg"] = mh.mean() + e["cost_dc"] + power_charge(a) + a["partner_share_dc"]
+    e["dc_price_avg"] = mh.mean() + e["cost_dc"] + power_charge(a) + a["partner_share_dc"] - a.get("thg_credit_eur_kwh", 0)
     e["power_charge"] = power_charge(a)
     e["dc_loss_hours_share"] = float((mh < 0).mean())
-    m_ac = a["price_ac_net"] - e["cost_ac"] - a["partner_share"]
+    m_ac = a["price_ac_net"] - e["cost_ac"] - a["partner_share"] + a.get("thg_credit_eur_kwh", 0)
     m_ex = a["price_ac_net"] - e["cost_ac"]  # Bestand: kein Partneranteil
     full = (n_dc * a["dc_kwh_per_point_day"] * m_dc + n_ac * a["ac_kwh_per_point_day"] * m_ac
             + 60 * (a["existing_kwh_per_point_day"] - 17.3) * m_ex) * 365  # nur Mehrertrag Bestand
@@ -341,11 +347,13 @@ if __name__ == "__main__":
     (ROOT / "output").mkdir(exist_ok=True)
     sites.to_csv(ROOT / "output/sites_ranked.csv", index=False)
     cols = ["wave", "site_type", "partner", "name", "district_no", "district_name", "dc_points", "ac_points",
-            "power_kw", "score", "public_points_500m", "lat", "lon"]
+            "power_kw", "afir_status", "brandschutz", "score", "public_points_500m", "lat", "lon"]
     p[cols].to_csv(ROOT / "output/plan_500.csv", index=False)
     print(f"Kandidaten: {len(sites)} ({sites.kind.value_counts().to_dict()})")
     print(f"Neue Punkte: DC {p.dc_points.sum()}, AC {p.ac_points.sum()}, + 60 Bestand = {p.dc_points.sum() + p.ac_points.sum() + 60}")
     print(p.groupby("wave")[["dc_points", "ac_points"]].sum())
+    pts = p.dc_points + p.ac_points
+    print(f"AFIR: sicher {pts[p.afir_status == 'sicher'].sum()} neue + 60 Bestand, bedingt {pts[p.afir_status != 'sicher'].sum()}")
     print(p.groupby("partner")[["dc_points", "ac_points"]].sum().sort_values("ac_points", ascending=False).head(8))
     print(f"\nStrom: Spot DC {bc['spot_dc']:.3f}, Spot AC {bc['spot_ac']:.3f} EUR/kWh; Kosten inkl. Netz DC {bc['cost_dc']:.3f}, AC {bc['cost_ac']:.3f}")
     print(f"Marge DC {bc['margin_dc']:.3f}, AC {bc['margin_ac']:.3f} EUR/kWh; DC-Preis im Schnitt {bc['dc_price_avg']:.3f} netto; "

@@ -12,11 +12,11 @@ price_ac_net,0.366,EUR/kWh,[Annahme] Mix Kombi/ad hoc netto (R05)
 grid_levies,0.08,EUR/kWh,Netznutzung + Netzverlust Wiener Netze 2026 ca. 7.7 ct + Gebrauchsabgabe; Elektrizitaetsabgabe ab 2027 wieder 1.5 ct [Annahme NE6 aehnlich]
 partner_share,0.03,EUR/kWh,[Annahme] Anteil Garageneigentuemer/Bautraeger je AC-kWh
 partner_share_dc,0.01,EUR/kWh,[Annahme] Anteil Flaechenpartner je DC-kWh (dazu Pacht in opex)
-power_price_kw_year,83,EUR/kW/a,Leistungspreis Wiener Netze 2026 NE7 82.92 (NE6 [Annahme] aehnlich)
+power_price_kw_year,83,EUR/kW/a,"Leistungspreis Wiener Netze 2026 NE7 82.92 (konservativ; NE6 59.52, Entwurf 2027 NE6 57.12)"
 hub_peak_kw,300,kW,[Annahme] Lastmanagement begrenzt die abgerechnete Spitze je Hub (4 x 150 kW)
-flex_grid_discount,0,share,Rabatt flexibler Netzzugang Wiener Netze ab 2027 (Blog: ca. 75 % unbelegt; Basis 0)
+flex_grid_discount,0,share,Rabatt Leistungspreis flexible Zone (E-Control Begutachtungsentwurf SNE-T-V 2027 § 10: Wien NE6 119 statt 476 ct/kW/Monat; Basis 0)
 anchor_share,0.6,share,[Annahme] Anteil der DC-kWh aus Ankervertraegen (Taxifunk/Bolt/Carsharing)
-anchor_markup,0.22,EUR/kWh,[Annahme] Flottenpreis = Spot + 0.22 netto (unter Wien Energie)
+anchor_markup,0.23,EUR/kWh,[Annahme] Flottenpreis = Spot + 0.23 netto (knapp unter WE-Taxitarif EXPERT 0.43-0.47 brutto + 34.90 EUR/Monat)
 spot_markup,1.0,factor,Szenario-Faktor auf Day-Ahead-Preis (1.0 = letzte 12 Monate)
 smart_charging,1,0/1,AC laedt in den 6 billigsten Nachtstunden statt sofort
 subscription_income,71000,EUR/a,[Annahme] 1000 Kombikunden x 4.08 EUR + 120 Flottenfahrzeuge x 15 EUR (monatlich)
@@ -27,12 +27,13 @@ growth_from_y4,0.10,1/a,[Annahme] E-Pkw Wien 46.000 -> 120-160.000 bis 2030 (R12
 dc_dynamic,1,0/1,DC-Preis dynamisch = Day-Ahead-Preis der Stunde + Aufschlag (1) oder fester Preis price_dc_net (0)
 dc_markup,0.35,EUR/kWh,[Annahme] Aufschlag netto auf den Day-Ahead-Preis
 dc_floor_net,0.30,EUR/kWh,[Annahme] Mindestpreis netto (Kunde zahlt nie weniger)
-dc_cap_net,0.50,EUR/kWh,[Annahme] Preisdeckel ad hoc netto = 0.60 brutto (WE Direct Payment 0.56; HPC-Median AT 0.75)
-subsidy_dc_share,0,share,Foerderquote auf DC-Punkte und Netzanschluss (Basis 0: Bundesprogramme 2026 geschlossen; eCharge angekuendigt bis 60 %)
+dc_cap_net,0.466,EUR/kWh,Preisdeckel ad hoc netto = 0.56 brutto = Wien Energie Direct Payment: ad hoc nie teurer als WE
+subsidy_dc_share,0,share,Foerderquote auf DC (Basis 0: eRide-Pauschale 03/2026 ausgeschoepft; eCharge 30-60 % nur Upside)
 subsidy_dc_point_eur,0,EUR,Pauschale je DC-Punkt (alte eMobilitaetsoffensive: 13.000 EUR bei 100-300 kW)
 subsidy_ac_point_eur,0,EUR,Pauschale je AC-Punkt (alte eMobilitaetsoffensive: 900 EUR)
 min_points_per_district,8,Punkte,Mindestabdeckung: jeder Bezirk bekommt zuerst mindestens 8 Ladepunkte (Gerechtigkeit und Flaechendeckung im Kombitarif)
 gate_anchor,1,0/1,Gate 1: Ankervertrag je Hub (setzt 200 kWh/Punkt/Tag und 200 kW Spitze durch Reservierung)
-gate_flex,1,0/1,Gate 2: flexibler Netzzugang (Leistungspreis -75 % [Annahme; nur Anbieter-Blog])
+gate_flex,1,0/1,Gate 2: flexibler Netzzugang (Leistungspreis -75 % in der flexiblen Zone; E-Control-Entwurf 2027 § 10)
 gate_partner_capex,1,0/1,Gate 3: Partner zahlt AC-Hardware (Betreibermodell wie PAYUCA/Verbund)
-gate_subsidy,1,0/1,Gate 4: Foerderzusage 30 % auf DC (eCharge fuer Wien unklar)
+gate_kvo,1,0/1,Gate 4: KVO-Abnahmevertrag (THG-Quote) fuer 3 Jahre: 5 ct/kWh netto [Annahme; ladestellenbonus.at 2026 ca. 9 ct netto]
+thg_credit_eur_kwh,0,EUR/kWh,Erloes aus KVO/THG-Quote je geladener kWh (Basis 0; Gate 4 setzt 0.05)
