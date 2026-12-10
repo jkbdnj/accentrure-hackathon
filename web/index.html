@@ -150,7 +150,8 @@ footer a{color:var(--on-field)}
 <h2>Die ganze Stadt auf 250 m</h2>
 <p class="rise" style="--d:80ms">Ein Raster aus 6.600 Zellen über Wien: Nachfrage, Lücken im Wettbewerb und Netz je Zelle, bewertet mit denselben Gewichten wie die Garagen. Darüber Supermärkte, Garagen, Bahnhöfe, der heutige Bestand und die vier Wellen. Rot heißt: hier lohnt sich Laden am meisten.</p>
 <figure class="rise" style="--d:140ms;margin:28px 0 0"><img src="assets/stadt-heatmap-250m.png" alt="Heatmap Wien in 250-Meter-Zellen mit Score-Klassen, Supermärkten, Garagen, Bahnhöfen, Helix-Bestand und den Standorten der vier Wellen" style="height:auto;aspect-ratio:2579/2043;object-fit:contain;background:#fff"></figure>
-<p class="rise" style="--d:180ms;margin-top:20px"><a class="btn" href="assets/strategie-karte.html" target="_blank" rel="noopener">Interaktive Karte öffnen</a></p>
+<p class="rise" id="ikarte" style="--d:180ms;margin-top:20px"><a class="btn" href="assets/strategie-karte.html" target="_blank" rel="noopener">Interaktive Karte öffnen</a></p>
+<script>fetch("assets/strategie-karte.html",{method:"HEAD"}).then(r=>{if(!r.ok)throw 0}).catch(()=>{document.getElementById("ikarte").hidden=true})</script>
 </section>
 
 <section class="field" id="case"><div class="frame">
