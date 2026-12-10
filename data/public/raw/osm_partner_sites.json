@@ -2,7 +2,7 @@
   "version": 0.6,
   "generator": "Overpass API 0.7.62.4 2390de5a",
   "osm3s": {
-    "timestamp_osm_base": "2026-12-10T10:09:06Z",
+    "timestamp_osm_base": "2026-12-10T10:44:36Z",
     "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
   },
   "elements": [
@@ -5975,6 +5975,20 @@
 },
 {
   "type": "node",
+  "id": 871777996,
+  "lat": 48.2171953,
+  "lon": 16.3201074,
+  "tags": {
+    "brand": "Mömax",
+    "brand:wikidata": "Q56388481",
+    "check_date": "2025-07-03",
+    "name": "Mömax",
+    "shop": "furniture",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
   "id": 872035098,
   "lat": 48.1895116,
   "lon": 16.3449287,
@@ -6489,6 +6503,32 @@
     "phone": "+43 1 7181220",
     "shop": "supermarket",
     "website": "https://www.billa.at/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 941388863,
+  "lat": 48.2471239,
+  "lon": 16.4631308,
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "4",
+    "addr:postcode": "1220",
+    "addr:street": "Gewerbeparkstraße",
+    "brand": "Möbelix",
+    "brand:wikidata": "Q877547",
+    "contact:facebook": "moebelix.at",
+    "contact:instagram": "moebelix_oesterreich",
+    "email": "infocenter.aw9@moebelix.at",
+    "internet_access": "wlan",
+    "level": "0",
+    "name": "Möbelix",
+    "opening_hours": "Mo-Fr 09:30-18:30; Sa 09:00-18:00",
+    "phone": "+43501119400",
+    "shop": "furniture",
+    "website": "https://www.moebelix.at/",
     "wheelchair": "yes"
   }
 },
@@ -9912,6 +9952,32 @@
 },
 {
   "type": "node",
+  "id": 2419043256,
+  "lat": 48.2004506,
+  "lon": 16.3338590,
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "23",
+    "addr:postcode": "1150",
+    "addr:street": "Hütteldorfer Straße",
+    "alt_name": "Möbelix Wien 15",
+    "brand": "Möbelix",
+    "brand:wikidata": "Q877547",
+    "check_date:opening_hours": "2025-11-24",
+    "contact:facebook": "moebelix.at",
+    "contact:instagram": "moebelix_oesterreich",
+    "email": "infocenter.aw9@moebelix.at",
+    "internet_access": "wlan",
+    "name": "Möbelix",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "phone": "+43 501119110",
+    "shop": "furniture",
+    "website": "https://www.moebelix.at/filiale/moebelix-wien-15/41"
+  }
+},
+{
+  "type": "node",
   "id": 2432707365,
   "lat": 48.2227722,
   "lon": 16.3415821,
@@ -10351,6 +10417,24 @@
     "operator": "Billa",
     "shop": "supermarket",
     "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 2507465149,
+  "lat": 48.2658553,
+  "lon": 16.4598068,
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:postcode": "1220",
+    "addr:street": "Wagramer Straße",
+    "brand": "Mömax",
+    "brand:wikidata": "Q56388481",
+    "brand:wikipedia": "hu:Mömax",
+    "name": "Mömax",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "shop": "furniture"
   }
 },
 {
@@ -11812,6 +11896,72 @@
 },
 {
   "type": "node",
+  "id": 3665820954,
+  "lat": 48.1860427,
+  "lon": 16.3949114,
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "9",
+    "addr:postcode": "1030",
+    "addr:street": "Kelsenstraße",
+    "brand": "Möbelix",
+    "brand:wikidata": "Q877547",
+    "check_date:opening_hours": "2025-03-22",
+    "contact:facebook": "moebelix.at",
+    "contact:instagram": "moebelix_oesterreich",
+    "email": "infocenter.aw9@moebelix.at",
+    "internet_access": "wlan",
+    "name": "Möbelix",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "operator": "Lutz Gruppe, Wels",
+    "phone": "+43501119080",
+    "shop": "furniture",
+    "website": "https://www.moebelix.at/"
+  }
+},
+{
+  "type": "node",
+  "id": 3665855679,
+  "lat": 48.1856924,
+  "lon": 16.3942505,
+  "tags": {
+    "brand": "Mömax",
+    "brand:wikidata": "Q56388481",
+    "name": "Mömax",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "operator": "Lutz Gruppe, Wels",
+    "shop": "furniture"
+  }
+},
+{
+  "type": "node",
+  "id": 3665855680,
+  "lat": 48.1858951,
+  "lon": 16.3946570,
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "9",
+    "addr:postcode": "1030",
+    "addr:street": "Kelsenstraße",
+    "brand": "XXXLutz",
+    "brand:wikidata": "Q70339467",
+    "check_date:opening_hours": "2025-03-22",
+    "contact:facebook": "xxxlutz.at",
+    "contact:instagram": "xxxlutz_at",
+    "email": "fil.08@xxxlutz.at",
+    "internet_access": "wlan",
+    "name": "XXXLutz",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "operator": "Lutz Gruppe, Wels",
+    "phone": "+43501111080",
+    "shop": "furniture",
+    "website": "https://www.xxxlutz.at/"
+  }
+},
+{
+  "type": "node",
   "id": 3703256525,
   "lat": 48.2096790,
   "lon": 16.3698550,
@@ -13238,6 +13388,32 @@
     "name": "Spar Gourmet",
     "opening_hours": "Mo-Fr 07:15-19:30; Sa 07:15-18:00",
     "shop": "supermarket"
+  }
+},
+{
+  "type": "node",
+  "id": 4899478772,
+  "lat": 48.1966422,
+  "lon": 16.3426548,
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:floor": "0",
+    "addr:housenumber": "116",
+    "addr:postcode": "1070",
+    "addr:street": "Mariahilfer Straße",
+    "brand": "Mömax",
+    "brand:wikidata": "Q56388481",
+    "check_date": "2026-05-31",
+    "check_date:opening_hours": "2026-05-15",
+    "level": "0",
+    "name": "Mömax",
+    "opening_hours": "Mo-Fr 09:30-20:00; Sa 09:30-18:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "shop": "furniture",
+    "wheelchair": "yes"
   }
 },
 {
@@ -15568,6 +15744,22 @@
 },
 {
   "type": "node",
+  "id": 9183621944,
+  "lat": 48.2421086,
+  "lon": 16.4385745,
+  "tags": {
+    "brand": "IKEA",
+    "brand:wikidata": "Q54078",
+    "check_date": "2025-12-01",
+    "check_date:opening_hours": "2025-12-01",
+    "level": "0",
+    "name": "IKEA Planungsstudio",
+    "opening_hours": "Mo-Fr 09:00-20:00; Sa 09:00-18:00",
+    "shop": "furniture"
+  }
+},
+{
+  "type": "node",
   "id": 9212524132,
   "lat": 48.2534975,
   "lon": 16.3674373,
@@ -15605,6 +15797,23 @@
     "phone": "+43 59 9150 1231",
     "shop": "supermarket",
     "website": "http://billa.at",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9230031210,
+  "lat": 48.2080240,
+  "lon": 16.2176899,
+  "tags": {
+    "brand": "IKEA",
+    "brand:wikidata": "Q54078",
+    "check_date": "2025-09-02",
+    "check_date:opening_hours": "2025-09-02",
+    "level": "1",
+    "name": "IKEA Planungsstudio",
+    "opening_hours": "Mo-Fr 09:00-20:00; Sa 09:00-18:00",
+    "shop": "furniture",
     "wheelchair": "yes"
   }
 },
@@ -17724,6 +17933,26 @@
 },
 {
   "type": "node",
+  "id": 13761644501,
+  "lat": 48.2659866,
+  "lon": 16.4019102,
+  "tags": {
+    "addr:housenumber": "57a",
+    "addr:postcode": "1210",
+    "addr:street": "Brünner Straße",
+    "contact:facebook": "moebelix.at",
+    "contact:instagram": "moebelix_oesterreich",
+    "email": "infocenter.aw9@moebelix.at",
+    "internet_access": "wlan",
+    "name": "MÖBELIX",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "phone": "+43501119090",
+    "shop": "furniture",
+    "website": "https://www.moebelix.at/"
+  }
+},
+{
+  "type": "node",
   "id": 13785374297,
   "lat": 48.1563877,
   "lon": 16.2621593,
@@ -18012,6 +18241,269 @@
 },
 {
   "type": "way",
+  "id": 13710823,
+  "center": {
+    "lat": 48.2234074,
+    "lon": 16.3196432
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "7-9",
+    "addr:postcode": "1170",
+    "addr:street": "Schadinagasse",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "building": "retail",
+    "building:levels": "2",
+    "check_date": "2025-07-30",
+    "email": "markta066@obi.at",
+    "name": "OBI",
+    "old_name": "bauMax",
+    "opening_hours": "Mo-Fr 07:00-19:20; Sa 07:40-18:00",
+    "phone": "+43 148 90179",
+    "shop": "doityourself",
+    "website": "https://www.obi.at/baumarkt/wien-17-bez/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 22981619,
+  "center": {
+    "lat": 48.2660842,
+    "lon": 16.4008846
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "57a",
+    "addr:postcode": "1210",
+    "addr:street": "Brünner Straße",
+    "brand": "XXXLutz",
+    "brand:wikidata": "Q70339467",
+    "brand:wikipedia": "de:XXXLutz",
+    "building": "retail",
+    "building:levels": "4",
+    "contact:facebook": "xxxlutz.at",
+    "contact:instagram": "xxxlutz_at",
+    "email": "fil.09@xxxlutz.at",
+    "internet_access": "wlan",
+    "name": "XXXLutz",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "operator": "Lutz Gruppe, Wels",
+    "phone": "+43 50 111 1090",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "shop": "furniture",
+    "website": "https://www.xxxlutz.at/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 23037390,
+  "center": {
+    "lat": 48.3007555,
+    "lon": 16.3729839
+  },
+  "tags": {
+    "addr:city": "Langenzersdorf",
+    "addr:country": "AT",
+    "addr:housenumber": "160",
+    "addr:postcode": "2103",
+    "addr:street": "Wiener Straße",
+    "brand": "Möbelix",
+    "brand:wikidata": "Q877547",
+    "brand:wikipedia": "hu:Möbelix",
+    "building": "retail",
+    "building:levels": "3",
+    "name": "Möbelix",
+    "opening_hours": "Mo-Sa 09:00-18:00",
+    "roof:levels": "0",
+    "shop": "furniture"
+  }
+},
+{
+  "type": "way",
+  "id": 23046551,
+  "center": {
+    "lat": 48.2542675,
+    "lon": 16.4714537
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "1a",
+    "addr:postcode": "1220",
+    "addr:street": "Sverigestraße",
+    "branch": "Wien Nord",
+    "brand": "IKEA",
+    "brand:wikidata": "Q54078",
+    "building": "retail",
+    "building:levels": "2",
+    "check_date:opening_hours": "2025-08-01",
+    "name": "IKEA",
+    "opening_hours": "Mo-Fr 09:00-20:00; Sa 09:00-18:00",
+    "operator": "IKEA",
+    "phone": "+43 800 081100",
+    "shop": "furniture",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.ikea.com/at/de/stores/wien-nord/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 23046580,
+  "center": {
+    "lat": 48.2376643,
+    "lon": 16.4592471
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "54",
+    "addr:postcode": "1220",
+    "addr:street": "Hirschstettner Straße",
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "building": "yes",
+    "check_date": "2023-08-09",
+    "name": "Bauhaus",
+    "operator": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "phone": "+43 1 2855486",
+    "rent:lpg_bottles": "yes",
+    "rent:lpg_bottles:brand": "Flaga",
+    "shop": "doityourself",
+    "source": "survey",
+    "website": "https://www.bauhaus.at/",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
+  "id": 23046585,
+  "center": {
+    "lat": 48.2302659,
+    "lon": 16.4554761
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housename": "Hornbach",
+    "addr:housenumber": "37",
+    "addr:postcode": "1220",
+    "addr:street": "Stadlauer Straße",
+    "brand": "HORNBACH",
+    "brand:wikidata": "Q685926",
+    "brand:wikipedia": "en:Hornbach (retailer)",
+    "building": "retail",
+    "building:levels": "1",
+    "bulk_purchase:fasteners": "yes",
+    "check_date": "2025-11-04",
+    "layer": "1",
+    "name": "Hornbach",
+    "note": "bulk_purchase:fasteners - es gibt ein Schraubenbuffet",
+    "opening_hours": "Mo-Fr 07:10-19:24; Sa 07:10-18:00",
+    "phone": "+43 1 2859494 0",
+    "roof:shape": "flat",
+    "shop": "doityourself",
+    "website": "https://www.hornbach.at/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 23087416,
+  "center": {
+    "lat": 48.1185500,
+    "lon": 16.3200043
+  },
+  "tags": {
+    "addr:city": "Vösendorf",
+    "addr:country": "AT",
+    "addr:housenumber": "7",
+    "addr:postcode": "2334",
+    "addr:street": "Europaring",
+    "brand": "Mömax",
+    "brand:wikidata": "Q56388481",
+    "brand:wikipedia": "hu:Mömax (nemzetközi cég)",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date": "2023-02-11",
+    "name": "Mömax",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:30-18:00",
+    "payment:cash": "yes",
+    "payment:mastercard": "yes",
+    "payment:visa": "yes",
+    "phone": "+43 50111 865 0",
+    "roof:shape": "flat",
+    "shop": "furniture",
+    "website": "https://www.moemax.at/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 23212760,
+  "center": {
+    "lat": 48.3018971,
+    "lon": 16.3707311
+  },
+  "tags": {
+    "addr:city": "Langenzersdorf",
+    "addr:country": "AT",
+    "addr:housenumber": "4",
+    "addr:postcode": "2103",
+    "addr:street": "Weißes Kreuz Straße",
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "building": "retail",
+    "check_date:opening_hours": "2026-08-03",
+    "name": "Bauhaus",
+    "opening_hours": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "shop": "doityourself"
+  }
+},
+{
+  "type": "way",
+  "id": 23328796,
+  "center": {
+    "lat": 48.1501507,
+    "lon": 16.3612244
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "294",
+    "addr:postcode": "1230",
+    "addr:street": "Oberlaaer Straße",
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "brand:wikipedia": "en:Bauhaus (company)",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date": "2026-08-18",
+    "check_date:opening_hours": "2026-08-18",
+    "name": "Bauhaus",
+    "opening_hours": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "operator": "Bauhaus",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+43 1 6163211",
+    "rent:lpg_bottles": "yes",
+    "rent:lpg_bottles:brand": "Flaga",
+    "roof:levels": "0",
+    "roof:shape": "many",
+    "shop": "doityourself",
+    "wheelchair": "limited"
+  }
+},
+{
+  "type": "way",
   "id": 23642830,
   "center": {
     "lat": 48.2714667,
@@ -18186,6 +18678,37 @@
 },
 {
   "type": "way",
+  "id": 26410666,
+  "center": {
+    "lat": 48.1923579,
+    "lon": 16.2828615
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "184",
+    "addr:postcode": "1140",
+    "addr:street": "Hadikgasse",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "building": "commercial",
+    "building:levels": "2",
+    "bulk_purchase:fasteners": "yes",
+    "check_date:opening_hours": "2025-08-26",
+    "name": "OBI",
+    "note": "bulk_purchase:fasteners - es gibt ein Schraubenbuffet",
+    "opening_hours": "Mo-Fr 07:30-19:00; Sa 07:30-18:00",
+    "roof:levels": "0",
+    "self_checkout": "yes",
+    "shop": "doityourself",
+    "website": "https://www.obi.at/baumarkt/wien-hadikgasse/",
+    "wheelchair": "yes",
+    "wikidata": "Q118968053"
+  }
+},
+{
+  "type": "way",
   "id": 26410677,
   "center": {
     "lat": 48.1924513,
@@ -18198,6 +18721,42 @@
     "building:levels": "2",
     "fee": "no",
     "parking": "multi-storey"
+  }
+},
+{
+  "type": "way",
+  "id": 26581562,
+  "center": {
+    "lat": 48.2187605,
+    "lon": 16.3086222
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "26-30",
+    "addr:postcode": "1160",
+    "addr:street": "Sandleitengasse",
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "brand:wikipedia": "en:Bauhaus (company)",
+    "building": "retail",
+    "bulk_purchase:fasteners": "yes",
+    "changing_table": "yes",
+    "changing_table:location": "dedicated_room",
+    "check_date": "2026-09-15",
+    "check_date:opening_hours": "2026-02-19",
+    "contact:email": "nl765@bauhaus.at",
+    "contact:website": "https://www.bauhaus.at",
+    "name": "Bauhaus",
+    "note": "bulk_purchase:fasteners - es gibt ein Schraubenbuffet",
+    "opening_hours": "Mo-Fr 07:15-19:30; Sa 07:30-18:00",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "phone": "+43 1 4810200",
+    "shop": "doityourself",
+    "toilets": "yes",
+    "wheelchair": "yes"
   }
 },
 {
@@ -18447,6 +19006,34 @@
 },
 {
   "type": "way",
+  "id": 28120615,
+  "center": {
+    "lat": 48.1669559,
+    "lon": 16.3684788
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "96",
+    "addr:postcode": "1100",
+    "addr:street": "Laxenburger Straße",
+    "brand": "Möbelix",
+    "brand:wikidata": "Q877547",
+    "building": "yes",
+    "contact:facebook": "moebelix.at",
+    "contact:instagram": "moebelix_oesterreich",
+    "email": "infocenter.aw9@moebelix.at",
+    "internet_access": "wlan",
+    "name": "Möbelix",
+    "opening_hours": "Mo-Fr 09:30 - 18:30; Sa 09:00 - 18:00",
+    "phone": "+43501119350",
+    "shop": "furniture",
+    "website": "https://www.moebelix.at/",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "way",
   "id": 28353495,
   "center": {
     "lat": 48.2787493,
@@ -18495,6 +19082,68 @@
     "roof:levels": "0",
     "roof:shape": "flat",
     "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 28537134,
+  "center": {
+    "lat": 48.2543907,
+    "lon": 16.4477336
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "196",
+    "addr:postcode": "1220",
+    "addr:street": "Wagramer Straße",
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "brand:wikipedia": "en:Bauhaus (company)",
+    "building": "yes",
+    "check_date": "2025-04-01",
+    "check_date:opening_hours": "2025-04-01",
+    "name": "Bauhaus",
+    "opening_hours": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "operator": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "phone": "+43 1 2598179",
+    "rent:lpg_bottles": "yes",
+    "rent:lpg_bottles:brand": "Flaga",
+    "shop": "doityourself",
+    "source": "survey",
+    "website": "https://www.bauhaus.at/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 28739508,
+  "center": {
+    "lat": 48.2005001,
+    "lon": 16.2543961
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "12",
+    "addr:postcode": "1140",
+    "addr:street": "Bergmillergasse",
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "brand:wikipedia": "en:Bauhaus (company)",
+    "building": "yes",
+    "building:levels": "1",
+    "check_date:opening_hours": "2023-08-09",
+    "height": "5",
+    "name": "Bauhaus",
+    "opening_hours": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "phone": "+43 1 9147666",
+    "rent:lpg_bottles": "yes",
+    "rent:lpg_bottles:brand": "Flaga",
+    "roof:levels": "1",
+    "roof:shape": "gabled",
+    "shop": "doityourself",
     "wheelchair": "yes"
   }
 },
@@ -18885,6 +19534,34 @@
 },
 {
   "type": "way",
+  "id": 31251867,
+  "center": {
+    "lat": 48.1388543,
+    "lon": 16.4894503
+  },
+  "tags": {
+    "addr:city": "Schwechat",
+    "addr:country": "AT",
+    "addr:housenumber": "2",
+    "addr:postcode": "2320",
+    "addr:street": "Aymergasse",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "building": "yes",
+    "contact:phone": "+43 1 707 2442",
+    "email": "markta058@obi.at",
+    "name": "OBI",
+    "old_name": "Baumax",
+    "opening_hours": "Mo-Fr 07:00-19:20; Sa 07:40-18:00",
+    "shop": "doityourself",
+    "start_date": "07.12.2015",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
   "id": 31255690,
   "center": {
     "lat": 48.1701536,
@@ -18901,6 +19578,43 @@
     "opening_hours": "Mo-Sa 07:00-19:00",
     "shop": "supermarket",
     "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 31612947,
+  "center": {
+    "lat": 48.2709278,
+    "lon": 16.4075735
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "74",
+    "addr:postcode": "1210",
+    "addr:street": "Brünner Straße",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "building": "yes",
+    "building:levels": "2",
+    "check_date": "2026-08-06",
+    "check_date:opening_hours": "2026-08-06",
+    "email": "markta068@obi.at",
+    "name": "OBI",
+    "old_name": "MEGA BauMaxx",
+    "opening_hours": "Mo-Fr 07:00-19:20; Sa 07:40-18:00",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:qr_code": "no",
+    "phone": "+43 1 2901870",
+    "roof:shape": "flat",
+    "shop": "doityourself",
+    "start_date": "07.12.2015",
+    "website": "https://www.obi.at/markt/wien-21-bezirk",
+    "wheelchair": "yes",
+    "wheelchair:description:de": "keine Stufe, Lift, Behindertenklo",
+    "wikidata": "Q115921762"
   }
 },
 {
@@ -18946,6 +19660,33 @@
 },
 {
   "type": "way",
+  "id": 31990244,
+  "center": {
+    "lat": 48.1775023,
+    "lon": 16.3938834
+  },
+  "tags": {
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "brand:wikipedia": "en:Bauhaus (company)",
+    "building": "yes",
+    "building:levels": "1",
+    "check_date": "2025-08-13",
+    "contact:email": "nl785@bauhaus.at",
+    "contact:phone": "+43 1 7992585",
+    "contact:website": "https://www.bauhaus.at/fachcentren/fachcentrensuche/BAUHAUS%20Wien%20Arsenalstra%C3%9Fe/fc/785",
+    "name": "Bauhaus",
+    "opening_hours": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "rent:lpg_bottles": "yes",
+    "rent:lpg_bottles:brand": "Flaga",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "shop": "doityourself",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
   "id": 32263152,
   "center": {
     "lat": 48.1985359,
@@ -18972,6 +19713,33 @@
     "building": "garage",
     "parking": "multi-storey",
     "source": "wien.gv.at"
+  }
+},
+{
+  "type": "way",
+  "id": 32936722,
+  "center": {
+    "lat": 48.1701872,
+    "lon": 16.3240454
+  },
+  "tags": {
+    "addr:housenumber": "43-49",
+    "addr:street": "Breitenfurter Straße",
+    "brand": "Möbelix",
+    "brand:wikidata": "Q877547",
+    "building": "yes",
+    "building:levels": "6",
+    "contact:facebook": "moebelix.at",
+    "contact:instagram": "moebelix_oesterreich",
+    "email": "infocenter.aw9@moebelix.at",
+    "internet_access": "wlan",
+    "name": "Möbelix",
+    "opening_hours": "Mo-Fr 09:30-18:30; Sa 09:00-18:00",
+    "phone": "+43501119510",
+    "roof:shape": "flat",
+    "shop": "furniture",
+    "website": "https://www.moebelix.at/",
+    "wheelchair": "yes"
   }
 },
 {
@@ -19061,6 +19829,65 @@
 },
 {
   "type": "way",
+  "id": 35408194,
+  "center": {
+    "lat": 48.2659890,
+    "lon": 16.4596693
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "248",
+    "addr:postcode": "1220",
+    "addr:street": "Wagramer Straße",
+    "brand": "XXXLutz",
+    "brand:wikidata": "Q70339467",
+    "brand:wikipedia": "de:XXXLutz",
+    "building": "yes",
+    "check_date:opening_hours": "2025-04-01",
+    "contact:facebook": "xxxlutz.at",
+    "contact:instagram": "xxxlutz_at",
+    "email": "fil.wd@xxxlutz.at",
+    "internet_access": "wlan",
+    "name": "XXXLutz",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "operator": "Lutz Gruppe, Wels",
+    "phone": "+43 50 111 1480",
+    "shop": "furniture",
+    "website": "https://www.xxxlutz.at/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 37976788,
+  "center": {
+    "lat": 48.2933833,
+    "lon": 16.3376898
+  },
+  "tags": {
+    "addr:city": "Klosterneuburg",
+    "addr:country": "AT",
+    "addr:housenumber": "42",
+    "addr:postcode": "3400",
+    "addr:street": "Aufeldgasse",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "email": "markta051@obi.at",
+    "name": "OBI",
+    "old_name": "Baumax",
+    "opening_hours": "Mo-Fr 07:00-19:20; Sa 07:40-18:00",
+    "operator": "OBI Markt Klosterneuburg",
+    "phone": "+43 2243 33480",
+    "shop": "doityourself",
+    "start_date": "07.12.2015",
+    "website": "https://www.obi.at/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
   "id": 38838973,
   "center": {
     "lat": 48.2141890,
@@ -19107,6 +19934,124 @@
     "opening_hours": "Mo-Fr 07:30-19:50; Sa 07:40-18:00",
     "roof:shape": "flat",
     "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 38921810,
+  "center": {
+    "lat": 48.2527166,
+    "lon": 16.4706184
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "1a",
+    "addr:postcode": "1220",
+    "addr:street": "Sverigestraße",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date:opening_hours": "2026-07-25",
+    "name": "OBI",
+    "opening_hours": "Mo-Fr 07:00-19:20; Sa 07:40-18:00",
+    "phone": "+43 1 415380",
+    "roof:levels": "0",
+    "shop": "doityourself",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 38922827,
+  "center": {
+    "lat": 48.2175420,
+    "lon": 16.4955553
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "39",
+    "addr:postcode": "1220",
+    "addr:street": "Groß-Enzersdorfer Straße",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "de:Obi (Baumarkt)",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date:opening_hours": "2025-07-22",
+    "email": "markta069@obi.at",
+    "name": "OBI",
+    "old_name": "Baumax",
+    "opening_hours": "Mo-Fr 07:00-19:20; Sa 07:40-18:00",
+    "phone": "+43128 07181",
+    "roof:levels": "0",
+    "shop": "doityourself",
+    "start_date": "07.12.2015",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 38939976,
+  "center": {
+    "lat": 48.1184244,
+    "lon": 16.3153639
+  },
+  "tags": {
+    "addr:city": "Vösendorf",
+    "addr:country": "AT",
+    "addr:housenumber": "14",
+    "addr:postcode": "2334",
+    "addr:street": "Triester Straße",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "de:Obi (Baumarkt)",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date:opening_hours": "2024-03-16",
+    "contact:email": "markta040@obi.at",
+    "contact:phone": "+43 1 6991880",
+    "contact:website": "https://www.obi.at/baumarkt/voesendorf/",
+    "name": "OBI",
+    "opening_hours": "Mo-Fr 07:30-19:00; Sa 08:00-18:00",
+    "shop": "doityourself"
+  }
+},
+{
+  "type": "way",
+  "id": 39464667,
+  "center": {
+    "lat": 48.2003168,
+    "lon": 16.3336304
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "23",
+    "addr:postcode": "1150",
+    "addr:street": "Hütteldorfer Straße",
+    "branch": "Wien 15",
+    "brand": "XXXLutz",
+    "brand:wikidata": "Q70339467",
+    "building": "retail",
+    "building:levels": "4",
+    "check_date:opening_hours": "2025-11-24",
+    "contact:facebook": "xxxlutz.at",
+    "contact:instagram": "xxxlutz_at",
+    "email": "fil.11@xxxlutz.at",
+    "internet_access": "wlan",
+    "name": "XXXLutz",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "operator": "Lutz Gruppe, Wels",
+    "phone": "+43 501111110",
+    "roof:levels": "0",
+    "shop": "furniture",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.xxxlutz.at/filiale/xxxlutz-wien-15/11",
     "wheelchair": "yes"
   }
 },
@@ -19267,6 +20212,54 @@
     "self_checkout": "yes",
     "shop": "supermarket",
     "website": "https://www.billa.at",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 52495764,
+  "center": {
+    "lat": 48.1956758,
+    "lon": 16.3377128
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "1",
+    "addr:postcode": "1150",
+    "addr:street": "Europaplatz",
+    "branch": "Wien Westbahnhof",
+    "brand": "IKEA",
+    "brand:wikidata": "Q54078",
+    "brand:wikipedia": "en:IKEA",
+    "building": "retail",
+    "building:levels": "7",
+    "changing_table": "yes",
+    "check_date": "2026-08-27",
+    "contact:facebook": "IKEA.Austria",
+    "contact:pinterest": "ikeaaustria",
+    "contact:tiktok": "ikea_austria",
+    "contact:youtube": "IKEAaustria",
+    "email": "customer.support.at@ikea.com",
+    "height": "28.75",
+    "kids_area": "no",
+    "level": "1-4",
+    "locker": "yes",
+    "name": "IKEA",
+    "opening_date": "2021-08-26",
+    "opening_hours": "Mo-Fr 09:30-20:00; Sa 09:30-18:00",
+    "payment:cards": "yes",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:qr_code": "no",
+    "roof:shape": "flat",
+    "shop": "furniture",
+    "source": "https://www.pressetext.com/news/willkommen-im-hus-ikea-wien-westbahnhof-ist-ab-heute-geoeffnet.html",
+    "source:height": "estimated and calculated with survey/libreoffice-calc, also used streetlvl-photos for 3d-tags",
+    "toilets": "yes",
+    "toilets:fee": "no",
+    "toilets:wheelchair": "yes",
+    "website": "https://www.ikea.com/at/de/stores/wien-westbahnhof/",
     "wheelchair": "yes"
   }
 },
@@ -20295,6 +21288,41 @@
 },
 {
   "type": "way",
+  "id": 147188618,
+  "center": {
+    "lat": 48.1859162,
+    "lon": 16.4102370
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "1",
+    "addr:postcode": "1030",
+    "addr:street": "Leopold-Böhm-Straße",
+    "atm": "yes",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "building": "retail",
+    "building:colour": "#F5682E",
+    "building:levels": "3",
+    "bulk_purchase:fasteners": "yes",
+    "check_date:opening_hours": "2025-09-15",
+    "contact:email": "markta049@obi.at",
+    "contact:phone": "+43 1 9073515",
+    "contact:website": "https://www.obi.at/markt/wien-st-marx",
+    "name": "OBI",
+    "note": "bulk_purchase:fasteners - es gibt ein Schraubenbuffet",
+    "opening_hours": "Mo-Fr 07:00-19:20; Sa 07:40-18:00",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "shop": "doityourself",
+    "toilets:wheelchair": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
   "id": 148393030,
   "center": {
     "lat": 48.1462219,
@@ -20507,6 +21535,30 @@
     "roof:levels": "0",
     "roof:shape": "flat",
     "shop": "supermarket",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 156836182,
+  "center": {
+    "lat": 48.2395836,
+    "lon": 16.3722631
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "82",
+    "addr:postcode": "1200",
+    "addr:street": "Jägerstraße",
+    "brand": "Bauhaus",
+    "brand:wikidata": "Q672043",
+    "brand:wikipedia": "en:Bauhaus (company)",
+    "check_date:opening_hours": "2023-08-09",
+    "name": "Bauhaus",
+    "opening_hours": "Mo-Fr 07:30-19:30; Sa 07:30-18:00",
+    "phone": "+43 1 3333900",
+    "shop": "doityourself",
     "wheelchair": "yes"
   }
 },
@@ -21825,6 +22877,37 @@
 },
 {
   "type": "way",
+  "id": 345601633,
+  "center": {
+    "lat": 48.1786765,
+    "lon": 16.3565971
+  },
+  "tags": {
+    "addr:city": "Wien",
+    "addr:country": "AT",
+    "addr:housenumber": "10",
+    "addr:postcode": "1100",
+    "addr:street": "Triester Straße",
+    "air_conditioning": "yes",
+    "brand": "OBI",
+    "brand:wikidata": "Q300518",
+    "brand:wikipedia": "en:Obi (store)",
+    "building": "retail",
+    "building:levels": "2",
+    "check_date": "2025-06-15",
+    "check_date:opening_hours": "2025-06-15",
+    "contact:email": "markta034@obi.at",
+    "contact:phone": "+43 50 85 234 0",
+    "contact:website": "https://www.obi.at/baumarkt/wien-triesterstrasse/",
+    "name": "OBI",
+    "opening_hours": "Mo-Fr 07:00-19:00; Sa 07:00-18:00; Su,PH off",
+    "roof:shape": "flat",
+    "shop": "doityourself",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
   "id": 352137104,
   "center": {
     "lat": 48.1547006,
@@ -22902,6 +23985,30 @@
     "name": "Billa Demir",
     "opening_hours": "Mo-Fr 07:40-20:00; Sa 07:40-18:00",
     "shop": "supermarket"
+  }
+},
+{
+  "type": "way",
+  "id": 977652056,
+  "center": {
+    "lat": 48.2670735,
+    "lon": 16.4004107
+  },
+  "tags": {
+    "addr:housenumber": "57a",
+    "addr:street": "Brünner Straße",
+    "brand": "Mömax",
+    "brand:wikidata": "Q56388481",
+    "brand:wikipedia": "hu:Mömax (nemzetközi cég)",
+    "building": "retail",
+    "building:levels": "4",
+    "check_date": "2026-02-26",
+    "check_date:opening_hours": "2024-08-05",
+    "name": "Mömax",
+    "opening_hours": "Mo-Fr 09:30-19:00; Sa 09:00-18:00",
+    "roof:levels": "0",
+    "roof:shape": "flat",
+    "shop": "furniture"
   }
 },
 {

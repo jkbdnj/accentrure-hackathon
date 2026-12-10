@@ -16,6 +16,8 @@ Q = """[out:json][timeout:120];
 (
   nwr["shop"="supermarket"]["brand"~"spar|billa|penny",i](48.117,16.18,48.323,16.578);
   nwr["shop"="supermarket"]["name"~"spar|billa|penny",i](48.117,16.18,48.323,16.578);
+  nwr["shop"~"furniture|doityourself|hardware"]["brand"~"ikea|xxxlutz|lutz|m.belix|m.max|kika|leiner|obi|bauhaus|hornbach|hagebau",i](48.117,16.18,48.323,16.578);
+  nwr["shop"~"furniture|doityourself|hardware"]["name"~"ikea|xxxlutz|m.belix|m.max|obi|bauhaus|hornbach",i](48.117,16.18,48.323,16.578);
   nwr["amenity"="parking"]["parking"~"multi-storey|underground"](48.117,16.18,48.323,16.578);
 );
 out center tags;"""

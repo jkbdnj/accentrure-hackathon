@@ -49,7 +49,11 @@ st.sidebar.header("Business Case (Annahmen)")
 a = dict(A)
 a["dc_kwh_per_point_day"] = st.sidebar.slider("kWh je DC-Punkt und Tag", 100, 300, int(A["dc_kwh_per_point_day"]), 10)
 a["ac_kwh_per_point_day"] = st.sidebar.slider("kWh je AC-Punkt und Tag", 5, 30, int(A["ac_kwh_per_point_day"]), 1)
-a["price_dc_net"] = st.sidebar.slider("DC-Preis netto €/kWh", 0.30, 0.60, float(A["price_dc_net"]), 0.01)
+a["dc_dynamic"] = float(st.sidebar.toggle("DC-Preis dynamisch (Börse + Aufschlag)", value=bool(A["dc_dynamic"])))
+if a["dc_dynamic"]:
+    a["dc_markup"] = st.sidebar.slider("DC-Aufschlag netto €/kWh", 0.20, 0.50, float(A["dc_markup"]), 0.01)
+else:
+    a["price_dc_net"] = st.sidebar.slider("DC-Festpreis netto €/kWh", 0.30, 0.60, float(A["price_dc_net"]), 0.01)
 a["spot_markup"] = st.sidebar.slider("Strompreis-Szenario (× letzte 12 Monate)", 0.5, 2.0, 1.0, 0.1)
 a["grid_levies"] = st.sidebar.slider("Netzentgelt + Abgaben €/kWh", 0.0, 0.15, float(A["grid_levies"]), 0.01)
 a["smart_charging"] = float(st.sidebar.toggle("AC Smart Charging (billigste Nachtstunden)", value=True))
@@ -60,7 +64,7 @@ bc = model.business_case(plan, a)
 
 # ---------- Kopf ----------
 st.title("Helix Charging – die ersten 500 Ladepunkte in Wien")
-st.caption("Laden im Wohnviertel, abgerechnet auf der Stromrechnung. Partnerflächen bei Spar, Billa, Penny und Garagen [Kooperationen angenommen].")
+st.caption("Laden im Wohnviertel, abgerechnet auf der Stromrechnung. Partnerflächen bei Spar, Billa, Penny, Möbel- und Baumärkten und Garagen [Kooperationen angenommen].")
 k = st.columns(5)
 k[0].metric("Ladepunkte", f"{int(plan.dc_points.sum() + plan.ac_points.sum() + 60)}", "inkl. 60 Bestand")
 k[1].metric("Standorte neu", len(plan))
@@ -113,10 +117,19 @@ with tab_bc:
 | Strom Spot DC (8–20 Uhr) | {bc['spot_dc']:.3f} |
 | Strom Spot AC (Nacht{', smart' if a['smart_charging'] else ''}) | {bc['spot_ac']:.3f} |
 | + Netzentgelt/Abgaben | {a['grid_levies']:.3f} |
+| DC-Kundenpreis im Schnitt netto ({'dynamisch' if a['dc_dynamic'] else 'fest'}) | {bc['dc_price_avg']:.3f} |
 | Marge DC nach Partner und Leistungspreis | **{bc['margin_dc']:.3f}** |
+| DC-Stunden mit Verlust (12 Monate) | {bc['dc_loss_hours_share']:.1%} |
 | Marge AC nach Partner | **{bc['margin_ac']:.3f}** |
 
 Ertrag im vollen Jahr nach Opex: **{bc['annual_full']/1e3:.0f} T€**. Payback: **{bc['payback_years']:.1f} Jahre** (Grenze 8).""" if bc["payback_years"] else "Kein Payback in 15 Jahren.")
+    fixed = model.business_case(plan, a | dict(dc_dynamic=0, price_dc_net=A["price_dc_net"]))
+    dyn = model.business_case(plan, a | dict(dc_dynamic=1))
+    need = model.markup_for_payback(plan, a)
+    st.info(f"**Fest vs. dynamisch:** Festpreis {A['price_dc_net']:.3f} €/kWh → Payback {fixed['payback_years'] or 99:.1f} J., "
+            f"{fixed['dc_loss_hours_share']:.1%} der DC-Stunden mit Verlust. Dynamisch mit {a['dc_markup']:.2f} € Aufschlag → "
+            f"{dyn['payback_years'] or 99:.1f} J., {dyn['dc_loss_hours_share']:.1%} Verluststunden. "
+            f"Für 8 Jahre nötig: **{need} € Aufschlag**" + (f" (Kundenpreis im Schnitt ca. {(need + bc['spot_dc']) * 1.2:.2f} € brutto)." if need else "."))
     c2.line_chart(bc["cash"].set_index("year")["cumulative"], y_label="kumuliert € nach Capex", x_label="Jahr")
     st.caption("Alle Annahmen in config/assumptions.csv, markiert mit [Annahme]. Förderungen nicht eingerechnet.")
     st.dataframe(pd.read_csv("config/assumptions.csv"), hide_index=True, use_container_width=True)
@@ -128,7 +141,9 @@ with tab_power:
         cur = lp[lp.Zeit <= now].iloc[-1]["EUR/kWh"]
         c = st.columns(3)
         c[0].metric("Day-Ahead AT jetzt", f"{cur:.3f} €/kWh")
-        c[1].metric("Marge DC jetzt", f"{a['price_dc_net'] - cur - a['grid_levies'] - a['power_charge_dc'] - a['partner_share']:.3f} €/kWh")
+        p_now = float(model.dc_price(pd.Series([cur]), a).iloc[0])
+        c[1].metric("DC-Preis jetzt / Marge", f"{p_now:.2f} / {p_now - cur - a['grid_levies'] - a['power_charge_dc'] - a['partner_share']:.3f} €/kWh",
+                    "dynamisch" if a["dc_dynamic"] else "Festpreis")
         night = lp[(lp.Zeit > now) & ((lp.Zeit.dt.hour >= 18) | (lp.Zeit.dt.hour <= 6))].head(13)
         best = night.nsmallest(6, "EUR/kWh").sort_values("Zeit")
         hrs = ", ".join(best.Zeit.dt.strftime("%H").tolist())
@@ -145,7 +160,7 @@ with tab_power:
 
 with tab_method:
     st.markdown("""
-**Ablauf:** 939 Partnerflächen aus OpenStreetMap (Spar, Billa, Penny, öffentliche Garagen, ohne WIPARK) →
+**Ablauf:** 973 Partnerflächen aus OpenStreetMap (Spar, Billa, Penny, IKEA, XXXLutz, Möbelix, Mömax, OBI, Bauhaus, Hornbach, öffentliche Garagen, ohne WIPARK) →
 Score 0–100 je Standort → Netzfilter (DC-Hub nur bei 600 kW, Batterie-DC in 44-kW-Bezirken, AC-Anzahl je Standort durch kW begrenzt) →
 Auswahl nach Score mit mindestens 400 m Abstand → Wellen nach Rang.
 

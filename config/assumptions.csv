@@ -19,3 +19,7 @@ opex_wave1,122000,EUR/a,[Annahme] Backend 30 EUR/Port/Monat + Wartung + Service 
 ramp_y1,0.5,factor,[Annahme] Auslastung Jahr 1
 ramp_y2,0.8,factor,[Annahme] Auslastung Jahr 2
 growth_from_y4,0.10,1/a,[Annahme] E-Pkw Wien 46.000 -> 120-160.000 bis 2030 (R12)
+dc_dynamic,1,0/1,DC-Preis dynamisch = Day-Ahead-Preis der Stunde + Aufschlag (1) oder fester Preis price_dc_net (0)
+dc_markup,0.35,EUR/kWh,[Annahme] Aufschlag netto auf den Day-Ahead-Preis
+dc_floor_net,0.30,EUR/kWh,[Annahme] Mindestpreis netto (Kunde zahlt nie weniger)
+dc_cap_net,0.60,EUR/kWh,[Annahme] Preisdeckel netto (ca. 0.72 brutto unter SMATRICS/Shell 0.75-0.79)

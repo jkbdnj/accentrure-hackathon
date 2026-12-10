@@ -20,7 +20,7 @@ RAW = ROOT / "data/public/raw"
 WAVES = {2027: dict(ac=40, hubs=6, boxes=0), 2028: dict(ac=100, hubs=5, boxes=0),
          2029: dict(ac=110, hubs=4, boxes=3), 2030: dict(ac=110, hubs=2, boxes=3)}
 DC_PER_HUB, DC_PER_BOX, AC_KW = 4, 2, 11
-AC_MAX = {"supermarket": 4, "garage": 6}
+AC_MAX = {"supermarket": 4, "garage": 6, "retail_large": 6}
 MIN_SPACING_M = 400  # neue Standorte nicht naeher als 400 m zueinander
 
 
@@ -64,7 +64,15 @@ def partner_sites(polys) -> pd.DataFrame:
         lon = e.get("lon", e.get("center", {}).get("lon"))
         if lat is None:
             continue
-        if t.get("shop") == "supermarket":
+        if t.get("shop") in ("furniture", "doityourself", "hardware"):
+            name = (t.get("brand") or t.get("name") or "")
+            chain = next((c for c in ["IKEA", "XXXLutz", "Möbelix", "Mömax", "OBI", "Bauhaus", "Hornbach", "Hagebau", "Kika", "Leiner"]
+                          if c.lower().replace("ö", "o") in name.lower().replace("ö", "o")), None)
+            if not chain:
+                continue
+            rows.append(dict(osm_id=f'{e["type"]}/{e["id"]}', kind="retail_large", partner=chain, large=True,
+                             name=t.get("name", chain), lat=lat, lon=lon))
+        elif t.get("shop") == "supermarket":
             name = (t.get("brand") or t.get("name") or "").lower()
             chain = "Spar" if "spar" in name else "Billa" if "billa" in name else "Penny" if "penny" in name else None
             if not chain:
@@ -179,6 +187,29 @@ def price_profile() -> pd.DataFrame:
     return p.groupby(p.t.dt.hour)["marketprice"].mean().div(1000).rename("eur_per_kwh").to_frame()
 
 
+def hourly_prices() -> pd.DataFrame:
+    """Alle Stundenpreise der letzten 12 Monate (EUR/kWh)."""
+    p = pd.DataFrame(json.loads((RAW / "awattar_prices_365d.json").read_text()))
+    p["t"] = pd.to_datetime(p.start_timestamp, unit="ms", utc=True).dt.tz_convert("Europe/Vienna")
+    p["spot"] = p.marketprice / 1000
+    return p[["t", "spot"]]
+
+
+def dc_price(spot, a: dict):
+    """Kundenpreis DC netto je Stunde: fest oder Spot + Aufschlag mit Boden und Deckel."""
+    if a["dc_dynamic"]:
+        return (spot + a["dc_markup"]).clip(lower=a["dc_floor_net"], upper=a["dc_cap_net"])
+    return spot * 0 + a["price_dc_net"]
+
+
+def dc_margin_hours(a: dict, hp: pd.DataFrame | None = None) -> pd.Series:
+    """DC-Marge je Stunde (8-20 Uhr) ueber 12 Monate mit echten Stundenpreisen."""
+    hp = hourly_prices() if hp is None else hp
+    h = hp[hp.t.dt.hour.between(8, 19)]
+    spot = h["spot"] * a["spot_markup"]
+    return dc_price(spot, a) - spot - a["grid_levies"] - a["power_charge_dc"] - a["partner_share"]
+
+
 def energy_cost(a: dict, prof: pd.DataFrame | None = None) -> dict:
     """Beschaffungspreis je kWh nach Ladeprofil: DC tagsueber 8-20 Uhr, AC abends/nachts 18-7 Uhr
     (mit Smart Charging: nur die 6 billigsten Nachtstunden)."""
@@ -200,7 +231,10 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
              + int((w1.site_type == "Batterie-DC").sum()) * a["capex_battery_box"]
              + n_ac * a["capex_ac_point"] + a["capex_wave1_other"])
     e = energy_cost(a)
-    m_dc = a["price_dc_net"] - e["cost_dc"] - a["power_charge_dc"] - a["partner_share"]
+    mh = dc_margin_hours(a)
+    m_dc = mh.mean()
+    e["dc_price_avg"] = mh.mean() + e["cost_dc"] + a["power_charge_dc"] + a["partner_share"]
+    e["dc_loss_hours_share"] = float((mh < 0).mean())
     m_ac = a["price_ac_net"] - e["cost_ac"] - a["partner_share"]
     m_ex = a["price_ac_net"] - e["cost_ac"]  # Bestand: kein Partneranteil
     full = (n_dc * a["dc_kwh_per_point_day"] * m_dc + n_ac * a["ac_kwh_per_point_day"] * m_ac
@@ -216,6 +250,15 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
     return dict(capex=capex, dc_points=n_dc, ac_points=n_ac, hubs=n_hubs, margin_dc=m_dc, margin_ac=m_ac,
                 annual_full=full + a["subscription_income"] - a["opex_wave1"], payback_years=payback,
                 cash=pd.DataFrame(cash), **e)
+
+
+def markup_for_payback(p: pd.DataFrame, a: dict, target: float = 8.0) -> float | None:
+    """Kleinster dynamischer DC-Aufschlag (Cent-Schritte), mit dem Welle 1 das Payback-Ziel erreicht."""
+    for m in np.arange(0.20, 0.61, 0.01):
+        pb = business_case(p, a | dict(dc_dynamic=1, dc_markup=float(m)))["payback_years"]
+        if pb is not None and pb <= target:
+            return round(float(m), 2)
+    return None
 
 
 def run(weights=None, a=None):
@@ -238,6 +281,11 @@ if __name__ == "__main__":
     print(p.groupby("wave")[["dc_points", "ac_points"]].sum())
     print(p.groupby("partner")[["dc_points", "ac_points"]].sum().sort_values("ac_points", ascending=False).head(8))
     print(f"\nStrom: Spot DC {bc['spot_dc']:.3f}, Spot AC {bc['spot_ac']:.3f} EUR/kWh; Kosten inkl. Netz DC {bc['cost_dc']:.3f}, AC {bc['cost_ac']:.3f}")
-    print(f"Marge DC {bc['margin_dc']:.3f}, AC {bc['margin_ac']:.3f} EUR/kWh")
+    print(f"Marge DC {bc['margin_dc']:.3f}, AC {bc['margin_ac']:.3f} EUR/kWh; DC-Preis im Schnitt {bc['dc_price_avg']:.3f} netto; "
+          f"DC-Stunden mit Verlust {bc['dc_loss_hours_share']:.1%}")
+    a0 = load_assumptions()
+    fixed = business_case(p, a0 | dict(dc_dynamic=0))
+    print(f"Vergleich fester DC-Preis {a0['price_dc_net']:.3f}: Payback {fixed['payback_years']:.1f} J., Verluststunden {fixed['dc_loss_hours_share']:.1%}")
+    print(f"Noetiger Aufschlag fuer 8 Jahre: {markup_for_payback(p, a0)} EUR/kWh netto")
     print(f"Welle 1: Capex {bc['capex']/1e6:.2f} Mio, {bc['hubs']} Hubs, {bc['dc_points']} DC, {bc['ac_points']} AC; "
           f"Ertrag voll {bc['annual_full']/1e3:.0f} T/a; Payback {bc['payback_years']:.1f} J." if bc['payback_years'] else "kein Payback in 15 J.")
