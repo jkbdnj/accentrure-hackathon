@@ -230,6 +230,9 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
     capex = (n_dc * a["capex_dc_point"] + n_hubs * a["capex_grid_hub"]
              + int((w1.site_type == "Batterie-DC").sum()) * a["capex_battery_box"]
              + n_ac * a["capex_ac_point"] + a["capex_wave1_other"])
+    subsidy = (a.get("subsidy_dc_share", 0) * (n_dc * a["capex_dc_point"] + n_hubs * a["capex_grid_hub"])
+               + n_dc * a.get("subsidy_dc_point_eur", 0) + n_ac * a.get("subsidy_ac_point_eur", 0))
+    capex_gross, capex = capex, capex - subsidy
     e = energy_cost(a)
     mh = dc_margin_hours(a)
     m_dc = mh.mean()
@@ -247,7 +250,7 @@ def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
         cash.append(dict(year=y, cashflow=round(cf), cumulative=round(cum - capex)))
         if payback is None and cum >= capex:
             payback = y - 1 + (capex - prev) / cf
-    return dict(capex=capex, dc_points=n_dc, ac_points=n_ac, hubs=n_hubs, margin_dc=m_dc, margin_ac=m_ac,
+    return dict(capex=capex, capex_gross=capex_gross, subsidy=subsidy, dc_points=n_dc, ac_points=n_ac, hubs=n_hubs, margin_dc=m_dc, margin_ac=m_ac,
                 annual_full=full + a["subscription_income"] - a["opex_wave1"], payback_years=payback,
                 cash=pd.DataFrame(cash), **e)
 
@@ -286,6 +289,11 @@ if __name__ == "__main__":
     a0 = load_assumptions()
     fixed = business_case(p, a0 | dict(dc_dynamic=0))
     print(f"Vergleich fester DC-Preis {a0['price_dc_net']:.3f}: Payback {fixed['payback_years']:.1f} J., Verluststunden {fixed['dc_loss_hours_share']:.1%}")
+    for name, sub in [("Pauschale alt 13.000/900", dict(subsidy_dc_point_eur=13000, subsidy_ac_point_eur=900)),
+                      ("eCharge 30 % DC", dict(subsidy_dc_share=0.3)), ("eCharge 60 % DC", dict(subsidy_dc_share=0.6))]:
+        for dyn in (0, 1):
+            r = business_case(p, a0 | sub | dict(dc_dynamic=dyn))
+            print(f"Foerderung {name}, {'dynamisch' if dyn else 'fest'}: Foerderung {r['subsidy']/1e3:.0f} T, Payback {r['payback_years']:.1f} J.")
     print(f"Noetiger Aufschlag fuer 8 Jahre: {markup_for_payback(p, a0)} EUR/kWh netto")
     print(f"Welle 1: Capex {bc['capex']/1e6:.2f} Mio, {bc['hubs']} Hubs, {bc['dc_points']} DC, {bc['ac_points']} AC; "
           f"Ertrag voll {bc['annual_full']/1e3:.0f} T/a; Payback {bc['payback_years']:.1f} J." if bc['payback_years'] else "kein Payback in 15 J.")

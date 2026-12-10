@@ -56,6 +56,9 @@ else:
     a["price_dc_net"] = st.sidebar.slider("DC-Festpreis netto €/kWh", 0.30, 0.60, float(A["price_dc_net"]), 0.01)
 a["spot_markup"] = st.sidebar.slider("Strompreis-Szenario (× letzte 12 Monate)", 0.5, 2.0, 1.0, 0.1)
 a["grid_levies"] = st.sidebar.slider("Netzentgelt + Abgaben €/kWh", 0.0, 0.15, float(A["grid_levies"]), 0.01)
+FOE = {"Keine (Basis, Programme 2026 geschlossen)": {}, "Alte Pauschale: 13.000 € DC, 900 € AC": dict(subsidy_dc_point_eur=13000, subsidy_ac_point_eur=900),
+       "eCharge 30 % auf DC": dict(subsidy_dc_share=0.3), "eCharge 60 % auf DC (Bestfall)": dict(subsidy_dc_share=0.6)}
+a |= FOE[st.sidebar.selectbox("Förderung", list(FOE))]
 a["smart_charging"] = float(st.sidebar.toggle("AC Smart Charging (billigste Nachtstunden)", value=True))
 
 sites = model.score_sites(sites_raw, districts, w)
@@ -68,7 +71,7 @@ st.caption("Laden im Wohnviertel, abgerechnet auf der Stromrechnung. Partnerflä
 k = st.columns(5)
 k[0].metric("Ladepunkte", f"{int(plan.dc_points.sum() + plan.ac_points.sum() + 60)}", "inkl. 60 Bestand")
 k[1].metric("Standorte neu", len(plan))
-k[2].metric("Capex Welle 1", f"{bc['capex']/1e6:.2f} Mio €")
+k[2].metric("Capex Welle 1", f"{bc['capex']/1e6:.2f} Mio €", f"−{bc['subsidy']/1e3:.0f} T€ Förderung" if bc["subsidy"] else None)
 k[3].metric("Payback Welle 1", f"{bc['payback_years']:.1f} J." if bc["payback_years"] else "> 15 J.",
             "unter 8 J." if bc["payback_years"] and bc["payback_years"] <= 8 else "über 8 J.", delta_color="normal"
             if bc["payback_years"] and bc["payback_years"] <= 8 else "inverse")

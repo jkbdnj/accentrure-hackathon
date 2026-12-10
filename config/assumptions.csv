@@ -23,3 +23,6 @@ dc_dynamic,1,0/1,DC-Preis dynamisch = Day-Ahead-Preis der Stunde + Aufschlag (1)
 dc_markup,0.35,EUR/kWh,[Annahme] Aufschlag netto auf den Day-Ahead-Preis
 dc_floor_net,0.30,EUR/kWh,[Annahme] Mindestpreis netto (Kunde zahlt nie weniger)
 dc_cap_net,0.60,EUR/kWh,[Annahme] Preisdeckel netto (ca. 0.72 brutto unter SMATRICS/Shell 0.75-0.79)
+subsidy_dc_share,0,share,Foerderquote auf DC-Punkte und Netzanschluss (Basis 0: Bundesprogramme 2026 geschlossen; eCharge angekuendigt bis 60 %)
+subsidy_dc_point_eur,0,EUR,Pauschale je DC-Punkt (alte eMobilitaetsoffensive: 13.000 EUR bei 100-300 kW)
+subsidy_ac_point_eur,0,EUR,Pauschale je AC-Punkt (alte eMobilitaetsoffensive: 900 EUR)
