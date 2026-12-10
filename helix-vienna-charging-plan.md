@@ -1,8 +1,8 @@
 # Helix Energie AG: 500 public charging points in Vienna by 2030
 
-> **Status (10.12.2026, 13:40): research basis, not the team's business case.** Sections 1, 2, 9 and 10 (competitors, demand signals, funding, blocking fees) feed into `entscheidungs_framework.md`. The paybacks in sections 5, 7 and 11 leave out grid charges (~0.08 EUR/kWh), the demand charge (83 EUR/kW/yr), VAT on the 0.55/0.69 EUR prices, and assume 30-45 % utilization (Helix today: 8 %). Several partners named here (Best in Parking, Billa, Hofer, Lidl, street space) are already tied to other operators (research/P3). The valid business case is in `README.md` and `src/model.py`: wave 1 pays back in 7.8 years once the stage gates are met.
+> **Status (10.12.2026, 14:05): aligned with the team's model.** "Helix charges where Vienna parks": AC overnight in public and residential garages, DC hubs by day with fleet anchor customers. 500 points at 83 sites in 4 waves; wave 1 (EUR 3.20m) pays back in **7.8 years** once its four stage gates are met. Numbers come from `src/model.py` and `config/assumptions.csv`; the client page is `web/index.html`. Sections 1, 2, 8 and 9 are the market research (competitors, demand, funding, blocking fees).
 
-## Strategy, evaluation framework, site ranking, business case and payback model
+## Strategy, evaluation framework, site plan, business case and payback model
 
 Prepared for the Accenture Charging Network Hackathon, 10.12.2026. Client: Helix Energie AG (fictional Vienna utility).
 Client facts (Hackathon_Kickoff.pdf): 400,000 households supplied, EUR 25m investment budget 2027-2030, 60 slow charging points today in use 8% of the time, board accepts max 8-year payback. Jury scoring: Strategy & framework 15, Data & Framework Quality 25, Solution & demo 25, Value beyond today 15, Rollout & business case 10, Pitch 10 (of 100).
@@ -21,7 +21,7 @@ All inputs are either client-provided (grid_capacity.csv, helix_stations.csv, fa
 | Other CPOs in Vienna | SMATRICS ~49-58, Best in Parking garages 49, EVN 28, MOON 25, da emobil 20, OMV 19, ChargePoint 17, Shell, APCOA 14, OAMTC 12, Lidl 10; Tesla Supercharger 2 sites (Triester Str. 1100, 8x250 kW; Hackinger Str. 1140); IONITY/Fastned mainly on highway axes | [etankstellen.at Betreiber](https://etankstellen.at/betreiber/) |
 | Prices | Ad-hoc Austria average AC EUR 0.57/kWh, DC EUR 0.67/kWh (E-Control, 05.10.2026); Wien Energie Tanke kWh GO AC EUR 0.43/kWh, direct payment EUR 0.56/kWh; IONITY EUR 0.69 (0.49 with passport); SMATRICS EUR 0.65 (0.55+fee) | [fuhrparknews Ladekostenrechner](https://www.fuhrparknews.at/club/ladekostenrechner/), [Wien Energie price sheet 10/2026](https://dokumente.wienenergie.at/wp-content/uploads/Preisblatt_Tank_kWh_GO_SMART_PRO-1.10.2026.pdf), [Wien Energie tariffs](https://www.wienenergie.at/privat/produkte/e-mobilitaet/tanke-tarife/) |
 
-**Implication:** inner-city street AC is saturated (Wien Energie + City of Vienna) and grid-constrained (44 kW/site in districts 1, 5, 6, 7, 8). Whitespace is (a) DC hubs at P+R / rail nodes in outer districts, (b) park garages, offices, supermarkets, and residential streets where Wien Energie is thin. EV stock in Vienna: 46,271 E-cars on 31.01.2026 ([presse.wien.gv.at](https://presse.wien.gv.at/presse/2026/02/19/energieschub-fuer-wien-ausbauprogramm-fuer-1-000-weitere-oeffentliche-e-ladestellen)).
+**Implication:** street space and the large retail chains are taken (Wien Energie with the City; SMATRICS and EVN at Billa, IKEA, Hofer), and inner districts are grid-constrained (44 kW/site in 1, 5, 6, 7, 8). The free space is garages nobody has bound yet: residential garages of non-profit developers (overnight AC) and independent public garages, plus DC hubs with fleet anchor customers where the grid offers 600 kW. EV stock in Vienna: 46,271 E-cars on 31.01.2026 ([presse.wien.gv.at](https://presse.wien.gv.at/presse/2026/02/19/energieschub-fuer-wien-ausbauprogramm-fuer-1-000-weitere-oeffentliche-e-ladestellen)).
 
 ---
 
@@ -38,140 +38,86 @@ All inputs are either client-provided (grid_capacity.csv, helix_stations.csv, fa
 
 ---
 
-## 3. KPI / evaluation framework (jury criterion "Data & Framework Quality", 25/100)
+## 3. Evaluation framework: exclude first, then score
 
-| # | KPI | Weight | Data source | How checked |
-|---|---|---|---|---|
-| 1 | Expected utilization per point (target >=30% AC, >=20% DC50, >=15% DC150) | 25% | Helix telemetry; client relationship kWh/day = 2.165 x utilization% | Monthly actual vs target per site |
-| 2 | EV demand & growth by district | 20% | Statistik Austria / VCVOE registrations | Annual refresh (Head of Network Planning) |
-| 3 | Home-charging deficit (no garage, street parking) | 15% | TU Graz PSI, VCVOE, city statistics | District level, yearly |
-| 4 | Grid headroom per site (44/150/600 kW) | 15% | Helix grid_capacity.csv | Confirm with grid operator before each wave |
-| 5 | Competitive whitespace (density/distance of rivals) | 10% | E-Control Ladestellenverzeichnis | Re-scrape before each wave |
-| 6 | Dwell-time fit of segment (office 8h, retail 1h, P+R 10h, residential overnight) | 10% | Site visits, P+R/train data | Pilot measurements in wave 1 |
-| 7 | Coverage & equity (points per 1,000 EVs, every district served) | 5% | City coverage goal | Yearly review |
-| Ops | **Uptime >= 97%**, kWh/point/day, revenue/point, payback <= 8 y, ad-hoc price transparency (AFIR price stele for parks >=5 DC points >=50 kW), % renewable kWh, CO2 saved | launch KPIs | Helix ops + E-Control registry | Monthly dashboard |
+**Step 1, exclusions (hard filters).** Street space (Wien Energie procures it for the City), retail chains already bound (Spar, OBI: Wien Energie; Billa, IKEA: SMATRICS; Hofer: EVN), garage operators with their own charging partners (WIPARK, Best in Parking, PAYUCA), Sozialbau, and any site closer than 400 m to another candidate. DC in a garage only with sprinkler or fire-alarm system (MA 37, gate 0), otherwise on an open top deck. About 350 garages remain.
 
----
+**Step 2, score 0-100 per garage** (`src/model.py`, weights in `config/weights.csv`):
 
-## 4. District computation: composite score and ranking
+| Criterion | Weight | Source |
+|---|---:|---|
+| Residents without own parking (population density of the district) | 30 % | Stadt Wien Open Data |
+| Charging gap: public points within 500 m (fewer = better) | 25 % | E-Control / OSM |
+| Cars per km² | 20 % | Statistik Austria |
+| Grid capacity (600 / 150 / 44 kW) | 15 % | `grid_capacity.csv` |
+| Distance to existing Helix stations | 10 % | `helix_stations.csv` |
 
-Score per district (0-100), weighted sum of normalized sub-scores:
+**Validation (`src/score.py`, `research/K_korrelation.md`).** The score does not explain the fictional Helix utilization (Spearman -0.04, p = 0.83, n = 30), and no other feature does either; with n = 30, only |rho| >= 0.36 would be detectable. We therefore do not calibrate on noise. The selection is robust instead: with all weights varied by +-20 %, 96 of the top 100 garages stay the same (5 % worst case: 86). Wave 1 measures real kWh; weights are re-fitted in 2028.
 
-$$Score = 100 	imes (0.25\,s_{EV} + 0.20\,s_{deficit} + 0.15\,s_{daytime} + 0.10\,s_{retail} + 0.10\,s_{transit} + 0.10\,s_{grid} + 0.10\,s_{whitespace})$$
-
-where $s_{EV}$ = normalized (cars per 1,000 inhabitants x BEV share of new registrations), $s_{deficit}$ = home-charging deficit, $s_{daytime}$ = employment/daytime index, $s_{retail}$ = population-based supermarket index, $s_{transit}$ = P+R/rail hub index, $s_{grid}$ = grid score (600 kW = 1.0, 150 kW = 0.6, 44 kW = 0.2), $s_{whitespace}$ = 1 - competitor density. Population, car ownership, deficit, daytime and whitespace indices are modeled assumptions anchored to the cited public statistics; EV shares and Kaufkraft use published district values where available.
-
-| Rank | District | Score | Grid | EV share new cars 2025 | Kaufkraft/capita | Home deficit | Existing Helix points |
-|---:|---|---:|---|---:|---:|---:|---:|
-| 1 | 3 Landstrasse | 59.9 | high (600 kW/site) | 30.0% | 27,500 EUR | 0.60 | 6 |
-| 2 | 2 Leopoldstadt | 59.1 | high (600 kW/site) | 30.0% | 30,000 EUR | 0.65 | 4 |
-| 3 | 1 Innere Stadt | 53.8 | constrained (44 kW/site) | 43.4% | 44,686 EUR | 0.75 | 6 |
-| 4 | 15 Rudolfsheim-Fuenfhaus | 53.2 | medium (150 kW/site) | 45.8% | 22,600 EUR | 0.70 | 4 |
-| 5 | 6 Mariahilf | 47.4 | constrained (44 kW/site) | 52.4% | 29,000 EUR | 0.70 | 4 |
-| 6 | 22 Donaustadt | 46.8 | medium (150 kW/site) | 20.0% | 30,500 EUR | 0.35 | 2 |
-| 7 | 20 Brigittenau | 45.5 | high (600 kW/site) | 25.0% | 22,711 EUR | 0.60 | 2 |
-| 8 | 9 Alsergrund | 43.7 | medium (150 kW/site) | 30.0% | 29,500 EUR | 0.60 | 6 |
-| 9 | 10 Favoriten | 43.1 | medium (150 kW/site) | 20.0% | 23,007 EUR | 0.45 | 2 |
-| 10 | 21 Floridsdorf | 42.2 | medium (150 kW/site) | 18.0% | 29,000 EUR | 0.40 | 2 |
-| 11 | 23 Liesing | 39.7 | high (600 kW/site) | 17.0% | 32,000 EUR | 0.30 | 0 |
-| 12 | 14 Penzing | 38.4 | high (600 kW/site) | 20.0% | 27,500 EUR | 0.40 | 2 |
-| 13 | 12 Meidling | 36.3 | high (600 kW/site) | 15.9% | 26,500 EUR | 0.45 | 2 |
-| 14 | 16 Ottakring | 35.4 | medium (150 kW/site) | 15.8% | 24,142 EUR | 0.55 | 2 |
-| 15 | 4 Wieden | 34.1 | medium (150 kW/site) | 25.0% | 31,000 EUR | 0.70 | 4 |
-| 16 | 19 Doebling | 32.4 | high (600 kW/site) | 22.0% | 33,230 EUR | 0.35 | 2 |
-| 17 | 11 Simmering | 31.5 | high (600 kW/site) | 12.6% | 24,594 EUR | 0.40 | 0 |
-| 18 | 5 Margareten | 31.3 | constrained (44 kW/site) | 30.0% | 25,500 EUR | 0.65 | 2 |
-| 19 | 7 Neubau | 29.9 | constrained (44 kW/site) | 27.8% | 31,500 EUR | 0.70 | 4 |
-| 20 | 8 Josefstadt | 28.6 | constrained (44 kW/site) | 28.0% | 30,000 EUR | 0.65 | 2 |
-| 21 | 17 Hernals | 27.6 | medium (150 kW/site) | 18.0% | 26,000 EUR | 0.50 | 0 |
-| 22 | 13 Hietzing | 26.0 | medium (150 kW/site) | 22.0% | 35,584 EUR | 0.35 | 0 |
-| 23 | 18 Waehring | 24.8 | medium (150 kW/site) | 16.7% | 29,000 EUR | 0.50 | 2 |
-
-Key tension: the highest-demand districts (1, 5, 6, 7, 8) are grid-constrained at 44 kW/site, so they get AC street/garage points only; the 600 kW districts (2, 3, 11, 12, 14, 19, 20, 23) can host DC hubs.
+**Operating KPIs per wave:** kWh per point and day (AC >= 12, DC >= 160), anchor kWh vs. contract, uptime >= 97 %, payback of the wave <= 8 years, share of points publicly accessible under AFIR.
 
 ---
 
-## 5. Payback per charging point by location strategy (computed)
+## 4. The plan: 500 points at 83 sites, 4 waves, 2027-2030
 
-Client-data constant: kWh/day = 2.165 x utilization% on AC points (verified across all 30 existing sites). Prices AC EUR 0.55 / DC EUR 0.69 per kWh; energy cost EUR 0.18/0.20; opex EUR 800-1,200/point/yr.
+Mix: 48 DC 150 kW (hubs of 4 points, battery-DC boxes where the grid allows only 44 kW) + 392 AC 11 kW in garages + 60 existing points relocated = 500. 260 points in public garages, 180 in residential garages of non-profit developers. Full list: `output/plan_500.csv`.
 
-| Strategy | Best districts | Dwell | Target util. | Power | Capex/point | kWh/day | Revenue/yr | Net/yr | Payback |
-|---|---|---:|---:|---|---:|---:|---:|---:|---:|
-| Office / workplace | 1,2,3,9,22 | 8 h | 30% | AC22 | EUR 20,000 | 65 | EUR 13,019 | EUR 7,758 | 2.6 y |
-| Industry / fleet depot | 23,11,21,22,14 | 10 h | 35% | AC22+DC50 | EUR 25,000 | 76 | EUR 15,189 | EUR 9,018 | 2.8 y |
-| Residential street (apartments, no garage) | 15,6,7,20,5,10 | 12 h | 40% | AC22 | EUR 22,000 | 86 | EUR 17,359 | EUR 10,678 | 2.1 y |
-| Supermarket / retail | 10,21,22,23,12,14 | 1 h | 25% | AC22+DC50 | EUR 25,000 | 54 | EUR 10,849 | EUR 6,099 | 4.1 y |
-| Train station / P+R | 21,22,23,3,9,10,14,16 | 10 h | 45% | DC50-150 | EUR 90,000 | 940 | EUR 236,638 | EUR 165,047 | 0.5 y |
-| Park garage | 1,2,6,7,15,22 | 8 h | 35% | AC11-22 | EUR 12,000 | 76 | EUR 15,189 | EUR 9,418 | 1.3 y |
+| Wave | Sites | DC | AC | Released when |
+|---|---:|---:|---:|---|
+| 2027 | 14 | 24 | 40 (+ 60 existing) | gates 0-4 met for wave 1 |
+| 2028 | 21 | 8 | 114 | wave 1 reaches kWh targets |
+| 2029 | 25 | 8 | 124 | same |
+| 2030 | 23 | 8 | 114 | same |
+| **Total** | **83** | **48** | **392** | |
 
----
-
-## 6. Strategy comparison (verdicts)
-
-- **Train station / P+R (DC 50-150 kW):** economic engine. All-day dwell, medium/high grid, whitespace in outer districts (21, 22, 23, 10, 14, 16, 3, 9). Cap DC150 at 15-18% realistic utilization in the plan (the 45% in the table is an upper bound for top hubs).
-- **Park garage:** cheapest capex, existing grid, fast payback; partner with garage operators (Best in Parking 49 sites, APCOA 14 already active in Vienna) rather than compete.
-- **Residential street (apartments without garage):** highest home-charging deficit + highest BEV shares (Mariahilf 52.4%, Rudolfsheim-Fuenfhaus 45.8%); overnight AC; inner sites capped at 2 points by the 44 kW limit; MA 22 Wohnanlagen funding (up to EUR 2,500) lowers partner cost.
-- **Office / workplace:** aligns with company cars (~70% of BEV registrations); AC 22 kW daytime; districts 1, 2, 3, 9, 22 (Seestadt).
-- **Industry / fleet depot:** 600 kW grid in 23, 11, 21, 22, 14; ENIN/eTruck subsidy up to 40% of fleet infra; daytime shift charging.
-- **Supermarket / retail:** 30-60 min dwell fits AC 22 kW; DC only at big centers (SCS 23, Donau Zentrum 22); Wien Energie already partners with OBI/Westfield, so target discounters (Hofer/Lidl) and Billa (335 in Vienna).
-- **Avoid:** more inner-city street AC, it is saturated by Wien Energie + Stadt Wien and grid-constrained.
+**AFIR:** 320 points count as public with certainty (260 new + 60 existing); 180 residential-garage points count only if the partner opens access to everyone.
 
 ---
 
-## 7. The plan: 500 points in 4 waves, EUR 25m, 2027-2030
+## 5. Business case wave 1 (computed, `src/model.py`)
 
-Mix: 380 AC 22 kW + 80 DC 50 kW + 40 DC 150 kW. Base capex EUR 19.16m + EUR 5.84m grid upgrades/permits/contingency = EUR 25.0m; minus federal subsidy EUR 1.42m = EUR 23.58m net.
+Wave 1: 6 hubs with 24 DC points, 40 AC points, 60 existing points relocated. Capex EUR 3.20m without any subsidy. Annual result in a full year after opex: EUR 364k. Payback is cumulative cash flow with ramp-up (year 1 at 50 %, year 2 at 80 %) and 10 % growth from year 4.
 
-| Wave | Points (AC/DC50/DC150) | Capex | Net/yr at target util. | Simple payback |
-|---|---|---:|---:|---:|
-| Wave 1 (2027) | 100 (80 AC / 15 DC50 / 5 DC150) | EUR 4.45m | EUR 1.55m | 2.9 y |
-| Wave 2 (2028) | 145 (110 AC / 25 DC50 / 10 DC150) | EUR 7.07m | EUR 2.75m | 2.6 y |
-| Wave 3 (2029) | 135 (100 AC / 25 DC50 / 10 DC150) | EUR 6.78m | EUR 2.88m | 2.4 y |
-| Wave 4 (2030) | 120 (90 AC / 15 DC50 / 15 DC150) | EUR 6.69m | EUR 2.99m | 2.2 y |
-| **Total** | **500** | **EUR 25.0m** | **EUR 10.5m** | **2.2 y** |
+**Without conditions, public charging in Vienna does not pay back.** Grid charges (~8 ct/kWh) and the demand charge (83 EUR/kW/yr) make DC unprofitable without planned utilization. Each wave is therefore released only when its gates are met:
 
-Note: the per-wave paybacks above use gross capex; on a subsidy-adjusted net capex basis wave 1 pays back in 2.6 y (see below).
+| Gate | Content | Payback wave 1 (cumulative) |
+|---|---|---:|
+| 0 | Fire safety (MA 37): sprinkler / fire alarm for DC in garages | mandatory |
+| none | – | > 15 y |
+| 1 | Anchor contract with fleets: take-or-pay 200 kWh per DC point and day, peak 200 kW via slot reservation | 11.9 y |
+| 2 | Flexible grid access: -75 % demand charge (E-Control draft SNE-T-V 2027 § 10) | 9.9 y |
+| 3 | Partner pays AC hardware (developer / garage invests, Helix operates) | 9.4 y |
+| 4 | KVO offtake contract (GHG quota), 5 ct/kWh for 3 years [assumption] | **7.8 y** |
 
-Wave 1 (2027) allocation, top-10 districts:
+Sensitivities (all gates met unless stated): without gate 2: 9.0 y; spot price x1.5: 8.9 y; no growth: 9.6 y; location effect +-30 % on utilization: 7.55 y; 30 % subsidy on DC (eRide 2027/28, upside only): 6.6 y. Margin per kWh: DC EUR 0.205, AC EUR 0.164 (incl. KVO).
 
-| Rank | District | Score | Grid | Wave-1 points |
-|---:|---|---:|---|---:|
-| 1 | 3 Landstrasse | 59.9 | high | 40 |
-| 2 | 2 Leopoldstadt | 59.1 | high | 12 |
-| 3 | 1 Innere Stadt | 53.8 | constrained | 10 |
-| 4 | 15 Rudolfsheim-Fuenfhaus | 53.2 | medium | 8 |
-| 5 | 6 Mariahilf | 47.4 | constrained | 6 |
-| 6 | 22 Donaustadt | 46.8 | medium | 6 |
-| 7 | 20 Brigittenau | 45.5 | high | 5 |
-| 8 | 9 Alsergrund | 43.7 | medium | 5 |
-| 9 | 10 Favoriten | 43.1 | medium | 4 |
-| 10 | 21 Floridsdorf | 42.2 | medium | 4 |
-
-Wave-1 business case (CFO): net capex EUR 4.21m (after EUR 242k subsidy), net cash flow EUR 1.62m/yr incl. blocking fees, simple payback 2.6 y, discounted payback 3.8 y at 6% WACC with ramp-up. Portfolio discounted payback 3.3 y. Sensitivity: at 5 pp below target utilization everywhere, portfolio payback 2.9 y. All inside the 8-year board limit.
+**Prices customers see:** ad hoc DC = day-ahead + EUR 0.35, capped at EUR 0.56 gross (never above Wien Energie direct payment), average ~0.53; fleet = day-ahead + EUR 0.23, average ~0.44 gross; AC combined tariff EUR 0.39 gross on the Helix power bill.
 
 ---
 
-## 8. Payback computation formula (explicit)
+## 6. Payback formula (as implemented)
 
-Per charging point of type $k$ at target utilization $u$:
+Per year $y$:
 
-$$kWh_{day} = \begin{cases} 2.165 \times u \times 100 & \text{AC 22 kW (measured in helix\_stations.csv)} \\ 50 \times 24 \times u \times 0.90 & \text{DC 50 kW} \\ 150 \times 24 \times u \times 0.85 & \text{DC 150 kW} \end{cases}$$
+$$CF_y = r_y \cdot \big[\,N_{DC}\cdot kWh_{DC}\cdot 365\cdot m_{DC} + N_{AC}\cdot kWh_{AC}\cdot 365\cdot m_{AC}\big] - P_{kW}\cdot(1-d_{flex})\cdot kW_{peak}\cdot H + S - OPEX$$
 
-$$Rev = kWh_{day} \times 365 \times P_k \;+\; \underbrace{\frac{kWh_{day}}{SESS_k} \times OVERSTAY_k \times MIN_k \times FEE_k \times 365}_{\text{blocking fee revenue}}$$
+- $m_{DC}$ = hourly price (spot + markup, capped) - spot - grid charges 0.08 - partner share 0.01 + KVO; $m_{AC}$ = AC net price - night spot (smart charging, 6 cheapest hours) - 0.08 - partner share 0.03 + KVO.
+- $kWh_{DC}$ = 160 (200 with anchor), $kWh_{AC}$ = 12 (garage factor 1.1), existing points 26.
+- $P_{kW}$ = 83 EUR/kW/yr, $kW_{peak}$ = 300 per hub (200 with anchor), $H$ = 6 hubs, $d_{flex}$ = 0.75 with gate 2.
+- $S$ = subscriptions EUR 71k/yr, $OPEX$ = EUR 122k/yr, $r_y$ = ramp-up (0.5, 0.8, 1, then +10 %/yr).
+- Capex = 24 x 70k (DC) + 6 x 120k (grid per hub) + 40 x 8k (AC, 0 with gate 3) + 0.8m (relocation, IT, acquisition).
 
-$$Net_k = Rev - kWh_{day} \times 365 \times C_k - OPEX_k$$
-
-$$NetCapex_k = CAPEX_k - SUB_k, \qquad Payback_k = \frac{NetCapex_k}{Net_k}, \qquad Payback_{portfolio} = \frac{\sum NetCapex}{\sum Net}$$
-
-Parameters: $P_k$ = EUR 0.55 (AC) / 0.69 (DC) per kWh sale price; $C_k$ = EUR 0.18/0.20 per kWh procurement; $OPEX_k$ = EUR 1,000 / 2,500 / 4,000 per point per year (maintenance, backend/software, rent/concession, insurance, payment fees); $CAPEX_k$ = EUR 22,000 / 60,000 / 150,000 per point all-in; $SUB_k$ = EUR 900 / 7,000 / 13,000 federal per-point subsidy caps; blocking fee $FEE_k$ = EUR 0.05/min (AC, after 8h, night waiver 22:00-08:00, cap EUR 20) / EUR 0.10/min (DC, after 60 min); avg session $SESS_k$ = 20 kWh (AC) / 30 kWh (DC); overstay share 5% (AC) / 10% (DC), avg 120/60 min. Discounted payback: 6% WACC, ramp-up year 1 at 50% and year 2 at 80% of target utilization.
-
-Worked example (residential AC point, u = 40%): kWh/day = 2.165 x 40 = 86.6; revenue = 86.6 x 365 x 0.55 = EUR 17,385; blocking = 86.6/20 x 5% x 120 x 0.05 x 365 = EUR 474; energy = 86.6 x 365 x 0.18 = EUR 5,690; net = 17,385 + 474 - 5,690 - 1,000 = EUR 11,169/yr; net capex = 22,000 - 900 = EUR 21,100; payback = 21,100 / 11,169 = 1.9 y.
-
-Not included in simple payback (covered by the discounted stress test instead): interest, taxes, depreciation, inflation, ramp-up, cannibalization of the 60 existing points, unallocated overhead, decommissioning.
+Payback = first year in which cumulative $CF$ exceeds capex (interpolated). All parameters with source and label: `config/assumptions.csv`.
 
 ---
 
-## 9. Funding possibilities (searched Dec 2026)
+## 7. Why the earlier draft of this plan showed 2.2-2.9 years
+
+The first version of this document (commit history) assumed 30-45 % utilization (Helix today: 8 %), energy cost 0.18 EUR/kWh without grid charges or demand charge, gross prices (0.55/0.69 incl. VAT) as revenue, a fixed federal subsidy, and partners that are already bound to Wien Energie, SMATRICS or EVN. Correcting these brings payback above 15 years without gates. The research in sections 1, 2, 8 and 9 remains valid and is used in the model.
+
+---
+
+## 8. Funding possibilities (searched Dec 2026)
 
 | Program | Funder | Rate / cap | Conditions | Status |
 |---|---|---|---|---|
@@ -184,11 +130,11 @@ Not included in simple payback (covered by the discounted stress test instead): 
 
 Sources: [foerderzentrum.at](https://www.foerderzentrum.at/foerderung-e-ladeinfra_bund), [KPC Leitfaden](https://www.umweltfoerderung.at/fileadmin/user_upload/umweltfoerderung/betriebe/Fahrzeuge__Mobilitaet__Verkehr/KA_MOBIL_Standardfall_Leitfaden_E-Mobilitaet.pdf), [emove-austria.gv.at/eCharge](https://emove-austria.gv.at/echarge/), [Virta on eMove Austria](https://www.virta.global/de/blog/emove-austria-die-neue-foerderung-fuer-ladeinfrastruktur-in-oesterreich), [emcaustria.at funding overview](https://www.emcaustria.at/foerderungen-finanzielle-anreize/), [holdirmehr.at Wien](https://holdirmehr.at/foerderungen/wien/mobilitaet), [elektro-zentrum.at](https://elektro-zentrum.at/wallbox-forderung-2026-10-dinge-die-sie-jetzt-uber-die-installation-in-wien-wissen-mussen/).
 
-Modeling: conservative case counts only the per-point caps (380x900 + 80x7,000 + 40x13,000 = EUR 1.42m); the eCharge 60% white-spot rate on DC (up to EUR 6.5m theoretically) is treated as upside because it is budget-limited and competitive.
+Modeling: the base case counts **no subsidy** (eRide 2025/26 is exhausted; the 2027/28 budget is announced but not yet open). A 30 % subsidy on DC would bring wave 1 from 7.8 to 6.6 years and is treated as upside only. MA 22 funding lowers the partner's cost for AC in residential garages (gate 3).
 
 ---
 
-## 10. Blocking fees (Standzeitzuschlag / Blockiergebuehr), market levels Austria 2026
+## 9. Blocking fees (Standzeitzuschlag / Blockiergebuehr), market levels Austria 2026
 
 | Operator | AC | DC | Cap |
 |---|---|---|---|
@@ -199,19 +145,21 @@ Modeling: conservative case counts only the per-point caps (380x900 + 80x7,000 +
 
 Sources: [Wien Energie FAQ Standzeitzuschlag](https://www.wienenergie.at/faqs/wie-funktioniert-der-standzeitzuschlag/), [Wien Energie price sheet](https://dokumente.wienenergie.at/wp-content/uploads/Preisblatt_Tank_kWh_GO_SMART_PRO-1.10.2026.pdf), [SMATRICS tariffs](https://smatrics.com/en/charging/tariffs), [emcaustria ladekarten comparison](https://www.emcaustria.at/ladekarten-vergleich/).
 
-Helix recommendation: AC EUR 0.05/min after 8h daytime with night waiver 22:00-08:00 (protects overnight residential users), DC EUR 0.10/min after 60 min, cap EUR 20/session, published transparently (AFIR). Revenue effect is small (EUR 356-3,351 per point per year); the main function is turnover, protecting the utilization KPI.
+Helix recommendation: DC EUR 0.10/min after 60 min (part of the anchor contract slot rules), AC EUR 0.05/min after 8h daytime with night waiver 22:00-08:00, cap EUR 20/session, published transparently (AFIR). Revenue effect is small (EUR 356-3,351 per point per year); the main function is turnover, protecting the utilization KPI.
 
 ---
 
-## 11. Recommended strategy (one page)
+## 10. Recommended strategy (one page)
 
-**Helix becomes Vienna's destination + commuter charging utility for people without home charging, not another inner-city street-AC network.** Concretely: AC 22 kW at park garages, offices, supermarkets and residential streets in high-deficit districts (15, 6, 7, 20, 3, 2, 1, 9, 10), plus DC 50-150 kW hubs at P+R and rail nodes in the 600/150 kW outer districts (21, 22, 23, 10, 14, 16, 3), rolled out in 4 waves (100/145/135/120 points, 2027-2030) within the EUR 25m budget (EUR 23.58m net of EUR 1.42m federal subsidy). Go/no-go KPI for each subsequent wave: measured utilization >=30% AC / >=15-20% DC, uptime >=97%. Wave 1 pays back in 2.6 years simple (3.8 years discounted at 6% WACC with ramp-up), portfolio in 2.2 years simple (3.3 years discounted), versus the 8-year board limit. Blocking fees at market-standard levels protect utilization; federal eCharge/eRide subsidies and the announced 2027/28 infrastructure budget are upside beyond the conservative EUR 1.42m already counted.
+**Helix charges where Vienna parks.** Overnight AC 11 kW in residential garages of non-profit developers and in independent public garages, where Helix operates and bills on the Helix power bill (combined tariff). By day, DC hubs (4 x 150 kW) only where the grid offers 600 kW and a fleet operator (taxi, ride-hailing, car sharing) signs a take-or-pay contract. 500 points at 83 sites in four waves 2027-2030; each wave is released only when its gates are met: fire safety, anchor contract, flexible grid access, partner-funded AC hardware, KVO offtake. With all gates, wave 1 (EUR 3.20m, no subsidy) pays back in 7.8 years, inside the 8-year board limit; subsidies are upside. Ad hoc prices never exceed Wien Energie (cap EUR 0.56 gross).
+
+What Helix must sign by mid-2027: anchor contracts with fleets (wave 1 needs 2,880 kWh/day, about 10 % of Vienna's 655 e-taxis), flexible grid access with Wiener Netze for the 6 hubs, operator model with developers and garages (open access for AFIR), a 3-year KVO offtake contract at >= 4 ct/kWh net.
 
 ---
 
-## 12. Assumptions and data provenance
+## 11. Assumptions and data provenance
 
-- Client data: grid_capacity.csv (23 districts, fictional Helix planning estimate), helix_stations.csv (30 sites / 60 points, fictional asset register), Hackathon_Kickoff.pdf (budget, payback limit, jury criteria). The relationship kWh/day = 2.165 x utilization% is measured from the client file.
-- Public data as cited inline with links in sections 1-2 and 9-10. District population, car ownership per 1,000 inhabitants, home-charging deficit, daytime-employment, retail and competitor-whitespace indices are modeled estimates anchored to the cited statistics; published district-level EV shares and Kaufkraft values are used where available.
-- Commercial parameters (prices, energy cost, capex, opex, subsidy caps, blocking fees) are market benchmarks from the cited public sources as of Nov-Dec 2026; utilization targets are assumptions to be validated against wave-1 telemetry.
+- Client data: grid_capacity.csv (23 districts, fictional Helix planning estimate), helix_stations.csv (30 sites / 60 points, fictional asset register), Hackathon_Kickoff.pdf (budget, payback limit, jury criteria).
+- Public data as cited inline with links in sections 1-2 and 8-9; garages from OpenStreetMap (ODbL), districts from Stadt Wien Open Data (CC BY 4.0), day-ahead prices EPEX Spot via aWATTar, grid tariffs Wiener Netze 2026 and E-Control.
+- Every commercial parameter (capex, kWh per point, prices, grid charges, opex, ramp-up, growth) is in `config/assumptions.csv` with its source or an [assumption] label; utilization targets are validated against wave-1 telemetry before wave 2 is released.
 - Only public and client-provided information used, per hackathon rule 04.

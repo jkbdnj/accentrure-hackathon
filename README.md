@@ -30,7 +30,7 @@ streamlit run app.py       # Demo mit Karte, Schiebereglern und Live-Strompreis
 | `data/public/` | Öffentliche Daten mit Quellen und Lizenzen in `SOURCES.md` |
 | `entscheidungs_framework.md` | Wie das Entscheidungs-Framework aufgebaut ist und geprüft wird |
 | `research/` | Recherche zu Konkurrenz, Preisen, Kooperationen, Kosten, Regulierung; drei Strategieoptionen und Empfehlung |
-| `helix-vienna-charging-plan.md` | Recherche-Grundlage (Wettbewerb, Nachfragesignale, Förderung, Blockiergebühren); die Paybacks dort sind ohne Netzentgelte gerechnet, gültig ist der Business Case oben |
+| `helix-vienna-charging-plan.md` | Plan auf Englisch, auf das Modell abgeglichen (Framework, 83 Standorte, Gates, Payback-Formel) plus Recherche zu Wettbewerb, Nachfrage, Förderung und Blockiergebühren |
 | `research/E_evaluation.md`, `research/K_korrelation.md` | Prüfung der Strategie durch 20 Recherche- und 20 Gegenprüf-Agenten; Backtest und Robustheit |
 | `output/` | Ergebnisse: `plan_500.csv`, `sites_ranked.csv`, `district_ranking.csv` |
 | `helix_stations.csv`, `grid_capacity.csv` | Kundendaten der Helix Energie AG (fiktiv) |
