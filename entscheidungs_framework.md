@@ -119,6 +119,8 @@ Mit realistischen Wiener Netzkosten (8 ct/kWh, Leistungspreis 83 €/kW/Jahr auf
 | 3 Betreibermodell | Bauträger/Garage zahlt die AC-Hardware, Helix betreibt. MA 22 fördert den Bauträger mit bis zu 2.500 € je Wohnanlage + 500 € Wien-Bonus | 9,4 J. |
 | 4 KVO-Abnahmevertrag | Erlös aus der THG-Quote (Kraftstoffverordnung) ≥ 4 ct/kWh netto für 3 Jahre; gerechnet 5 ct [Annahme; ladestellenbonus.at 2026: ca. 9 ct netto für Unternehmen] | **7,8 J.** |
 
+- **Auslastung je Standort statt pauschal:** kWh je Punkt = Basis × Ortstyp × Lagefaktor. Ortstyp: öffentliche Garage 1,1 (Helix-Bestand Garage 19,2 vs. 17,3 kWh), Wohnhausgarage 1,0. Lagefaktor (Schalter `loc_effect`): bester Score +x, schwächster −x, im Mittel aller Punkte 1,0, die Gesamtmenge bleibt also gleich. Bei DC folgt nur der Ad-hoc-Anteil der Lage, die Ankermenge ist vertraglich fix. Wirkung auf Welle 1 (die Top-Standorte): ±20 % → 7,6 J., ±30 % → 7,55 J., ±50 % → 7,4 J. Im Basisfall 0, weil der Backtest keinen Zusammenhang zwischen Score und Auslastung zeigt; Welle 1 misst ihn.
+- **Konservative AC-Basis:** 12 kWh je Punkt und Tag, der Helix-Bestand schafft heute 17,3. Mit 17,3 → 7,6 J., zusammen mit Lageeffekt ±30 % → 7,35 J.
 - **Förderung rechnen wir nicht ein** (eRide-Pauschale im März 2026 ausgeschöpft). Für 2027/28 sind rund 330 Mio € mit Schwerpunkt Ladeinfrastruktur angekündigt [laut foerderzentrum.at/emcaustria, nicht bestätigt]. 30 % auf DC wären Upside: 6,6 J.
 - **Blockiergebühr AC:** 0,05 €/min ab 8 h tagsüber, nachts 22–8 Uhr frei (schützt Laternenparker), Deckel 20 €. Erlös klein, Zweck ist Umschlag.
 - **Fallback ohne Gate 2:** 9,0 J. → Welle wird nicht freigegeben, bis Gate 2 oder eine Batterie die Spitze senkt. Ohne Gate 2 und 4: 11,3 J.

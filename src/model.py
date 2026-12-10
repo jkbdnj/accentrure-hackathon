@@ -292,7 +292,26 @@ def energy_cost(a: dict, prof: pd.DataFrame | None = None) -> dict:
 # ---------- Business Case Welle 1 ----------
 def business_case(p: pd.DataFrame, a: dict, years: int = 15) -> dict:
     a = apply_gates(a)
+    # Standortabhaengige Auslastung [Annahme, Schalter loc_effect]: kWh je Punkt = Basis x Ortstyp x Lagefaktor.
+    # Lagefaktor = 1 + loc_effect x (2 x Perzentil des Scores - 1) innerhalb AC bzw. DC: im Mittel aller 500 Punkte 1,0,
+    # gute Lagen mehr, schwache weniger. Gesamtmenge bleibt gleich, nur die Verteilung folgt dem Score.
+    loc = a.get("loc_effect", 0)
+    p = p.copy()
+    p["lage"] = 1.0
+    for dc in (True, False):
+        mask = (p.dc_points > 0) if dc else (p.ac_points > 0)
+        p.loc[mask, "lage"] = 1 + loc * (2 * p.loc[mask, "score"].rank(pct=True) - 1)
+    p["typ"] = p.kind.map({"garage": a.get("ac_factor_garage", 1.0), "wohnbau": a.get("ac_factor_wohnbau", 1.0)}).fillna(1.0)
     w1 = p[p.wave == 2027]
+    if w1.ac_points.sum():
+        a = a | dict(ac_kwh_per_point_day=a["ac_kwh_per_point_day"]
+                     * float((w1.ac_points * w1.lage * w1.typ).sum() / w1.ac_points.sum()))
+    if w1.dc_points.sum():
+        # Ankermenge ist vertraglich fix, nur der Ad-hoc-Anteil folgt der Lage
+        f = float((w1.dc_points * w1.lage).sum() / w1.dc_points.sum())
+        kwh, sh = a["dc_kwh_per_point_day"], a["anchor_share"]
+        new = kwh * (sh + (1 - sh) * f)
+        a = a | dict(dc_kwh_per_point_day=new, anchor_share=kwh * sh / new)
     n_hubs = int((w1.site_type == "DC-Hub").sum())
     n_dc = int(w1.dc_points.sum())
     n_ac = int(w1.ac_points.sum())

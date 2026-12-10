@@ -56,6 +56,8 @@ if not a["gate_anchor"]:
     a["dc_kwh_per_point_day"] = st.sidebar.slider("kWh je DC-Punkt und Tag (ohne Anker)", 80, 250, int(A["dc_kwh_per_point_day"]), 10)
     a["hub_peak_kw"] = st.sidebar.slider("Abgerechnete Spitze je Hub kW", 150, 600, int(A["hub_peak_kw"]), 50)
 a["ac_kwh_per_point_day"] = st.sidebar.slider("kWh je AC-Punkt und Tag", 5, 30, int(A["ac_kwh_per_point_day"]), 1)
+a["loc_effect"] = st.sidebar.slider("Lage wirkt auf Auslastung (± je nach Score)", 0.0, 0.5, float(A.get("loc_effect", 0)), 0.05,
+                                    help="Bester Standort +x, schwächster −x, Mittel aller Punkte gleich. [Annahme], der Backtest bestätigt das nicht; der Pilot misst es.")
 a["dc_dynamic"] = float(st.sidebar.toggle("DC-Preis dynamisch (Börse + Aufschlag)", value=bool(A["dc_dynamic"])))
 if a["dc_dynamic"]:
     a["dc_markup"] = st.sidebar.slider("Ad-hoc-DC-Aufschlag netto €/kWh", 0.20, 0.50, float(A["dc_markup"]), 0.01)

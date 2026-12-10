@@ -37,3 +37,6 @@ gate_flex,1,0/1,Gate 2: flexibler Netzzugang (Leistungspreis -75 % in der flexib
 gate_partner_capex,1,0/1,Gate 3: Partner zahlt AC-Hardware (Betreibermodell wie PAYUCA/Verbund)
 gate_kvo,1,0/1,Gate 4: KVO-Abnahmevertrag (THG-Quote) fuer 3 Jahre: 5 ct/kWh netto [Annahme; ladestellenbonus.at 2026 ca. 9 ct netto]
 thg_credit_eur_kwh,0,EUR/kWh,Erloes aus KVO/THG-Quote je geladener kWh (Basis 0; Gate 4 setzt 0.05)
+loc_effect,0,share,"[Annahme] Lage wirkt auf Auslastung: bester Standort +x, schwaechster -x, Mittel aller 500 Punkte unveraendert (Backtest bestaetigt das nicht, Pilot misst es)"
+ac_factor_garage,1.1,factor,"Oeffentliche Garage vs. Durchschnitt: Helix-Bestand Garage 19.2 vs. 17.3 kWh/Punkt/Tag (fiktiv, n=4)"
+ac_factor_wohnbau,1.0,factor,"[Annahme] Wohnhausgarage wie Durchschnitt (Anrainer laden nachts)"
